@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Ringkasan Pesanan & Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+  <main class="mobile-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="menu.html" class="circle-btn" aria-label="Kembali">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Ringkasan Pesanan & Checkout</h1>
+          <p>Kedaiku Kuliner Mandiri</p>
+        </div>
+      </div>
+
+      <a href="profil.html" class="circle-btn solid-brand" aria-label="Profil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Lokasi Pickup Card -->
+    <section class="card-box">
+      <div class="pickup-pill">
+        <span class="pickup-pill-icon">🛍️</span>
+        <span>Ambil di Kedai (Pick Up)</span>
+      </div>
+
+      <div class="kedai-row">
+        <div class="kedai-icon-box">🏪</div>
+        <div class="kedai-detail">
+          <div class="kedai-name-row">
+            <h2>Dapur Utama Kedaiku</h2>
+            <span class="fresh-badge">• Hangat & Segar</span>
+          </div>
+          <p class="kedai-address">Jln. Pahlawan Kec. Kajen Kab. Pekalongan</p>
+        </div>
+      </div>
+
+      <div class="estimasi-bar">
+        <span>⏱️</span>
+        <span>Estimasi masak: <strong>10 menit</strong> setelah bayar</span>
+      </div>
+    </section>
+
+    <!-- Pesanan Kamu -->
+    <section class="card-box">
+      <div class="card-header-row">
+        <div class="card-header-left">
+          <h2>Pesanan Kamu</h2>
+          <span class="count-pill" id="item-count-pill">0 Menu</span>
+        </div>
+        <span class="dapur-tag">🔥 Dapur Ngebul</span>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-wrapper"></div>
+
+      <a href="daftar-menu.html?mode=all" class="add-more-btn">
+        <span>⊕</span>
+        <span>Tambah Menu Lainnya</span>
+      </a>
+    </section>
+
+    <!-- Pesan Khusus ke Mbok Kedaiku -->
+    <section class="card-box">
+      <div class="special-note-title">
+        <span>💬</span>
+        <span>Pesan Khusus ke Mbok Kedaiku</span>
+      </div>
+      <div class="textarea-wrap">
+        <textarea id="special-note-input" maxlength="120" placeholder="Contoh: Pisahkan kuah, minta sendok kayu ramah lingkungan, atau sambal jangan terlalu berminyak." oninput="updateCharCount()"></textarea>
+        <span class="char-counter" id="char-counter">Maks. 120 huruf</span>
+      </div>
+    </section>
+
+    <!-- Banner Poin Loyalti -->
+    <section class="loyalty-banner">
+      <div class="loyalty-icon">✪</div>
+      <div class="loyalty-text">
+        <h3 id="earned-points-title">+0 Poin Loyalitas Kedaiku</h3>
+        <p>Dapatkan poin ini setelah pesanan selesai dinikmati!</p>
+      </div>
+    </section>
+
+    <!-- Metode Pembayaran -->
+    <section class="card-box">
+      <div class="card-header-row">
+        <div class="card-header-left">
+          <h2>Metode Pembayaran</h2>
+        </div>
+        <span class="secure-tag">🔒 Aman & Terenkripsi</span>
+      </div>
+
+      <div id="opt-qris" class="payment-option selected" onclick="selectPayment('qris')">
+        <span class="radio-circle"></span>
+        <div class="pay-logo-box">QRIS</div>
+        <div class="pay-info">
+          <div class="pay-title-row">
+            <strong>QRIS</strong>
+            <span class="praktis-tag">Praktis</span>
+          </div>
+          <p>BCA, Mandiri, GoPay, OVO, ShopeePay</p>
+        </div>
+        <span>⚡</span>
+      </div>
+
+      <div id="opt-bank" class="payment-option" onclick="selectPayment('bank')">
+        <span class="radio-circle"></span>
+        <div class="pay-logo-box bank">🏛️</div>
+        <div class="pay-info">
+          <div class="pay-title-row">
+            <strong>Transfer Bank</strong>
+          </div>
+          <p>BCA, Mandiri, BRI (Verifikasi otomatis)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rincian Pembayaran -->
+    <section class="card-box">
+      <div class="card-header-row">
+        <div class="card-header-left">
+          <h2>Rincian Pembayaran</h2>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <span id="summary-label">Total Harga Menu (0 item)</span>
+        <strong id="summary-subtotal">Rp 0</strong>
+      </div>
+
+      <div class="total-highlight-box">
+        <span>Total Tagihan</span>
+        <strong id="summary-total">Rp 0</strong>
+      </div>
+    </section>
+
+    <!-- Halal & Fresh Note -->
+    <div class="halal-note">
+      <span>✅</span>
+      <span>Dimasak langsung saat dipesan dengan rempah pilihan Dapur Kedaiku. Higienis dan HALAL.</span>
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="sticky-bottom-bar">
+      <div class="bottom-total-info">
+        <span>Total Pembayaran</span>
+        <strong id="bottom-total">Rp 0</strong>
+      </div>
+      <button type="button" class="primary-action-btn" onclick="proceedToPayment()">
+        <span>Bayar & Pesan</span>
+        <span>→</span>
+      </button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Peta gambar default berdasarkan nama menu
+    const menuImages = {
+      'Ayam Geprek': 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=250&q=80',
+      'Mie Jebew': 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=250&q=80',
+      'Mie Omlet Telur': 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=250&q=80',
+      'Mie spageti': 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=250&q=80',
+      'Udang Keju': 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=250&q=80',
+      'Udang Rambutan': 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80',
+      'Lumpia Beef': 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=250&q=80',
+      'Basreng': 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=250&q=80',
+      'Roti Bakar Coklat Keju': 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=250&q=80',
+      'Piscok': 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=250&q=80',
+      'Otak-Otak': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=250&q=80',
+      'Dimsum Ayam': 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=250&q=80',
+      'Sosis Bakar': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=250&q=80'
+    };
+
+    let selectedMethod = 'qris';
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem('kedaiku_cart') || '[]');
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('kedaiku_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cart-items-list');
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; font-size:12.5px; color:#8c7b74; padding:16px 0;">Keranjangmu masih kosong. Yuk pilih jajanan dulu!</p>`;
+        document.getElementById('item-count-pill').textContent = '0 Menu';
+        document.getElementById('summary-label').textContent = 'Total Harga Menu (0 item)';
+        document.getElementById('summary-subtotal').textContent = 'Rp 0';
+        document.getElementById('summary-total').textContent = 'Rp 0';
+        document.getElementById('bottom-total').textContent = 'Rp 0';
+        document.getElementById('earned-points-title').textContent = '+0 Poin Loyalitas Kedaiku';
+        return;
+      }
+
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        const sub = item.price * item.qty;
+        totalQty += item.qty;
+        totalPrice += sub;
+        const imgUrl = menuImages[item.name] || 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80';
+
+        return `
+          <div class="cart-item-box">
+            <img src="${imgUrl}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item-body">
+              <div class="cart-item-top">
+                <h3>${item.name}</h3>
+                <span class="cart-item-price">${formatRupiah(sub)}</span>
+              </div>
+              ${item.note ? `<div class="item-note-chip">📝 ${item.note}</div>` : ''}
+              <div class="cart-item-bottom">
+                <button type="button" class="edit-note-btn" onclick="editItemNote(${idx})">
+                  ${item.note ? 'Ubah Catatan' : '+ Tambah Catatan'}
+                </button>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn minus" onclick="changeQty(${idx}, -1)">−</button>
+                  <span class="qty-num">${item.qty}</span>
+                  <button type="button" class="qty-btn plus" onclick="changeQty(${idx}, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const earnedPoints = Math.floor(totalPrice / 700);
+      document.getElementById('item-count-pill').textContent = `${cart.length} Menu`;
+      document.getElementById('summary-label').textContent = `Total Harga Menu (${totalQty} item)`;
+      document.getElementById('summary-subtotal').textContent = formatRupiah(totalPrice);
+      document.getElementById('summary-total').textContent = formatRupiah(totalPrice);
+      document.getElementById('bottom-total').textContent = formatRupiah(totalPrice);
+      document.getElementById('earned-points-title').textContent = `+${earnedPoints} Poin Loyalitas Kedaiku`;
+    }
+
+    function changeQty(index, delta) {
+      const cart = getCart();
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart(cart);
+    }
+
+    function editItemNote(index) {
+      const cart = getCart();
+      const current = cart[index].note || '';
+      const newNote = prompt(`Catatan untuk ${cart[index].name}:`, current);
+      if (newNote !== null) {
+        cart[index].note = newNote.trim();
+        saveCart(cart);
+      }
+    }
+
+    function updateCharCount() {
+      const len = document.getElementById('special-note-input').value.length;
+      document.getElementById('char-counter').textContent = `${len}/120 huruf`;
+    }
+
+    function selectPayment(method) {
+      selectedMethod = method;
+      document.getElementById('opt-qris').classList.toggle('selected', method === 'qris');
+      document.getElementById('opt-bank').classList.toggle('selected', method === 'bank');
+    }
+
+    function proceedToPayment() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Keranjangmu masih kosong. Silakan pilih menu terlebih dahulu.');
+        return;
+      }
+
+      // Buat data pesanan aktif agar konsisten di halaman pembayaran & struk berhasil
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const orderNumber = 'KDK-' + Math.floor(10000 + Math.random() * 90000);
+      const queueNumber = 'KD-' + Math.floor(10 + Math.random() * 89);
+
+      const activeOrder = {
+        orderNumber,
+        queueNumber,
+        items: cart,
+        total,
+        points: Math.floor(total / 700),
+        specialNote: document.getElementById('special-note-input').value.trim(),
+        method: selectedMethod === 'qris' ? 'QRIS' : 'Transfer Bank',
+        createdAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
+      };
+
+      localStorage.setItem('kedaiku_active_order', JSON.stringify(activeOrder));
+
+      if (selectedMethod === 'qris') {
+        window.location.href = 'pembayaran-qris.html';
+      } else {
+        window.location.href = 'pembayaran-bank.html';
+      }
+    }
+
+    renderCart();
+  </script>
+  
+<script src="kedaiku-sync.js"></script>
+</body>
+</html>

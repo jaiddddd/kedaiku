@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pantau Pesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #f6efe9;
+      color: #2d1810;
+      min-height: 100vh;
+    }
+
+    .mobile-container {
+      max-width: 460px;
+      margin: 0 auto;
+      background-color: #fbf6f3;
+      min-height: 100vh;
+      padding: 16px 16px 40px;
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #f4eae4;
+      color: #2d1810;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .circle-btn.primary-icon {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    .circle-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .header-title h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.25;
+    }
+
+    .header-title p {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #7c6f69;
+    }
+
+    /* Hero Card Status */
+    .status-hero-card {
+      background: linear-gradient(145deg, #fbe9df 0%, #f6dfd3 100%);
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top-pills {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #ffffff;
+      color: #a9320f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(45, 24, 16, 0.05);
+    }
+
+    .status-badge-pill.done {
+      color: #15803d;
+    }
+
+    .status-badge-pill.waiting {
+      color: #b54708;
+    }
+
+    .order-id-pill {
+      background-color: #ffffff;
+      color: #5c3a2e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .eta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .eta-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6e5d56;
+      margin-bottom: 2px;
+    }
+
+    .eta-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: #a9320f;
+      line-height: 1.1;
+    }
+
+    .eta-big span {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2d1810;
+    }
+
+    .target-right {
+      text-align: right;
+    }
+
+    .target-right strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: #e9cfc2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #a9320f;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .queue-box {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.04);
+    }
+
+    .queue-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ticket-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: #faeee8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .queue-caption {
+      font-size: 10px;
+      font-weight: 700;
+      color: #8c7b74;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .queue-code {
+      font-size: 22px;
+      font-weight: 800;
+      color: #2d1810;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-queue-btn {
+      background-color: #faeee8;
+      color: #5c3a2e;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-footnote {
+      text-align: center;
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.45;
+    }
+
+    /* White Card Sections */
+    .card-box {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-header-row h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a9320f;
+    }
+
+    .item-count-pill {
+      background-color: #faeee8;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Stepper */
+    .stepper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 6px 8px;
+      border-radius: 16px;
+      transition: background-color 0.25s ease;
+    }
+
+    .step-row.active {
+      background-color: #fdf6f2;
+      padding: 12px;
+      border: 1px solid #f5e5dc;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #f4eae4;
+      color: #8c7b74;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-row.done .step-circle {
+      background-color: #faeee8;
+      color: #a9320f;
+    }
+
+    .step-row.active .step-circle {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px #f5dcd0;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-title-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .step-title-line strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .step-row.active .step-title-line strong {
+      color: #a9320f;
+    }
+
+    .step-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8c7b74;
+      white-space: nowrap;
+    }
+
+    .step-row.active .step-time {
+      color: #a9320f;
+    }
+
+    .step-desc {
+      font-size: 11.5px;
+      color: #6e5d56;
+      line-height: 1.45;
+    }
+
+    /* Menu yang Dimasak */
+    .cooking-item-card {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cooking-item-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .cooking-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background-color: #faeee8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .cooking-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cooking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .cooking-top strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .cooking-status-chip {
+      background-color: #ffffff;
+      color: #a9320f;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cooking-note {
+      font-size: 11.5px;
+      color: #6e5d56;
+    }
+
+    /* Lokasi Kedai */
+    .store-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .store-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: #faeee8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pickup-badge {
+      display: inline-block;
+      background-color: #faeee8;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    .maps-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: #faeee8;
+      color: #a9320f;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 12px;
+      border-radius: 999px;
+    }
+
+    /* Bottom Buttons */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary-full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-secondary-full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: #f4eae4;
+      color: #2d1810;
+      border: none;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Empty State */
+    .empty-state-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 24px;
+      padding: 34px 20px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .empty-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 14px;
+    }
+
+    .empty-state-card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 6px;
+    }
+
+    .empty-state-card p {
+      font-size: 12.5px;
+      color: #6e5d56;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #2d1810;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="menu.html" class="circle-btn" aria-label="Kembali ke Beranda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Pantau Pesanan</h1>
+          <p id="header-order-sub">Dapur Utama Kedaiku</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" class="circle-btn" onclick="manualRefresh()" aria-label="Perbarui Status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+        <a href="profil.html" class="circle-btn primary-icon" aria-label="Profil Pelanggan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Tampilan Saat Tidak Ada Pesanan Aktif -->
+    <section id="empty-order-view" class="empty-state-card hidden">
+      <div class="empty-icon">🛍️</div>
+      <h2>Belum Ada Pesanan Aktif</h2>
+      <p>Semua pesananmu sebelumnya sudah selesai. Yuk pilih camilan hangat favoritmu sekarang!</p>
+      <div class="action-stack">
+        <a href="menu.html" class="btn-primary-full">🍴 Pesan Camilan Sekarang</a>
+        <a href="profil.html" class="btn-secondary-full">📜 Lihat Riwayat Pesanan</a>
+      </div>
+    </section>
+
+    <!-- Konten Pantau Pesanan Aktif -->
+    <div id="active-order-view" class="hidden">
+      <!-- Hero Status -->
+      <section class="status-hero-card">
+        <div class="hero-top-pills">
+          <span id="hero-status-pill" class="status-badge-pill">● Sedang Disiapkan Dapur</span>
+          <span id="hero-order-chip" class="order-id-pill">KDK-00000</span>
+        </div>
+
+        <div class="eta-row">
+          <div>
+            <div class="eta-label" id="eta-label-text">Estimasi Siap Ambil</div>
+            <div class="eta-big" id="eta-main-text">~10 <span>Menit</span></div>
+          </div>
+          <div class="target-right">
+            <div class="eta-label">Target Pengambilan</div>
+            <strong id="target-pickup-time">--:-- WIB</strong>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="hero-progress-fill" class="progress-fill" style="width: 50%;"></div>
+        </div>
+
+        <div class="queue-box">
+          <div class="queue-left">
+            <div class="ticket-icon-box">🎟️</div>
+            <div>
+              <div class="queue-caption">NOMOR ANTREAN ANDA</div>
+              <div class="queue-code" id="queue-number-text">KD-01</div>
+            </div>
+          </div>
+          <button type="button" class="copy-queue-btn" onclick="copyQueueCode()">📋 Salin</button>
+        </div>
+
+        <p class="hero-footnote">
+          Tunjukkan kode ini saat mengambil pesanan di kasir / etalase saji kedai.
+        </p>
+      </section>
+
+      <!-- Langkah Pembuatan -->
+      <section class="card-box">
+        <div class="card-header-row">
+          <h2>Langkah Pembuatan</h2>
+          <span class="live-badge">🔄 Live Update</span>
+        </div>
+
+        <div class="stepper-list" id="stepper-container">
+          <!-- Dirender dinamis sesuai status real-time dari admin -->
+        </div>
+      </section>
+
+      <!-- Menu yang Dimasak -->
+      <section class="card-box">
+        <div class="card-header-row">
+          <h2>Menu yang Dimasak</h2>
+          <span class="item-count-pill" id="items-count-pill">0 Item</span>
+        </div>
+        <div id="cooking-items-list"></div>
+      </section>
+
+      <!-- Dapur Utama Kedaiku -->
+      <section class="card-box">
+        <div class="store-row">
+          <div class="store-icon-box">🏪</div>
+          <div>
+            <strong style="font-size: 14.5px; font-weight: 800; color: #2d1810; display: block;">Dapur Utama Kedaiku</strong>
+            <span style="font-size: 11.5px; color: #6e5d56; display: block; margin-top: 2px;">Jln. Pahlawan Kec. Kajen Kab. Pekalongan</span>
+            <span class="pickup-badge">📍 Self Pick-up di kasir / etalase saji kedai</span>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Jalan+Pahlawan+Kajen+Pekalongan" target="_blank" rel="noopener" class="maps-btn">
+          🧭 Buka Petunjuk Arah (Maps)
+        </a>
+      </section>
+
+      <!-- Tombol Aksi Bawah (Tanpa Kotak Demo) -->
+      <div class="action-stack">
+        <button type="button" id="btn-finish-clear" class="btn-primary-full hidden" onclick="finishAndClearOrder()">
+          ✓ Konfirmasi Selesai & Pesan Lagi
+        </button>
+        <a id="wa-kitchen-link" href="#" target="_blank" rel="noopener" class="btn-primary-full">
+          💬 Hubungi Dapur / WhatsApp Mbok
+        </a>
+        <a href="menu.html" class="btn-secondary-full">
+          🏠 Kembali ke Beranda
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="kedaiku-sync.js"></script>
+  <script>
+    const KITCHEN_WA = '6281288994321';
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatClock(dateObj) {
+      return dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB';
+    }
+
+    function getActiveCustomerOrder() {
+      let active = null;
+      try {
+        active = JSON.parse(localStorage.getItem('kedaiku_active_order') || 'null');
+      } catch (e) {}
+
+      // Pastikan data dummy lama (#KDK-78759) tidak pernah muncul
+      if (active && String(active.orderNumber || active.id || '').includes('78759')) {
+        localStorage.removeItem('kedaiku_active_order');
+        active = null;
+      }
+
+      // Jika sudah selesai sebelumnya dan user kembali ke halaman ini, bersihkan dari slot aktif
+      if (active && (active.status === 'Selesai Diambil' || active.status === 'completed')) {
+        localStorage.removeItem('kedaiku_active_order');
+        return null;
+      }
+
+      return active;
+    }
+
+    // Pastikan pesanan aktif tersinkron ke riwayat & admin POS (kedaiku-sync.js)
+    function ensureOrderSyncedToAdmin(order) {
+      if (!order) return;
+      const cleanId = String(order.orderNumber || order.id || '').replace('#', '');
+      if (!cleanId) return;
+
+      const custHistory = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+      const existsInHist = custHistory.some(h => String(h.id || h.orderNumber || '').replace('#', '') === cleanId);
+
+      if (!existsInHist) {
+        custHistory.unshift({
+          id: cleanId,
+          orderNumber: cleanId,
+          dateKey: order.dateKey || getTodayKey(),
+          date: order.createdAt || formatClock(new Date()),
+          paymentMethod: order.method || 'QRIS',
+          note: order.specialNote || order.note || '',
+          status: order.status || 'Menunggu Konfirmasi Kasir',
+          items: order.items || [],
+          total: order.total || 0
+        });
+        localStorage.setItem('kedaiku_order_history', JSON.stringify(custHistory));
+      }
+    }
+
+    // Petakan status terbaru dari admin (kedaiku_pos_orders) atau riwayat ke tahap UI
+    function resolveOrderStage(order) {
+      const cleanId = String(order.orderNumber || order.id || '').replace('#', '');
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      const custHistory = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+
+      const matchedPos = posOrders.find(p => String(p.id || '').replace('#', '') === cleanId);
+      const matchedHist = custHistory.find(h => String(h.id || h.orderNumber || '').replace('#', '') === cleanId);
+
+      const rawStatus = matchedPos?.status || matchedHist?.status || order.status || 'new';
+
+      if (rawStatus === 'completed' || rawStatus === 'Selesai Diambil' || rawStatus === 'Selesai') {
+        return 'completed';
+      }
+      if (rawStatus === 'ready' || rawStatus === 'Siap Diambil di Kasir' || rawStatus === 'Siap Diambil') {
+        return 'ready';
+      }
+      if (rawStatus === 'cooking' || rawStatus === 'LUNAS' || rawStatus === 'Sedang Dimasak Dapur' || rawStatus === 'Sedang Disiapkan Dapur') {
+        return 'cooking';
+      }
+      return 'new';
+    }
+
+    function renderOrderTracking() {
+      const order = getActiveCustomerOrder();
+      const emptyView = document.getElementById('empty-order-view');
+      const activeView = document.getElementById('active-order-view');
+
+      if (!order) {
+        emptyView.classList.remove('hidden');
+        activeView.classList.add('hidden');
+        document.getElementById('header-order-sub').textContent = 'Dapur Utama Kedaiku';
+        return;
+      }
+
+      emptyView.classList.add('hidden');
+      activeView.classList.remove('hidden');
+
+      ensureOrderSyncedToAdmin(order);
+
+      const cleanId = String(order.orderNumber || order.id || 'KDK-00001').replace('#', '');
+      if (!order.queueNumber) {
+        const suffix = cleanId.replace(/\D/g, '').slice(-2) || '01';
+        order.queueNumber = 'KD-' + suffix.padStart(2, '0');
+        localStorage.setItem('kedaiku_active_order', JSON.stringify(order));
+      }
+
+      const stage = resolveOrderStage(order);
+
+      // Sinkronkan status terbaru kembali ke kedaiku_active_order
+      const stageTextMap = {
+        new: 'Menunggu Konfirmasi Kasir',
+        cooking: 'Sedang Dimasak Dapur',
+        ready: 'Siap Diambil di Kasir',
+        completed: 'Selesai Diambil'
+      };
+      if (order.status !== stageTextMap[stage]) {
+        order.status = stageTextMap[stage];
+        localStorage.setItem('kedaiku_active_order', JSON.stringify(order));
+      }
+
+      // Header & Identitas Pesanan
+      document.getElementById('header-order-sub').textContent = `#${cleanId} • Dapur Utama`;
+      document.getElementById('hero-order-chip').textContent = cleanId;
+      document.getElementById('queue-number-text').textContent = order.queueNumber;
+
+      // Hitung target pengambilan (+10 menit dari waktu pesan)
+      const baseTime = order.createdTimestamp ? new Date(order.createdTimestamp) : new Date();
+      if (!order.createdTimestamp) {
+        order.createdTimestamp = baseTime.getTime();
+        localStorage.setItem('kedaiku_active_order', JSON.stringify(order));
+      }
+      const targetDate = new Date(baseTime.getTime() + 10 * 60000);
+      const orderClockStr = order.createdAt || formatClock(baseTime);
+      document.getElementById('target-pickup-time').textContent = formatClock(targetDate);
+
+      // Update Hero Pill, Estimasi & Progress Bar sesuai stage real-time
+      const heroPill = document.getElementById('hero-status-pill');
+      const etaMain = document.getElementById('eta-main-text');
+      const progressFill = document.getElementById('hero-progress-fill');
+      const finishBtn = document.getElementById('btn-finish-clear');
+
+      heroPill.className = 'status-badge-pill';
+      finishBtn.classList.add('hidden');
+
+      if (stage === 'new') {
+        heroPill.classList.add('waiting');
+        heroPill.textContent = '⏳ Menunggu Verifikasi Kasir';
+        etaMain.innerHTML = '~12 <span>Menit</span>';
+        progressFill.style.width = '20%';
+      } else if (stage === 'cooking') {
+        heroPill.textContent = '● Sedang Disiapkan Dapur';
+        etaMain.innerHTML = '~10 <span>Menit</span>';
+        progressFill.style.width = '50%';
+      } else if (stage === 'ready') {
+        heroPill.classList.add('done');
+        heroPill.textContent = '✅ Siap Diambil di Kasir';
+        etaMain.innerHTML = 'Siap <span>Sekarang!</span>';
+        progressFill.style.width = '82%';
+      } else if (stage === 'completed') {
+        heroPill.classList.add('done');
+        heroPill.textContent = '🎉 Pesanan Selesai Diambil';
+        etaMain.innerHTML = 'Selesai <span>✓</span>';
+        progressFill.style.width = '100%';
+        finishBtn.classList.remove('hidden');
+      }
+
+      // Render 4 Langkah Pembuatan
+      const payMethod = order.method || 'QRIS';
+      const steps = [
+        {
+          state: stage === 'new' ? 'active' : 'done',
+          icon: stage === 'new' ? '⏳' : '✓',
+          title: stage === 'new' ? 'Menunggu Konfirmasi Kasir •' : 'Pembayaran Terkonfirmasi',
+          time: orderClockStr,
+          desc: stage === 'new'
+            ? `Kasir sedang mengecek pembayaran via ${payMethod} Kedaiku UMKM.`
+            : `Tervalidasi via ${payMethod} Kedaiku UMKM.`
+        },
+        {
+          state: stage === 'cooking' ? 'active' : (stage === 'ready' || stage === 'completed' ? 'done' : 'pending'),
+          icon: stage === 'ready' || stage === 'completed' ? '✓' : '🍳',
+          title: stage === 'cooking' ? 'Sedang Diracik & Dimasak •' : 'Sedang Diracik & Dimasak',
+          time: stage === 'new' ? 'Menunggu' : orderClockStr,
+          desc: 'Mbok Kedaiku sedang menggoreng & meracik pesanan hangatmu.'
+        },
+        {
+          state: stage === 'ready' ? 'active' : (stage === 'completed' ? 'done' : 'pending'),
+          icon: stage === 'completed' ? '✓' : '📦',
+          title: stage === 'ready' ? 'Pengemasan & Siap Diambil •' : 'Pengemasan & Siap Diambil',
+          time: stage === 'ready' ? 'Siap!' : (stage === 'completed' ? 'Selesai' : 'Segera'),
+          desc: `Pesanan dikemas rapat dengan besek higienis dan diberi label nomor ${order.queueNumber}.`
+        },
+        {
+          state: stage === 'completed' ? 'active' : 'pending',
+          icon: stage === 'completed' ? '✓' : '🏁',
+          title: stage === 'completed' ? 'Pesanan Selesai Diambil •' : 'Pesanan Selesai Diambil',
+          time: stage === 'completed' ? 'Selesai' : 'Tahap Akhir',
+          desc: 'Diserahkan langsung ke tangan Anda hangat-hangat di meja etalase.'
+        }
+      ];
+
+      document.getElementById('stepper-container').innerHTML = steps.map(s => `
+        <div class="step-row ${s.state}">
+          <div class="step-circle">${s.icon}</div>
+          <div class="step-content">
+            <div class="step-title-line">
+              <strong>${s.title}</strong>
+              <span class="step-time">${s.time}</span>
+            </div>
+            <p class="step-desc">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Daftar Menu yang Dimasak
+      const items = Array.isArray(order.items) ? order.items : [];
+      const savedMenus = JSON.parse(localStorage.getItem('kedaiku_menu_items') || '[]');
+
+      const itemChipText = stage === 'new'
+        ? '⏳ Antrean dapur'
+        : (stage === 'cooking' ? '🔥 Di penggorengan' : (stage === 'ready' ? '✅ Siap diambil' : '🎉 Selesai'));
+
+      document.getElementById('items-count-pill').textContent = `${items.length} Item`;
+      document.getElementById('cooking-items-list').innerHTML = items.map(item => {
+        const menuMatch = savedMenus.find(m => m.name === item.name);
+        const imgUrl = item.image || item.img || menuMatch?.image || '';
+        const noteText = item.note || order.specialNote || 'Original hangat khas Kedaiku';
+
+        return `
+          <div class="cooking-item-card">
+            ${imgUrl
+              ? `<img src="${imgUrl}" alt="${item.name}" class="cooking-thumb" onerror="this.outerHTML='<div class=\\'cooking-thumb\\'>🍽️</div>'">`
+              : `<div class="cooking-thumb">🍽️</div>`
+            }
+            <div class="cooking-info">
+              <div class="cooking-top">
+                <strong>${item.qty || 1}× ${item.name}</strong>
+                <span class="cooking-status-chip">${itemChipText}</span>
+              </div>
+              <div class="cooking-note">Catatan: ${noteText}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update Link WhatsApp dengan detail pesanan asli
+      const waText = encodeURIComponent(
+        `Halo Mbok Kedaiku, saya ingin menanyakan pesanan *#${cleanId}* (Antrean *${order.queueNumber}*). Terima kasih!`
+      );
+      document.getElementById('wa-kitchen-link').href = `https://wa.me/${KITCHEN_WA}?text=${waText}`;
+    }
+
+    function copyQueueCode() {
+      const code = document.getElementById('queue-number-text').textContent;
+      navigator.clipboard?.writeText(code);
+      showToast(`Nomor antrean ${code} disalin!`);
+    }
+
+    function manualRefresh() {
+      renderOrderTracking();
+      showToast('Status pesanan diperbarui!');
+    }
+
+    function finishAndClearOrder() {
+      localStorage.removeItem('kedaiku_active_order');
+      window.location.href = 'menu.html';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+
+    // Jalankan pertama kali & pantau sinkronisasi real-time setiap 1,5 detik
+    renderOrderTracking();
+    setInterval(renderOrderTracking, 1500);
+    window.addEventListener('storage', renderOrderTracking);
+  </script>
+</body>
+</html>

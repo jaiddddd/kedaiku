@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Metode Pembayaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    /* Top Info Banner */
+    .pay-hero-banner {
+      background: linear-gradient(135deg, #fbe9df 0%, #f6dcd0 100%);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-hero-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .pay-hero-banner h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .pay-hero-banner p {
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.5;
+    }
+
+    /* Section Title Row */
+    .section-head-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .section-head-flex h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .official-2-badge {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .section-sub-muted {
+      font-size: 11px;
+      color: #7c6f69;
+      margin-bottom: 12px;
+    }
+
+    /* Method Cards */
+    .method-box-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .mbc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mbc-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .mbc-icon-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .mbc-left h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 2px;
+    }
+
+    .mbc-left p {
+      font-size: 11px;
+      color: #7c6f69;
+      line-height: 1.4;
+    }
+
+    .pill-rekomendasi {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-tersedia {
+      background-color: #faeee8;
+      color: #7c6f69;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .qris-support-box {
+      background-color: #fdf4ef;
+      border-radius: 16px;
+      padding: 12px 13px;
+    }
+
+    .qris-support-box strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #a9320f;
+      margin-bottom: 4px;
+    }
+
+    .qris-support-box p {
+      font-size: 11px;
+      color: #5c4b44;
+      line-height: 1.45;
+    }
+
+    /* Bank Account Rows */
+    .bank-acc-row {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .bank-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .bank-code-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      border: 1px solid #ead8cf;
+      color: #2d1810;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bank-acc-left strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .bank-acc-left span {
+      display: block;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .copy-pill-btn {
+      background-color: #faeee8;
+      color: #5c3a2e;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bank-confirm-note {
+      font-size: 10.5px;
+      color: #7c6f69;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    /* Preference Selector Cards */
+    .pref-option-card {
+      background-color: #ffffff;
+      border: 1.5px solid #f0e6e1;
+      border-radius: 20px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pref-option-card.selected {
+      border-color: #d68b6b;
+      background-color: #fffdfb;
+    }
+
+    .pref-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pref-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .pref-left strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .pref-left span {
+      display: block;
+      font-size: 11px;
+      color: #7c6f69;
+    }
+
+    .radio-check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #e2d1c9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pref-option-card.selected .radio-check-circle {
+      background-color: #a9320f;
+      border-color: #a9320f;
+      color: #ffffff;
+    }
+
+    /* Security Guarantee Card */
+    .security-box-card {
+      background-color: #fdf4ef;
+      border-radius: 22px;
+      padding: 16px;
+      margin: 14px 0 18px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .sec-head h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .security-box-card p {
+      font-size: 11px;
+      color: #5c4b44;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .sec-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sec-tag-pill {
+      background-color: #ffffff;
+      color: #5c3a2e;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-save-pref {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+    }
+
+    .pay-bottom-help {
+      text-align: center;
+      font-size: 11px;
+      color: #7c6f69;
+      margin-top: 14px;
+    }
+
+    .pay-bottom-help a {
+      color: #a9320f;
+      font-weight: 800;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="profil.html" class="circle-btn" aria-label="Kembali ke Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Akun & Keamanan</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="pay-hero-banner">
+      <div class="pay-hero-icon">🛡️</div>
+      <div>
+        <h2>Pembayaran Terverifikasi & Mandiri</h2>
+        <p>
+          Seluruh transaksi langsung masuk ke rekening kasir dapur Kedaiku. Cepat, aman, dan tanpa biaya perantara tambahan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Metode Pembayaran Tersedia -->
+    <div class="section-head-flex">
+      <h2>Metode Pembayaran Tersedia</h2>
+      <span class="official-2-badge">2 Metode Resmi</span>
+    </div>
+    <p class="section-sub-muted">Langsung terhubung ke kasir Dapur Kedaiku</p>
+
+    <!-- QRIS Terpadu Kedaiku -->
+    <article class="method-box-card">
+      <div class="mbc-top">
+        <div class="mbc-left">
+          <div class="mbc-icon-square">QRIS</div>
+          <div>
+            <h3>QRIS Terpadu Kedaiku</h3>
+            <p>Scan instan di kasir kedai atau saat checkout pesanan</p>
+          </div>
+        </div>
+        <span class="pill-rekomendasi">● Rekomendasi</span>
+      </div>
+
+      <div class="qris-support-box">
+        <strong>⚡ Verifikasi otomatis 24/7 • Bebas biaya admin kasir</strong>
+        <p>Didukung: BCA, Mandiri, BRI, GoPay, OVO, ShopeePay, DANA, LinkAja & m-Banking se-Indonesia</p>
+      </div>
+    </article>
+
+    <!-- Transfer Bank Rekening Resmi -->
+    <article class="method-box-card">
+      <div class="mbc-top">
+        <div class="mbc-left">
+          <div class="mbc-icon-square">🏛️</div>
+          <div>
+            <h3>Transfer Bank Rekening Resmi</h3>
+            <p>Rekening giro operasional Dapur Kedaiku Mandiri</p>
+          </div>
+        </div>
+        <span class="pill-tersedia">Tersedia</span>
+      </div>
+
+      <div class="bank-acc-row">
+        <div class="bank-acc-left">
+          <div class="bank-code-badge">BCA</div>
+          <div>
+            <strong>872-019-8921</strong>
+            <span>a/n Siti Kedaiku Kuliner</span>
+          </div>
+        </div>
+        <button type="button" class="copy-pill-btn" onclick="copyText('8720198921', 'Nomor rekening BCA')">📋 Salin</button>
+      </div>
+
+      <div class="bank-acc-row">
+        <div class="bank-acc-left">
+          <div class="bank-code-badge">MDR</div>
+          <div>
+            <strong>137-00-1928-4410</strong>
+            <span>a/n Dapur Kedaiku Mandiri</span>
+          </div>
+        </div>
+        <button type="button" class="copy-pill-btn" onclick="copyText('1370019284410', 'Nomor rekening Mandiri')">📋 Salin</button>
+      </div>
+
+      <p class="bank-confirm-note">
+        <span>ⓘ</span>
+        <span>Konfirmasi via sistem kasir otomatis atau WhatsApp Mbok Kedaiku</span>
+      </p>
+    </article>
+
+    <!-- Preferensi Pembayaran Utama -->
+    <h2 style="font-size:15.5px; font-weight:800; color:#2d1810; margin-bottom:2px;">Preferensi Pembayaran Utama</h2>
+    <p class="section-sub-muted">Dipilih otomatis saat Anda checkout pesanan jajanan</p>
+
+    <div class="pref-option-card selected" id="pref-qris" onclick="selectPref('QRIS')">
+      <div class="pref-left">
+        <div class="pref-icon-circle">📱</div>
+        <div>
+          <strong>QRIS Instan (Rekomendasi)</strong>
+          <span>Paling praktis, tinggal scan & langsung matang</span>
+        </div>
+      </div>
+      <div class="radio-check-circle" id="check-qris">✓</div>
+    </div>
+
+    <div class="pref-option-card" id="pref-bank" onclick="selectPref('Transfer Bank')">
+      <div class="pref-left">
+        <div class="pref-icon-circle">🏛️</div>
+        <div>
+          <strong>Transfer Bank Manual</strong>
+          <span>Upload bukti bayar ke Mbok Kedaiku</span>
+        </div>
+      </div>
+      <div class="radio-check-circle" id="check-bank"></div>
+    </div>
+
+    <!-- Keamanan Transaksi Terjamin -->
+    <section class="security-box-card">
+      <div class="sec-head">
+        <span style="color:#a9320f; font-size:16px;">🔒</span>
+        <h3>Keamanan Transaksi Terjamin</h3>
+      </div>
+      <p>
+        Dapur Kedaiku tidak pernah meminta nomor kartu ATM, PIN, OTP, atau kata sandi perbankan Anda. Seluruh transaksi 100% aman dan langsung masuk ke sistem kasir resmi kami.
+      </p>
+      <div class="sec-tags-row">
+        <span class="sec-tag-pill">◎ Sertifikasi UMKM Resmi</span>
+        <span class="sec-tag-pill">🛡️ Enkripsi SSL</span>
+      </div>
+    </section>
+
+    <!-- Tombol Simpan Preferensi Pembayaran -->
+    <button type="button" class="btn-save-pref" onclick="savePaymentPreference()">
+      <span>💾</span>
+      <span>Simpan Preferensi Pembayaran</span>
+    </button>
+
+    <p class="pay-bottom-help">
+      Ada kendala pembayaran? <a href="https://wa.me/6281234567890" target="_blank">Tanya Mbok Kedaiku →</a>
+    </p>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let chosenPref = localStorage.getItem('kedaiku_preferred_payment') || 'QRIS';
+
+    function selectPref(method) {
+      chosenPref = method;
+      const isQris = method === 'QRIS';
+      document.getElementById('pref-qris').classList.toggle('selected', isQris);
+      document.getElementById('pref-bank').classList.toggle('selected', !isQris);
+      document.getElementById('check-qris').textContent = isQris ? '✓' : '';
+      document.getElementById('check-bank').textContent = !isQris ? '✓' : '';
+    }
+
+    function copyText(val, label) {
+      navigator.clipboard?.writeText(val);
+      showToast(`${label} (${val}) disalin!`);
+    }
+
+    function savePaymentPreference() {
+      localStorage.setItem('kedaiku_preferred_payment', chosenPref);
+      showToast(`Preferensi utama: ${chosenPref} berhasil disimpan!`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    selectPref(chosenPref);
+  </script>
+
+</body>
+</html>

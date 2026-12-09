@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pengingat Camilan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    /* Top Jadwal Banner */
+    .snack-hero-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f6dcd0 100%);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .snack-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .snack-bowl-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .jadwal-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #a9320f;
+      text-transform: uppercase;
+    }
+
+    .snack-hero-top h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .master-toggle-bar {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .master-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2d1810;
+    }
+
+    .status-chip-state {
+      background-color: #faeee8;
+      color: #8c7b74;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .status-chip-state.on {
+      background-color: #fae3d7;
+      color: #a9320f;
+    }
+
+    /* Switch UI */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ios-slider {
+      position: absolute;
+      inset: 0;
+      background-color: #e6d6ce;
+      border-radius: 999px;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    .ios-slider:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .ios-switch input:checked + .ios-slider {
+      background-color: #a9320f;
+    }
+
+    .ios-switch input:checked + .ios-slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Pilih Waktu Pengingat */
+    .section-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .section-row-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .section-row-head span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #8c7b74;
+    }
+
+    .active-time-highlight {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .ath-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clock-peach-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .ath-time-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #a9320f;
+      line-height: 1.1;
+    }
+
+    .ath-time-val small {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c6f69;
+    }
+
+    .ath-sub {
+      font-size: 11px;
+      color: #6e5d56;
+      margin-top: 2px;
+    }
+
+    .fresh-oven-badge {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .time-slot-btn {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: #2d1810;
+      text-align: left;
+    }
+
+    .time-slot-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      border-color: #a9320f;
+    }
+
+    .time-slot-btn.active span.slot-desc {
+      color: #fde9df;
+    }
+
+    .slot-desc {
+      color: #7c6f69;
+      font-size: 11.5px;
+    }
+
+    .custom-time-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: none;
+      border: none;
+      color: #a9320f;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 0 14px;
+      cursor: pointer;
+    }
+
+    /* Days Selector Card */
+    .days-box-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 15px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .days-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-circle-btn {
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background-color: #fdf2ec;
+      color: #8c7b74;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .day-circle-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    .days-info-foot {
+      background-color: #fdf6f2;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 11px;
+      color: #6e5d56;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Preferences Sound & Type Card */
+    .pref-sound-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 24px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .pref-sound-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f7efeb;
+    }
+
+    .pref-sound-row:last-child {
+      border-bottom: none;
+    }
+
+    .psr-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .psr-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .psr-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .psr-title-line strong {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .psr-quote {
+      font-size: 10.5px;
+      font-style: italic;
+      color: #8c7b74;
+      line-height: 1.4;
+    }
+
+    .variant-box-inner {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .variant-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #8c7b74;
+      margin-bottom: 8px;
+    }
+
+    .variant-row-item {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    /* Status Box Summary */
+    .status-summary-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .status-bell-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin: 0 auto 8px;
+    }
+
+    .status-summary-card h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .status-summary-card p {
+      font-size: 11px;
+      color: #7c6f69;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .mode-pill-neutral {
+      display: inline-block;
+      background-color: #faeee8;
+      color: #7c6f69;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-save-snack {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+    }
+
+    .reset-default-btn {
+      display: block;
+      width: 100%;
+      background: none;
+      border: none;
+      color: #7c6f69;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="profil.html" class="circle-btn" aria-label="Kembali ke Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Akun & Keamanan</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Jadwal Dapur Banner -->
+    <section class="snack-hero-card">
+      <div class="snack-hero-top">
+        <div class="snack-bowl-badge">🍜</div>
+        <div>
+          <span class="jadwal-kicker">JADWAL DAPUR SORE</span>
+          <h2>Waktunya Jajan Sore Hangat!</h2>
+        </div>
+      </div>
+
+      <div class="master-toggle-bar">
+        <div class="master-left">
+          <span id="master-bell-icon">🔕</span>
+          <span>Aktifkan Pengingat Camilan</span>
+          <span class="status-chip-state" id="master-status-badge">NONAKTIF</span>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="master-reminder-toggle" onchange="updateSnackUI()">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Pilih Waktu Pengingat -->
+    <div class="section-row-head">
+      <h2>Pilih Waktu Pengingat</h2>
+      <span>WIB</span>
+    </div>
+
+    <div class="active-time-highlight">
+      <div class="ath-left">
+        <div class="clock-peach-circle">🕒</div>
+        <div>
+          <div class="ath-time-val" id="selected-time-display">12:00 <small>WIB</small></div>
+          <p class="ath-sub" id="selected-time-label">Waktu Terbaik Gorengan Matang</p>
+        </div>
+      </div>
+      <div class="fresh-oven-badge">● Fresh<br>Oven</div>
+    </div>
+
+    <button type="button" class="time-slot-btn" data-time="08:30" data-label="Awal Buka Dapur" onclick="chooseTimeSlot('08:30', 'Awal Buka Dapur')">
+      <div><strong>🌅 08:30 WIB</strong> <span class="slot-desc">— Awal Buka Dapur</span></div>
+      <span class="slot-check"></span>
+    </button>
+
+    <button type="button" class="time-slot-btn active" data-time="12:00" data-label="Waktu Terbaik Gorengan Matang" onclick="chooseTimeSlot('12:00', 'Waktu Terbaik Gorengan Matang')">
+      <div><strong>🔥 12:00 WIB</strong> <span class="slot-desc">— Gorengan Fresh Matang</span></div>
+      <span class="slot-check">✓</span>
+    </button>
+
+    <button type="button" class="time-slot-btn" data-time="15:00" data-label="Pas Istirahat Kerja" onclick="chooseTimeSlot('15:00', 'Pas Istirahat Kerja')">
+      <div><strong>☕ 15:00 WIB</strong> <span class="slot-desc">— Pas Istirahat Kerja</span></div>
+      <span class="slot-check"></span>
+    </button>
+
+    <button type="button" class="time-slot-btn" data-time="16:30" data-label="Menjelang Senja" onclick="chooseTimeSlot('16:30', 'Menjelang Senja')">
+      <div><strong>🌇 16:30 WIB</strong> <span class="slot-desc">— Menjelang Senja</span></div>
+      <span class="slot-check"></span>
+    </button>
+
+    <button type="button" class="custom-time-link" onclick="promptCustomTime()">↻ Atur Jam Sendiri (Kustom)</button>
+
+    <!-- Ulangi Pengingat Pada Hari -->
+    <div class="section-row-head">
+      <h2>Ulangi Pengingat Pada Hari</h2>
+      <span style="color:#a9320f;" id="days-count-label">6 Hari Terpilih</span>
+    </div>
+
+    <div class="days-box-card">
+      <div class="days-grid-7" id="days-grid">
+        <button type="button" class="day-circle-btn active" data-day="SEN" onclick="toggleDay('SEN')">SEN<span>•</span></button>
+        <button type="button" class="day-circle-btn active" data-day="SEL" onclick="toggleDay('SEL')">SEL<span>•</span></button>
+        <button type="button" class="day-circle-btn active" data-day="RAB" onclick="toggleDay('RAB')">RAB<span>•</span></button>
+        <button type="button" class="day-circle-btn active" data-day="KAM" onclick="toggleDay('KAM')">KAM<span>•</span></button>
+        <button type="button" class="day-circle-btn active" data-day="JUM" onclick="toggleDay('JUM')">JUM<span>•</span></button>
+        <button type="button" class="day-circle-btn active" data-day="SAB" onclick="toggleDay('SAB')">SAB<span>•</span></button>
+        <button type="button" class="day-circle-btn" data-day="MIN" onclick="toggleDay('MIN')">MIN</button>
+      </div>
+      <div class="days-info-foot">
+        <span>🗓️</span>
+        <span id="days-summary-text">Aktif setiap <strong>Senin - Sabtu</strong> saat dapur kedai beroperasi penuh.</span>
+      </div>
+    </div>
+
+    <!-- Preferensi Bunyi & Tipe Pesan -->
+    <h2 style="font-size:15px; font-weight:800; color:#2d1810; margin-bottom:10px;">Preferensi Bunyi & Tipe Pesan</h2>
+    <div class="pref-sound-card">
+      <div class="pref-sound-row">
+        <div class="psr-left">
+          <div class="psr-icon">🔕</div>
+          <div>
+            <div class="psr-title-line">
+              <strong>Notifikasi Pop-up Aplikasi</strong>
+              <span class="status-chip-state" id="popup-badge">Mati / Senyap</span>
+            </div>
+            <p class="psr-quote">"Psst! Gorengan hangat Mbok sudah diangkat dari wajan..."</p>
+          </div>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="toggle-popup" onchange="updateSnackUI()">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
+
+      <div class="pref-sound-row">
+        <div class="psr-left">
+          <div class="psr-icon">🎟️</div>
+          <div>
+            <div class="psr-title-line">
+              <strong>Pengingat Kupon Jajan</strong>
+              <span class="status-chip-state" id="coupon-badge">Nonaktif</span>
+            </div>
+            <p class="psr-quote">Dapatkan voucher potongan ongkir jajan otomatis saat pengingat berbunyi.</p>
+          </div>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="toggle-coupon" onchange="updateSnackUI()">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
+
+      <div class="pref-sound-row">
+        <div class="psr-left" style="width:100%;">
+          <div class="psr-icon">🔇</div>
+          <div style="flex:1;">
+            <div class="psr-title-line" style="justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong>Bunyi Suara Khas Kedaiku</strong>
+                <span class="status-chip-state" id="sound-badge">Suara Dibisukan</span>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="toggle-sound" onchange="updateSnackUI()">
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <p class="psr-quote">Ketukan kentongan bambu & lonceng sepeda penjual jajan tradisional.</p>
+
+            <div class="variant-box-inner">
+              <div class="variant-head">
+                <span>PILIH VARIAN NADA</span>
+                <span id="variant-state-text">🔕 Bunyi suara dinonaktifkan</span>
+              </div>
+              <div class="variant-row-item">
+                <div>
+                  <strong style="display:block; color:#2d1810;">Kentongan Bambu Kedaiku</strong>
+                  <span style="font-size:10px; color:#8c7b74;">Ketukan santai pertanda jajanan siap</span>
+                </div>
+                <span style="font-size:10px; font-weight:700; color:#8c7b74;" id="variant-right-tag">🔕 Mati</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Summary Card -->
+    <section class="status-summary-card">
+      <div class="status-bell-circle" id="summary-bell-icon">🔔</div>
+      <h3 id="summary-heading">Pengingat Dinonaktifkan</h3>
+      <p id="summary-desc">Anda tidak akan menerima pemberitahuan jajan saat ini saat dapur mulai buka.</p>
+      <span class="mode-pill-neutral" id="summary-mode-pill">⊙ Mode Senyap Aktif</span>
+    </section>
+
+    <!-- Action Button -->
+    <button type="button" class="btn-save-snack" id="btn-save-snack" onclick="saveSnackSettings()">
+      <span id="btn-save-icon">🔕</span>
+      <span id="btn-save-text">Simpan & Matikan Pengingat</span>
+    </button>
+
+    <button type="button" class="reset-default-btn" onclick="resetDefaultSnack()">Kembalikan ke Jadwal Bawaan (12:00 WIB)</button>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const savedSnack = JSON.parse(localStorage.getItem('kedaiku_snack_reminder') || 'null');
+    let selectedTime = savedSnack?.time || '12:00';
+    let selectedLabel = savedSnack?.label || 'Waktu Terbaik Gorengan Matang';
+    let selectedDays = savedSnack?.days || ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
+
+    document.getElementById('master-reminder-toggle').checked = savedSnack?.enabled ?? false;
+    document.getElementById('toggle-popup').checked = savedSnack?.popup ?? false;
+    document.getElementById('toggle-coupon').checked = savedSnack?.coupon ?? false;
+    document.getElementById('toggle-sound').checked = savedSnack?.sound ?? false;
+
+    function chooseTimeSlot(time, label) {
+      selectedTime = time;
+      selectedLabel = label;
+      document.querySelectorAll('.time-slot-btn').forEach(btn => {
+        const isMatch = btn.dataset.time === time;
+        btn.classList.toggle('active', isMatch);
+        btn.querySelector('.slot-check').textContent = isMatch ? '✓' : '';
+      });
+      document.getElementById('selected-time-display').innerHTML = `${time} <small>WIB</small>`;
+      document.getElementById('selected-time-label').textContent = label;
+    }
+
+    function promptCustomTime() {
+      const input = prompt('Masukkan jam pengingat antara 08:00 - 17:00 WIB (format HH:MM, contoh: 10:30):', selectedTime);
+      if (!input) return;
+      const trimmed = input.trim();
+      if (/^([01]\d|2[0-3]):[0-5]\d$/.test(trimmed)) {
+        const [hh, mm] = trimmed.split(':').map(Number);
+        const totalMinutes = hh * 60 + mm;
+        if (totalMinutes < 8 * 60 || totalMinutes > 17 * 60) {
+          showToast('Pilih jam di dalam jam buka kedai (08:00 – 17:00 WIB)!');
+          return;
+        }
+        chooseTimeSlot(trimmed, 'Jadwal Kustom Pilihanmu');
+        showToast(`Jam pengingat diatur ke ${trimmed} WIB`);
+      } else {
+        showToast('Format jam tidak valid. Gunakan HH:MM (cth: 10:30)');
+      }
+    }
+
+    function toggleDay(day) {
+      if (selectedDays.includes(day)) {
+        if (selectedDays.length === 1) {
+          showToast('Minimal pilih 1 hari ya!');
+          return;
+        }
+        selectedDays = selectedDays.filter(d => d !== day);
+      } else {
+        selectedDays.push(day);
+      }
+      renderDays();
+    }
+
+    function renderDays() {
+      document.querySelectorAll('.day-circle-btn').forEach(btn => {
+        const active = selectedDays.includes(btn.dataset.day);
+        btn.classList.toggle('active', active);
+      });
+      document.getElementById('days-count-label').textContent = `${selectedDays.length} Hari Terpilih`;
+      document.getElementById('days-summary-text').innerHTML =
+        `Aktif setiap <strong>${selectedDays.join(', ')}</strong> saat dapur kedai beroperasi penuh.`;
+    }
+
+    function updateSnackUI() {
+      const enabled = document.getElementById('master-reminder-toggle').checked;
+      const popup = document.getElementById('toggle-popup').checked;
+      const coupon = document.getElementById('toggle-coupon').checked;
+      const sound = document.getElementById('toggle-sound').checked;
+
+      document.getElementById('master-bell-icon').textContent = enabled ? '🔔' : '🔕';
+      const badge = document.getElementById('master-status-badge');
+      badge.textContent = enabled ? 'AKTIF' : 'NONAKTIF';
+      badge.classList.toggle('on', enabled);
+
+      const pBadge = document.getElementById('popup-badge');
+      pBadge.textContent = popup ? 'Aktif' : 'Mati / Senyap';
+      pBadge.classList.toggle('on', popup);
+
+      const cBadge = document.getElementById('coupon-badge');
+      cBadge.textContent = coupon ? 'Aktif' : 'Nonaktif';
+      cBadge.classList.toggle('on', coupon);
+
+      const sBadge = document.getElementById('sound-badge');
+      sBadge.textContent = sound ? 'Suara Aktif' : 'Suara Dibisukan';
+      sBadge.classList.toggle('on', sound);
+
+      document.getElementById('variant-state-text').textContent = sound
+        ? '🔊 Kentongan Bambu siap berbunyi'
+        : '🔕 Bunyi suara dinonaktifkan';
+      document.getElementById('variant-right-tag').textContent = sound ? '🔊 Aktif' : '🔕 Mati';
+
+      if (enabled) {
+        document.getElementById('summary-heading').textContent = `Pengingat Aktif (${selectedTime} WIB)`;
+        document.getElementById('summary-desc').textContent = `Kamu akan diingatkan setiap ${selectedDays.join(', ')} pukul ${selectedTime} WIB saat camilan hangat siap dipesan.`;
+        document.getElementById('summary-mode-pill').textContent = sound ? '🔔 Mode Suara & Notifikasi Aktif' : '🔕 Mode Senyap / Notifikasi Aktif';
+        document.getElementById('btn-save-icon').textContent = '💾';
+        document.getElementById('btn-save-text').textContent = 'Simpan Pengingat Camilan';
+      } else {
+        document.getElementById('summary-heading').textContent = 'Pengingat Dinonaktifkan';
+        document.getElementById('summary-desc').textContent = 'Anda tidak akan menerima pemberitahuan jajan saat ini saat dapur mulai buka.';
+        document.getElementById('summary-mode-pill').textContent = '⊙ Mode Senyap Aktif';
+        document.getElementById('btn-save-icon').textContent = '🔕';
+        document.getElementById('btn-save-text').textContent = 'Simpan & Matikan Pengingat';
+      }
+    }
+
+    function saveSnackSettings() {
+      const payload = {
+        enabled: document.getElementById('master-reminder-toggle').checked,
+        time: selectedTime,
+        label: selectedLabel,
+        days: selectedDays,
+        popup: document.getElementById('toggle-popup').checked,
+        coupon: document.getElementById('toggle-coupon').checked,
+        sound: document.getElementById('toggle-sound').checked
+      };
+      localStorage.setItem('kedaiku_snack_reminder', JSON.stringify(payload));
+      showToast(payload.enabled ? `Pengingat camilan disimpan (${selectedTime} WIB)!` : 'Pengaturan pengingat disimpan.');
+    }
+
+    function resetDefaultSnack() {
+      selectedTime = '12:00';
+      selectedLabel = 'Waktu Terbaik Gorengan Matang';
+      selectedDays = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
+      document.getElementById('master-reminder-toggle').checked = true;
+      document.getElementById('toggle-popup').checked = true;
+      document.getElementById('toggle-coupon').checked = true;
+      document.getElementById('toggle-sound').checked = false;
+      chooseTimeSlot(selectedTime, selectedLabel);
+      renderDays();
+      updateSnackUI();
+      saveSnackSettings();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    chooseTimeSlot(selectedTime, selectedLabel);
+    renderDays();
+    updateSnackUI();
+  </script>
+
+</body>
+</html>

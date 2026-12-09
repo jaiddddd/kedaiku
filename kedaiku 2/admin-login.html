@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku POS - Portal Kasir & Pemilik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #fbf5f1;
+      color: #2d1810;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 32px;
+    }
+
+    /* Top Header Bar */
+    .pos-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .pos-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pos-logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .pos-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.1;
+    }
+
+    .pos-brand-text span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #8c7b74;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .terminal-status-pill {
+      background-color: #f6e7df;
+      color: #5c3a2e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .green-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #16a34a;
+      display: inline-block;
+    }
+
+    /* Main Split Card Container */
+    .portal-center-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0;
+      padding: 18px 0;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 820px;
+      background-color: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      box-shadow: 0 18px 45px rgba(45, 24, 16, 0.08);
+      border: 1px solid #f1e5de;
+    }
+
+    /* Left Panel (Peach) */
+    .portal-left-pane {
+      background: linear-gradient(155deg, #f8e2d6 0%, #f3d4c3 100%);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portal-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #ffffff;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    .portal-left-pane h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .portal-left-pane p.desc {
+      font-size: 12.5px;
+      color: #5c4840;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .network-status-card {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .nsc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .nsc-head span {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #7c6f69;
+    }
+
+    .live-sync-pill {
+      background-color: #dcfce7;
+      color: #15803d;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nsc-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nsc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .nsc-body strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .nsc-body small {
+      display: block;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    /* Right Panel (PIN Keypad) */
+    .portal-right-pane {
+      background-color: #ffffff;
+      padding: 28px 34px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kasir-mode-banner {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.2);
+    }
+
+    .pin-header-center {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .pin-header-center h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .pin-header-center p {
+      font-size: 11.5px;
+      color: #7c6f69;
+    }
+
+    /* 4 Dots PIN Indicator */
+    .pin-dots-pill {
+      background-color: #fdf4ef;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .pin-dots-pill.error {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      animation: shakePin 0.35s ease;
+    }
+
+    .pin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #e6cbbd;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background-color: #a9320f;
+      transform: scale(1.15);
+    }
+
+    .pin-dots-pill.error .pin-dot {
+      background-color: #dc2626;
+    }
+
+    .pin-error-msg {
+      min-height: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Keypad Grid */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .key-btn {
+      height: 48px;
+      border-radius: 16px;
+      border: none;
+      background-color: #fdf4ef;
+      color: #2d1810;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .key-btn:hover {
+      background-color: #fae3d7;
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+    }
+
+    .key-btn.action-key {
+      font-size: 15px;
+      color: #5c3a2e;
+    }
+
+    .key-btn.check-key {
+      color: #a9320f;
+    }
+
+    /* Submit Buka Button */
+    .btn-buka-pos {
+      width: 100%;
+      max-width: 242px;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .btn-buka-pos:hover {
+      background-color: #8f290b;
+    }
+
+    .pane-bottom-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #8c7b74;
+      border-top: 1px solid #f7efeb;
+      padding-top: 10px;
+    }
+
+    /* Page Footer */
+    .pos-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #8c7b74;
+    }
+
+    .back-customer-link {
+      color: #a9320f;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @keyframes shakePin {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 16px;
+      }
+      .portal-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="pos-topbar">
+    <div class="pos-brand">
+      <div class="pos-logo-circle">🏪</div>
+      <div class="pos-brand-text">
+        <strong>Kedaiku</strong>
+        <span>POS & PORTAL OWNER</span>
+      </div>
+    </div>
+
+    <div class="terminal-status-pill">
+      <span class="green-dot"></span>
+      <span>Sistem Siap • Terminal #01</span>
+    </div>
+  </header>
+
+  <!-- Center Split Card -->
+  <main class="portal-center-wrap">
+    <div class="portal-card">
+      <!-- Left Info Pane -->
+      <section class="portal-left-pane">
+        <div>
+          <div class="portal-kicker-pill">🍴 PORTAL DAPUR & POS</div>
+          <h1>Portal Kasir & Pemilik Kedaiku</h1>
+          <p class="desc">
+            Masuk ke sistem operasional kasir dan pantau antrean pesanan masuk dapur secara real-time.
+          </p>
+        </div>
+
+        <div class="network-status-card">
+          <div class="nsc-head">
+            <span>STATUS JARINGAN DAPUR</span>
+            <span class="live-sync-pill"><span class="green-dot"></span> Live Sync</span>
+          </div>
+          <div class="nsc-body">
+            <div class="nsc-icon">📡</div>
+            <div>
+              <strong>Aktif</strong>
+              <small>Siap Terhubung</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right PIN Keypad Pane -->
+      <section class="portal-right-pane">
+        <div style="width:100%; display:flex; flex-direction:column; align-items:center;">
+          <div class="kasir-mode-banner">🔐 Kasir (PIN Cepat)</div>
+
+          <div class="pin-header-center">
+            <h2>Masukkan PIN Kasir</h2>
+            <p>Gunakan 4-digit kode petugas kasir yang bertugas shift ini</p>
+          </div>
+
+          <!-- 4 Dots Indicator -->
+          <div class="pin-dots-pill" id="pin-dots-pill">
+            <span class="pin-dot" id="dot-0"></span>
+            <span class="pin-dot" id="dot-1"></span>
+            <span class="pin-dot" id="dot-2"></span>
+            <span class="pin-dot" id="dot-3"></span>
+          </div>
+
+          <div class="pin-error-msg" id="pin-error-msg"></div>
+
+          <!-- Keypad -->
+          <div class="keypad-grid">
+            <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+            <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+            <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+            <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+            <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+            <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+            <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+            <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+            <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+            <button type="button" class="key-btn action-key" onclick="deleteDigit()" aria-label="Hapus">⌫</button>
+            <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+            <button type="button" class="key-btn action-key check-key" onclick="verifyPin()" aria-label="Konfirmasi PIN">✓</button>
+          </div>
+
+          <button type="button" class="btn-buka-pos" onclick="verifyPin()">
+            <span>Buka</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="pane-bottom-meta">
+          <span>🛡️ Aplikasi Operasional Kedaiku v2.4.0</span>
+          <span>Khusus Tim Kedaiku</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pos-footer">
+    <span>Kedaiku OS v2.4.0  •  © 2026 Kedaiku Nusantara</span>
+    <a href="index.html" class="back-customer-link">← Halaman Pelanggan</a>
+  </footer>
+
+  <script>
+    const VALID_PIN = '2580';
+    let enteredPin = '';
+
+    function updateDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        dot.classList.toggle('filled', i < enteredPin.length);
+      }
+    }
+
+    function pressDigit(digit) {
+      if (enteredPin.length >= 4) return;
+      document.getElementById('pin-dots-pill').classList.remove('error');
+      document.getElementById('pin-error-msg').textContent = '';
+
+      enteredPin += digit;
+      updateDots();
+
+      if (enteredPin.length === 4) {
+        setTimeout(verifyPin, 180);
+      }
+    }
+
+    function deleteDigit() {
+      if (enteredPin.length === 0) return;
+      enteredPin = enteredPin.slice(0, -1);
+      document.getElementById('pin-dots-pill').classList.remove('error');
+      document.getElementById('pin-error-msg').textContent = '';
+      updateDots();
+    }
+
+    function verifyPin() {
+      if (enteredPin.length < 4) {
+        triggerError('Masukkan 4 digit PIN Kasir terlebih dahulu.');
+        return;
+      }
+
+      if (enteredPin === VALID_PIN) {
+        localStorage.setItem('kedaiku_admin_auth', 'true');
+        window.location.href = 'admin.html';
+      } else {
+        triggerError('PIN Kasir salah! Selain kode resmi tidak dapat masuk.');
+        enteredPin = '';
+        updateDots();
+      }
+    }
+
+    function triggerError(msg) {
+      const pill = document.getElementById('pin-dots-pill');
+      const err = document.getElementById('pin-error-msg');
+      pill.classList.remove('error');
+      void pill.offsetWidth; // trigger ulang animasi getar
+      pill.classList.add('error');
+      err.textContent = msg;
+    }
+
+    // Dukungan ketik langsung lewat keyboard fisik
+    document.addEventListener('keydown', (e) => {
+      if (e.key >= '0' && e.key <= '9') {
+        pressDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        deleteDigit();
+      } else if (e.key === 'Enter') {
+        verifyPin();
+      }
+    });
+  </script>
+
+</body>
+</html>

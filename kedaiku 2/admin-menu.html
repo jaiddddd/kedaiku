@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku POS - Manajemen Menu & Stok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #fbf5f1;
+      color: #2d1810;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .pos-sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      border-right: 1px solid #f0e4dd;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px 20px;
+    }
+
+    .sb-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .sb-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.1;
+    }
+
+    .sb-brand-text span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #8c7b74;
+      margin-top: 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6e5d56;
+      transition: all 0.2s ease;
+    }
+
+    .sb-link:hover {
+      background-color: #fdf4ef;
+      color: #a9320f;
+    }
+
+    .sb-link.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    .sb-bottom-box {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .sb-bottom-box strong {
+      display: block;
+      color: #2d1810;
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+
+    .logout-pos-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #a9320f;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 10.5px;
+    }
+
+    /* Main Area */
+    .pos-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pos-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f0e4dd;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-pills-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-status-pill {
+      background-color: #fdf2ec;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-orange {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #d9531e;
+    }
+
+    .today-counter-pill {
+      font-size: 11.5px;
+      color: #6e5d56;
+      font-weight: 600;
+    }
+
+    .sync-badge {
+      background-color: #f6ebe5;
+      color: #5c3a2e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kedai-owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .owner-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .pos-workspace {
+      padding: 20px 24px 40px;
+      flex: 1;
+    }
+
+    /* Top Title & Action Buttons */
+    .menu-top-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .menu-title-left h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 6px;
+    }
+
+    .live-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .menu-title-left p {
+      font-size: 11.5px;
+      color: #7c6f69;
+      max-width: 480px;
+      line-height: 1.5;
+    }
+
+    .menu-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-outline {
+      background-color: #ffffff;
+      border: 1px solid #eadad2;
+      color: #5c3a2e;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-add-menu-primary {
+      background-color: #a9320f;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card-box {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-card-box span.k-label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #8c7b74;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .kpi-card-box strong.k-val {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-card-box small.k-sub {
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .kpi-badge-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* Search & Filter Strip */
+    .filter-strip-bar {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .search-menu-input {
+      flex: 1;
+      min-width: 200px;
+      background-color: #fdf6f2;
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-menu-input input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 12px;
+      color: #2d1810;
+    }
+
+    .menu-tab-btn {
+      background-color: #fdf4ef;
+      border: none;
+      color: #5c3a2e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .menu-tab-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    .category-select-pill {
+      background-color: #fdf4ef;
+      border: 1px solid #eadad2;
+      color: #2d1810;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Category Section Header */
+    .cat-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 12px;
+    }
+
+    .cat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-head-left h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .cat-count-chip {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cat-head-right {
+      font-size: 10.5px;
+      color: #8c7b74;
+    }
+
+    /* 3-Column Menu Cards Grid */
+    .menu-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1100px) {
+      .menu-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        flex-direction: column;
+      }
+      .pos-sidebar {
+        width: 100%;
+      }
+      .menu-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stock-item-card {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .stock-item-card.is-sold-out {
+      background-color: #faf5f3;
+      border-color: #e8d8d0;
+    }
+
+    .sic-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .sic-img-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      background-color: #fdf2ec;
+      border: 2px solid #fae3d7;
+    }
+
+    .sic-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stock-item-card.is-sold-out .sic-img-wrap img {
+      filter: grayscale(100%) brightness(0.65);
+    }
+
+    .sold-out-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(45, 24, 16, 0.45);
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+
+    .sic-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sic-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .sic-title-row h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d1810;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .porsi-pill {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .porsi-pill.low {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .porsi-pill.habis {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .sic-price {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #a9320f;
+      margin-bottom: 2px;
+    }
+
+    .sic-desc {
+      font-size: 10.5px;
+      color: #7c6f69;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Stock Stepper & Toggle Row */
+    .sic-control-bar {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid #e6d3c9;
+      background-color: #ffffff;
+      color: #2d1810;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:hover {
+      background-color: #fae3d7;
+      color: #a9320f;
+    }
+
+    .step-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #2d1810;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .avail-toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avail-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .avail-label.habis-txt {
+      color: #dc2626;
+    }
+
+    /* Switch */
+    .mini-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+
+    .mini-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .mini-slider {
+      position: absolute;
+      inset: 0;
+      background-color: #e2cfc6;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mini-slider:before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .mini-switch input:checked + .mini-slider {
+      background-color: #a9320f;
+    }
+
+    .mini-switch input:checked + .mini-slider:before {
+      transform: translateX(18px);
+    }
+
+    /* Footer Links Inside Card */
+    .sic-footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #7c6f69;
+    }
+
+    .sic-status-tag {
+      color: #a9320f;
+      font-weight: 700;
+    }
+
+    .sic-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-action-btn {
+      background: none;
+      border: none;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-action-btn.muted {
+      color: #6e5d56;
+    }
+
+    /* Bottom Tip Banner */
+    .tips-banner-box {
+      background-color: #fae3d7;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .tips-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: #5c3a2e;
+    }
+
+    .tips-left strong {
+      display: block;
+      color: #2d1810;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .latency-pill {
+      background-color: #ffffff;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .toast-pos {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background-color: #2d1810;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .toast-pos.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="pos-sidebar">
+    <div>
+      <div class="sb-brand">
+        <div class="sb-logo">🏪</div>
+        <div class="sb-brand-text">
+          <strong>Kedaiku POS</strong>
+          <span>POS & SISTEM DAPUR</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="admin.html" class="sb-link">
+          <span>📋</span>
+          <span>Pantau Pesanan Aktif</span>
+        </a>
+        <a href="admin-menu.html" class="sb-link active">
+          <span>🍱</span>
+          <span>Menu & Stok</span>
+        </a>
+        <a href="admin-laporan.html" class="sb-link">
+          <span>📊</span>
+          <span>Laporan Kas & Riwayat</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sb-bottom-box">
+      <strong>Terminal Kasir #01</strong>
+      <span>v2.4.0 Online</span><br>
+      <a href="admin-login.html" class="logout-pos-link" onclick="localStorage.removeItem('kedaiku_admin_auth')">↪ Kunci Kasir (PIN)</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="pos-main">
+    <header class="pos-header">
+      <div class="header-pills-left">
+        <span class="open-status-pill"><span class="dot-orange"></span> Kedai Buka</span>
+        <span class="today-counter-pill">📋 Total Hari Ini: <strong id="header-orders-count">0 Pesanan</strong></span>
+      </div>
+
+      <div class="header-pills-left">
+        <span class="sync-badge"><span class="dot-orange"></span> Terhubung ke HP Pelanggan</span>
+       <a href="admin-profil.html" class="kedai-owner-chip" style="text-decoration:none; color:#2d1810; cursor:pointer;" title="Buka Profil Kasir & Pengaturan">
+          <span>Kedai Ku</span>
+          <div class="owner-avatar">👤</div>
+        </a>
+      </div>
+    </header>
+
+    <main class="pos-workspace">
+      <div class="menu-top-flex">
+        <div class="menu-title-left">
+          <h1>Manajemen Menu & Stok Real-Time</h1>
+          <div class="live-sync-pill">● Tersinkronisasi ke Aplikasi Pelanggan (Live Sync)</div>
+          <p>
+            Kelola ketersediaan bahan, status habis/tersedia, serta penambahan menu baru yang langsung tersinkron ke aplikasi pelanggan secara instan.
+          </p>
+        </div>
+
+        <div class="menu-top-actions">
+          <button type="button" class="btn-top-outline" onclick="resetMorningStock()">↻ Reset Stok Harian (Pagi)</button>
+          <a href="admin-tambah-menu.html" class="btn-add-menu-primary">+ Tambah Menu Baru</a>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section class="kpi-grid-4">
+        <div class="kpi-card-box">
+          <div>
+            <span class="k-label">TOTAL MENU AKTIF</span>
+            <strong class="k-val" id="kpi-total-menu">13</strong>
+            <small class="k-sub">Katalog Kedaiku saat ini</small>
+          </div>
+          <div class="kpi-badge-circle">🍴</div>
+        </div>
+
+        <div class="kpi-card-box">
+          <div>
+            <span class="k-label">SIAP DIJUAL</span>
+            <strong class="k-val" id="kpi-ready-menu">11</strong>
+            <small class="k-sub" style="color:#15803d;">Status Aman & Aktif di HP</small>
+          </div>
+          <div class="kpi-badge-circle">✓</div>
+        </div>
+
+        <div class="kpi-card-box">
+          <div>
+            <span class="k-label">STOK MENIPIS (≤ 5 PORSI)</span>
+            <strong class="k-val" id="kpi-low-menu">2</strong>
+            <small class="k-sub" style="color:#b45309;">Perlu disiapkan di dapur</small>
+          </div>
+          <div class="kpi-badge-circle">⚠️</div>
+        </div>
+
+        <div class="kpi-card-box">
+          <div>
+            <span class="k-label">MENU HABIS (SOLD OUT)</span>
+            <strong class="k-val" id="kpi-soldout-menu">1</strong>
+            <small class="k-sub" style="color:#dc2626;">Otomatis abu-abu di HP</small>
+          </div>
+          <div class="kpi-badge-circle">🚫</div>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="filter-strip-bar">
+        <div class="search-menu-input">
+          <span>🔍</span>
+          <input type="text" id="menu-search-input" placeholder="Cari nama menu, sosis, basreng..." oninput="renderCatalog()">
+        </div>
+
+        <button type="button" class="menu-tab-btn active" id="tab-all" onclick="setStatusFilter('all', this)">Semua Menu (13)</button>
+        <button type="button" class="menu-tab-btn" id="tab-available" onclick="setStatusFilter('available', this)">Tersedia (11)</button>
+        <button type="button" class="menu-tab-btn" id="tab-low" onclick="setStatusFilter('low', this)">Stok Menipis (2)</button>
+        <button type="button" class="menu-tab-btn" id="tab-soldout" onclick="setStatusFilter('soldout', this)">Habis (1)</button>
+
+        <select id="category-filter-select" class="category-select-pill" onchange="renderCatalog()">
+          <option value="all">Semua Kategori</option>
+          <option value="ringan">Makanan Ringan</option>
+          <option value="berat">Makanan Berat</option>
+        </select>
+      </div>
+
+      <!-- Section Makanan Ringan & Camilan -->
+      <div id="section-ringan">
+        <div class="cat-section-head">
+          <div class="cat-head-left">
+            <span>🍿</span>
+            <h2>Makanan Ringan & Camilan</h2>
+            <span class="cat-count-chip" id="count-ringan-badge">9 Menu</span>
+          </div>
+          <span class="cat-head-right">Kudapan & Camilan Gurih Manis</span>
+        </div>
+        <div class="menu-cards-grid" id="grid-ringan"></div>
+      </div>
+
+      <!-- Section Makanan Berat & Pilihan Kenyang -->
+      <div id="section-berat">
+        <div class="cat-section-head">
+          <div class="cat-head-left">
+            <span>🍜</span>
+            <h2>Makanan Berat & Pilihan Kenyang</h2>
+            <span class="cat-count-chip" id="count-berat-badge">4 Menu</span>
+          </div>
+          <span class="cat-head-right">Menu Utama Goreng & Macam</span>
+        </div>
+        <div class="menu-cards-grid" id="grid-berat"></div>
+      </div>
+
+      <!-- Tips Banner -->
+      <div class="tips-banner-box">
+        <div class="tips-left">
+          <span style="font-size:18px;">💡</span>
+          <div>
+            <strong>Tips Kasir & Pengelola Dapur Kedaiku</strong>
+            <span>Menggeser sakelar ke status "Habis" atau mengubah stok menjadi 0 akan langsung menonaktifkan menu di ponsel seluruh pelanggan secara instan.</span>
+          </div>
+        </div>
+        <span class="latency-pill">● Live Sync Pelanggan Aktif</span>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-pos" class="toast-pos hidden"></div>
+
+  <script>
+    if (localStorage.getItem('kedaiku_admin_auth') !== 'true') {
+      window.location.href = 'admin-login.html';
+    }
+
+    const DEFAULT_MENU_CATALOG = [
+      // 9 Makanan Ringan & Camilan
+      {
+        id: 'sosis-bakar',
+        name: 'Sosis Bakar',
+        price: 6000,
+        desc: 'Camilan Gurih Barbeque',
+        category: 'ringan',
+        stock: 24,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80'
+      },
+      {
+        id: 'basreng',
+        name: 'Basreng',
+        price: 8000,
+        desc: 'Pedas Gurih Daun Jeruk',
+        category: 'ringan',
+        stock: 30,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=300&q=80'
+      },
+      {
+        id: 'roti-bakar-coklat-keju',
+        name: 'Roti Bakar Coklat Keju',
+        price: 10000,
+        desc: 'Topping Keju Melimpah',
+        category: 'ringan',
+        stock: 18,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=300&q=80'
+      },
+      {
+        id: 'piscok',
+        name: 'Piscok',
+        price: 8000,
+        desc: 'Cokelat Meleleh Crispy',
+        category: 'ringan',
+        stock: 3,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=300&q=80'
+      },
+      {
+        id: 'otak-otak',
+        name: 'Otak Otak',
+        price: 8000,
+        desc: 'Nonaktif di HP Pelanggan',
+        category: 'ringan',
+        stock: 0,
+        soldOut: true,
+        image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=300&q=80'
+      },
+      {
+        id: 'udang-keju',
+        name: 'Udang Keju',
+        price: 12000,
+        desc: 'Keju Mozzarella Mulur',
+        category: 'ringan',
+        stock: 15,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=300&q=80'
+      },
+      {
+        id: 'udang-rambutan',
+        name: 'Udang Rambutan',
+        price: 12000,
+        desc: 'Super Renyah Gurih',
+        category: 'ringan',
+        stock: 17,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=300&q=80'
+      },
+      {
+        id: 'lumpia-beef',
+        name: 'Lumpia Beef',
+        price: 12000,
+        desc: 'Daging Sapi & Saus Mayo',
+        category: 'ringan',
+        stock: 12,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=300&q=80'
+      },
+      {
+        id: 'dimsum-ayam',
+        name: 'Dimsum Ayam',
+        price: 10000,
+        desc: '4 Pcs + Saus Sambal Merah',
+        category: 'ringan',
+        stock: 35,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=300&q=80'
+      },
+
+      // 4 Makanan Berat & Pilihan Kenyang
+      {
+        id: 'mie-jebew',
+        name: 'Mie Jebew',
+        price: 12000,
+        desc: 'Pedas Gurih Bumbu Basah',
+        category: 'berat',
+        stock: 20,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=300&q=80'
+      },
+      {
+        id: 'ayam-geprek',
+        name: 'Ayam Geprek',
+        price: 15000,
+        desc: 'Sambal Bawang Pedas Nampol',
+        category: 'berat',
+        stock: 4,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=300&q=80'
+      },
+      {
+        id: 'mie-spageti',
+        name: 'Mie Spageti',
+        price: 12000,
+        desc: 'Saus Bolognese Daging Cincang',
+        category: 'berat',
+        stock: 14,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=300&q=80'
+      },
+      {
+        id: 'mie-omelet-telur',
+        name: 'Mie Omelet Telur',
+        price: 12000,
+        desc: 'Martabak Mie Krispi Telur Dadar',
+        category: 'berat',
+        stock: 28,
+        soldOut: false,
+        image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?w=300&q=80'
+      }
+    ];
+
+    let catalog = JSON.parse(localStorage.getItem('kedaiku_menu_catalog') || 'null');
+    if (!catalog || !Array.isArray(catalog) || catalog.length === 0) {
+      catalog = DEFAULT_MENU_CATALOG;
+      localStorage.setItem('kedaiku_menu_catalog', JSON.stringify(catalog));
+    }
+
+    let statusFilter = 'all';
+
+    function saveCatalog() {
+      localStorage.setItem('kedaiku_menu_catalog', JSON.stringify(catalog));
+    }
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function setStatusFilter(filter, btn) {
+      statusFilter = filter;
+      document.querySelectorAll('.menu-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog();
+    }
+
+    function changeStock(id, delta) {
+      const idx = catalog.findIndex(m => m.id === id);
+      if (idx === -1) return;
+
+      const nextStock = Math.max(0, (catalog[idx].stock || 0) + delta);
+      catalog[idx].stock = nextStock;
+      catalog[idx].soldOut = nextStock === 0;
+
+      saveCatalog();
+      renderCatalog();
+      showToast(nextStock === 0
+        ? `🚫 ${catalog[idx].name} otomatis ditandai SOLD OUT di HP pelanggan!`
+        : `Stok ${catalog[idx].name}: ${nextStock} Porsi`);
+    }
+
+    function toggleAvailability(id, isChecked) {
+      const idx = catalog.findIndex(m => m.id === id);
+      if (idx === -1) return;
+
+      if (!isChecked) {
+        catalog[idx].soldOut = true;
+        catalog[idx].stock = 0;
+        showToast(`🚫 ${catalog[idx].name} dinonaktifkan (SOLD OUT di aplikasi pelanggan).`);
+      } else {
+        catalog[idx].soldOut = false;
+        if (catalog[idx].stock === 0) catalog[idx].stock = 15;
+        showToast(`✅ ${catalog[idx].name} kembali Tersedia (${catalog[idx].stock} Porsi).`);
+      }
+
+      saveCatalog();
+      renderCatalog();
+    }
+
+    function markSoldOutDirect(id) {
+      toggleAvailability(id, false);
+    }
+
+    function restockTen(id) {
+      changeStock(id, 10);
+    }
+
+    function editPrice(id) {
+      const idx = catalog.findIndex(m => m.id === id);
+      if (idx === -1) return;
+      const input = prompt(`Ubah harga untuk "${catalog[idx].name}" (angka saja, contoh: 12000):`, catalog[idx].price);
+      if (!input) return;
+      const num = parseInt(input.replace(/\D/g, ''), 10);
+      if (!isNaN(num) && num >= 1000) {
+        catalog[idx].price = num;
+        saveCatalog();
+        renderCatalog();
+        showToast(`Harga ${catalog[idx].name} diubah menjadi ${formatRp(num)}`);
+      } else {
+        showToast('Nominal harga tidak valid.');
+      }
+    }
+
+    function resetMorningStock() {
+      catalog = catalog.map(m => ({
+        ...m,
+        stock: m.stock === 0 ? 20 : Math.max(m.stock, 20),
+        soldOut: false
+      }));
+      saveCatalog();
+      renderCatalog();
+      showToast('☀️ Seluruh stok harian pagi berhasil diisi ulang (min. 20 porsi)!');
+    }
+
+    function renderCatalog() {
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      document.getElementById('header-orders-count').textContent = `${posOrders.length} Pesanan`;
+
+      const totalCount = catalog.length;
+      const soldOutCount = catalog.filter(m => m.soldOut || m.stock <= 0).length;
+      const availableCount = totalCount - soldOutCount;
+      const lowCount = catalog.filter(m => !m.soldOut && m.stock > 0 && m.stock <= 5).length;
+
+      document.getElementById('kpi-total-menu').textContent = totalCount;
+      document.getElementById('kpi-ready-menu').textContent = availableCount;
+      document.getElementById('kpi-low-menu').textContent = lowCount;
+      document.getElementById('kpi-soldout-menu').textContent = soldOutCount;
+
+      document.getElementById('tab-all').textContent = `Semua Menu (${totalCount})`;
+      document.getElementById('tab-available').textContent = `Tersedia (${availableCount})`;
+      document.getElementById('tab-low').textContent = `Stok Menipis (${lowCount})`;
+      document.getElementById('tab-soldout').textContent = `Habis (${soldOutCount})`;
+
+      const search = document.getElementById('menu-search-input').value.trim().toLowerCase();
+      const catFilter = document.getElementById('category-filter-select').value;
+
+      let filtered = catalog.filter(item => {
+        const isOut = item.soldOut || item.stock <= 0;
+        const isLow = !isOut && item.stock <= 5;
+        if (statusFilter === 'available' && isOut) return false;
+        if (statusFilter === 'low' && !isLow) return false;
+        if (statusFilter === 'soldout' && !isOut) return false;
+        if (catFilter !== 'all' && item.category !== catFilter) return false;
+        if (search && !item.name.toLowerCase().includes(search) && !item.desc.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      const ringanItems = filtered.filter(i => i.category === 'ringan');
+      const beratItems = filtered.filter(i => i.category === 'berat');
+
+      document.getElementById('section-ringan').style.display = (catFilter === 'berat') ? 'none' : 'block';
+      document.getElementById('section-berat').style.display = (catFilter === 'ringan') ? 'none' : 'block';
+
+      document.getElementById('count-ringan-badge').textContent = `${ringanItems.length} Menu`;
+      document.getElementById('count-berat-badge').textContent = `${beratItems.length} Menu`;
+
+      document.getElementById('grid-ringan').innerHTML = ringanItems.map(buildMenuCard).join('') ||
+        `<p style="font-size:12px; color:#8c7b74;">Tidak ada menu ringan yang cocok dengan filter.</p>`;
+
+      document.getElementById('grid-berat').innerHTML = beratItems.map(buildMenuCard).join('') ||
+        `<p style="font-size:12px; color:#8c7b74;">Tidak ada menu berat yang cocok dengan filter.</p>`;
+    }
+
+    function buildMenuCard(item) {
+      const isOut = item.soldOut || item.stock <= 0;
+      const isLow = !isOut && item.stock <= 5;
+
+      let badgeClass = '';
+      let badgeText = `${item.stock} Porsi`;
+      if (isOut) {
+        badgeClass = 'habis';
+        badgeText = 'HABIS';
+      } else if (isLow) {
+        badgeClass = 'low';
+        badgeText = `⚠️ Sisa ${item.stock}`;
+      }
+
+      return `
+        <article class="stock-item-card ${isOut ? 'is-sold-out' : ''}">
+          <div class="sic-top">
+            <div class="sic-img-wrap">
+              <img src="${item.image}" alt="${item.name}">
+              ${isOut ? '<div class="sold-out-overlay">SOLD OUT</div>' : ''}
+            </div>
+            <div class="sic-info">
+              <div class="sic-title-row">
+                <h3>${item.name}</h3>
+                <span class="porsi-pill ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="sic-price">${formatRp(item.price)}</div>
+              <div class="sic-desc" style="${isLow ? 'color:#b45309; font-weight:700;' : ''}">
+                ${isOut ? 'Nonaktif di HP Pelanggan' : (isLow ? 'Stok Menipis di Dapur' : item.desc)}
+              </div>
+            </div>
+          </div>
+
+          <div class="sic-control-bar">
+            <div class="stepper-group">
+              <button type="button" class="step-btn" onclick="changeStock('${item.id}', -1)">−</button>
+              <span class="step-val">${item.stock}</span>
+              <button type="button" class="step-btn" onclick="changeStock('${item.id}', 1)">+</button>
+            </div>
+
+            <div class="avail-toggle-group">
+              <span class="avail-label ${isOut ? 'habis-txt' : ''}">${isOut ? 'Habis' : 'Tersedia'}</span>
+              <label class="mini-switch">
+                <input type="checkbox" ${!isOut ? 'checked' : ''} onchange="toggleAvailability('${item.id}', this.checked)">
+                <span class="mini-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sic-footer-links">
+            <span class="sic-status-tag">${isOut ? '● Habis Hari Ini' : '● Tampil di HP'}</span>
+            <div class="sic-quick-actions">
+              ${isOut
+                ? `<button type="button" class="link-action-btn" onclick="restockTen('${item.id}')">+ Isi Stok 10 Porsi</button>`
+                : `
+                  ${isLow ? `<button type="button" class="link-action-btn" onclick="restockTen('${item.id}')">+ Isi Stok 10</button>` : ''}
+                  <button type="button" class="link-action-btn" onclick="markSoldOutDirect('${item.id}')">Tandai Habis</button>
+                  <button type="button" class="link-action-btn muted" onclick="editPrice('${item.id}')">• Edit Harga</button>
+                `
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-pos');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    renderCatalog();
+  </script>
+<script src="kedaiku-sync.js"></script>
+</body>
+</html>

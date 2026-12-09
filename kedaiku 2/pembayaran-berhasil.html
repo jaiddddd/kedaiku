@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pembayaran Berhasil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    .success-hero {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+    .check-halo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .check-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .lunas-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .success-hero h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 6px;
+    }
+    .success-hero p {
+      font-size: 12px;
+      color: #6e5d56;
+      line-height: 1.5;
+    }
+
+    /* Kode Pengambilan */
+    .queue-box {
+      background-color: #fdf4ef;
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .queue-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #8c7b74;
+    }
+    .queue-code {
+      font-size: 36px;
+      font-weight: 800;
+      color: #a9320f;
+      letter-spacing: 1px;
+      margin: 4px 0 8px;
+    }
+    .fake-barcode {
+      height: 18px;
+      width: 110px;
+      margin: 0 auto;
+      background: repeating-linear-gradient(
+        90deg,
+        #7c6f69 0px,
+        #7c6f69 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      opacity: 0.65;
+    }
+    .info-strip {
+      background-color: #fdf9f7;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .info-strip-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Struk Item */
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px dashed #efe4de;
+    }
+    .receipt-item:last-child {
+      border-bottom: none;
+    }
+    .receipt-item strong {
+      font-size: 13px;
+      color: #2d1810;
+    }
+    .receipt-item small {
+      display: block;
+      font-size: 11px;
+      color: #8c7b74;
+      margin-top: 2px;
+    }
+    .receipt-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2d1810;
+    }
+    .poin-earned-bar {
+      background-color: #fdf4ef;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5c3a2e;
+    }
+    .secondary-home-btn {
+      width: 100%;
+      background-color: #faeee8;
+      color: #2d1810;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 32px;">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="menu.html" class="circle-btn" aria-label="Beranda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1 id="receipt-header-title">Kedaiku Pembayaran Berhasil</h1>
+          <p>Kedaiku Kuliner Mandiri</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Success Hero -->
+    <section class="success-hero">
+      <div class="check-halo">
+        <div class="check-circle">✓</div>
+      </div>
+      <span class="lunas-pill">• LUNAS OTOMATIS</span>
+      <h1>Pembayaran Berhasil!</h1>
+      <p>
+        Pesanan kamu <strong id="success-order-no" style="color:#a9320f;">#KDK-88219</strong> telah terkonfirmasi<br>
+        dan segera diolah oleh Dapur Mbok Kedaiku.
+      </p>
+      <p id="success-timestamp" style="font-size:11px; color:#8c7b74; margin-top:6px;">🕒 Hari ini</p>
+    </section>
+
+    <!-- Kode Pengambilan (Pick Up) -->
+    <section class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:11px; font-weight:800; color:#5c3a2e;">🛍️ KODE PENGAMBILAN (PICK UP)</span>
+        <span style="background:#faeee8; color:#a9320f; font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px;">Self Pick-up</span>
+      </div>
+
+      <div class="queue-box">
+        <span class="queue-label">NOMOR ANTREAN ANDA</span>
+        <div class="queue-code" id="success-queue-code">KD-88</div>
+        <div class="fake-barcode"></div>
+      </div>
+
+      <p style="text-align:center; font-size:11px; color:#7c6f69; margin-bottom:10px;">
+        Tunjukkan nomor antrean ini di meja saji atau kasir kedai saat pesanan sudah siap.
+      </p>
+
+      <div class="info-strip">
+        <div class="info-strip-icon">⏱️</div>
+        <div>
+          <span style="display:block; font-size:9.5px; font-weight:700; color:#8c7b74;">ESTIMASI SIAP AMBIL</span>
+          <strong style="font-size:12.5px; color:#2d1810;">10 – 15 Menit Setelah Bayar</strong>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-strip-icon">🏪</div>
+        <div>
+          <span style="display:block; font-size:9.5px; font-weight:700; color:#8c7b74;">LOKASI PENGAMBILAN</span>
+          <strong style="font-size:12.5px; color:#2d1810;">Dapur Utama Kedaiku</strong>
+          <span style="display:block; font-size:11px; color:#7c6f69;">Jln. Pahlawan Kec. Kajen Kab. Pekalongan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Struk Rincian Pesanan Pelanggan -->
+    <section class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:36px; height:36px; border-radius:50%; background:#a9320f; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800;">K</div>
+          <div>
+            <strong style="font-size:14px; color:#2d1810;">Kedaiku Mandiri</strong>
+            <span style="display:block; font-size:10.5px; color:#a9320f; font-weight:600;">Dapur Segar & Resep Warisan</span>
+          </div>
+        </div>
+        <span id="receipt-method-badge" style="background:#faeee8; color:#a9320f; font-size:10px; font-weight:800; padding:4px 9px; border-radius:999px;">QRIS</span>
+      </div>
+
+      <!-- Daftar Menu Asli yang Dipesan Pelanggan -->
+      <div id="receipt-items-container"></div>
+
+      <div id="receipt-special-note" class="hidden" style="background:#fdf9f7; padding:8px 10px; border-radius:10px; font-size:11px; color:#6e5d56; margin:8px 0;"></div>
+
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid #f0e6e1;">
+        <div class="summary-row">
+          <span id="receipt-subtotal-label">Subtotal (0 item)</span>
+          <strong id="receipt-subtotal-val">Rp 0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Biaya Layanan Kedai</span>
+          <strong style="color:#a9320f;">GRATIS</strong>
+        </div>
+        <div class="summary-row">
+          <span>Diskon Promo Jajan</span>
+          <span>Rp 0</span>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+        <strong style="font-size:14.5px; color:#2d1810;">Total Pembayaran</strong>
+        <strong id="receipt-grand-total" style="font-size:19px; font-weight:800; color:#a9320f;">Rp 0</strong>
+      </div>
+
+      <div class="poin-earned-bar">
+        <span>🪙 Poin Kedaiku Diperoleh</span>
+        <strong id="receipt-poin-earned" style="color:#a9320f;">+0 Poin</strong>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <a href="pesanan.html" class="primary-action-btn" style="width:100%;">
+      <span>🍴</span>
+      <span>Pantau Status Pesanan Dapur</span>
+    </a>
+
+    <a href="menu.html" class="secondary-home-btn">
+      <span>🏠</span>
+      <span>Ke Beranda</span>
+    </a>
+
+    <div style="background:#faeee8; border-radius:999px; padding:9px; text-align:center; font-size:11px; font-weight:700; color:#5c3a2e; margin-top:12px;">
+      💬 Butuh bantuan? Chat Mbok Kedaiku via WhatsApp
+    </div>
+  </main>
+
+  <script>
+    const order = JSON.parse(localStorage.getItem('kedaiku_active_order') || 'null');
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    if (order) {
+      document.getElementById('receipt-header-title').textContent = `Kedaiku Pembayaran ${order.method}`;
+      document.getElementById('success-order-no').textContent = '#' + order.orderNumber;
+      document.getElementById('success-queue-code').textContent = order.queueNumber;
+      document.getElementById('success-timestamp').textContent = '🕒 ' + (order.paidAt || 'Hari ini');
+      document.getElementById('receipt-method-badge').textContent = order.method;
+
+      const totalQty = order.items.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('receipt-subtotal-label').textContent = `Subtotal (${totalQty} item)`;
+      document.getElementById('receipt-subtotal-val').textContent = formatRupiah(order.total);
+      document.getElementById('receipt-grand-total').textContent = formatRupiah(order.total);
+      document.getElementById('receipt-poin-earned').textContent = `+${order.points} Poin`;
+
+      if (order.specialNote) {
+        const noteBox = document.getElementById('receipt-special-note');
+        noteBox.textContent = `📝 Catatan Khusus: "${order.specialNote}"`;
+        noteBox.classList.remove('hidden');
+      }
+
+      document.getElementById('receipt-items-container').innerHTML = order.items.map(item => `
+        <div class="receipt-item">
+          <div>
+            <strong>${item.qty}x ${item.name}</strong>
+            <small>${item.note ? item.note : 'Original hangat & segar'}</small>
+          </div>
+          <span class="receipt-price">${formatRupiah(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+    }
+  </script>
+<script src="kedaiku-sync.js"></script>
+</body>
+</html>

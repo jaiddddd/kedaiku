@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku POS - Tambah Menu Baru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #fbf5f1;
+      color: #2d1810;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .pos-sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      border-right: 1px solid #f0e4dd;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px 20px;
+    }
+
+    .sb-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .sb-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.1;
+    }
+
+    .sb-brand-text span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #8c7b74;
+      margin-top: 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6e5d56;
+    }
+
+    .sb-link.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    .sb-bottom-box {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    /* Main Workspace */
+    .pos-main {
+      flex: 1;
+      padding: 24px 32px 48px;
+      min-width: 0;
+    }
+
+    .back-row {
+      margin-bottom: 16px;
+    }
+
+    .back-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #ffffff;
+      border: 1px solid #eadad2;
+      color: #2d1810;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .form-layout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      max-width: 980px;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        flex-direction: column;
+      }
+      .pos-sidebar {
+        width: 100%;
+      }
+      .form-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-card-box {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(45, 24, 16, 0.04);
+    }
+
+    .form-card-box h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .form-card-box p.sub {
+      font-size: 12px;
+      color: #7c6f69;
+      margin-bottom: 20px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      background-color: #fdf6f2;
+      border: 1.5px solid #eadad2;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: #2d1810;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: #a9320f;
+      background-color: #ffffff;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Category Choice Cards */
+    .cat-radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cat-choice-card {
+      background-color: #fdf6f2;
+      border: 1.5px solid #eadad2;
+      border-radius: 16px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .cat-choice-card.selected {
+      background-color: #fae3d7;
+      border-color: #a9320f;
+    }
+
+    .cat-choice-card strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .cat-choice-card span {
+      display: block;
+      font-size: 10.5px;
+      color: #6e5d56;
+    }
+
+    /* Upload Photo Box */
+    .upload-drop-area {
+      border: 2px dashed #dfbcae;
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-drop-area:hover {
+      background-color: #fae3d7;
+    }
+
+    .upload-drop-area strong {
+      display: block;
+      font-size: 12.5px;
+      color: #a9320f;
+      margin-bottom: 3px;
+    }
+
+    .upload-drop-area span {
+      font-size: 11px;
+      color: #7c6f69;
+    }
+
+    .btn-submit-new-menu {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+    }
+
+    /* Right Live Preview Card */
+    .preview-card-wrap {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 24px;
+      padding: 20px;
+      height: fit-content;
+    }
+
+    .preview-card-wrap h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .preview-card-wrap p.p-sub {
+      font-size: 11px;
+      color: #7c6f69;
+      margin-bottom: 14px;
+    }
+
+    .mock-phone-card {
+      border: 1px solid #f0e4dd;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .mock-phone-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background-color: #fdf2ec;
+    }
+
+    .mock-phone-body {
+      padding: 14px;
+    }
+
+    .mock-cat-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .mock-phone-body h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .mock-phone-body p {
+      font-size: 11.5px;
+      color: #6e5d56;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .mock-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid #f7efeb;
+    }
+
+    .mock-foot strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    .mock-foot span {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="pos-sidebar">
+    <div>
+      <div class="sb-brand">
+        <div class="sb-logo">🏪</div>
+        <div class="sb-brand-text">
+          <strong>Kedaiku POS</strong>
+          <span>POS & SISTEM DAPUR</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="admin.html" class="sb-link">
+          <span>📋</span>
+          <span>Pantau Pesanan Aktif</span>
+        </a>
+        <a href="admin-menu.html" class="sb-link active">
+          <span>🍱</span>
+          <span>Menu & Stok</span>
+        </a>
+        <a href="admin-laporan.html" class="sb-link">
+          <span>📊</span>
+          <span>Laporan Kas & Riwayat</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sb-bottom-box">
+      <strong>Terminal Kasir #01</strong>
+      <span>v2.4.0 Online</span>
+    </div>
+  </aside>
+
+  <main class="pos-main">
+    <div class="back-row">
+      <a href="admin-menu.html" class="back-link-pill">← Kembali ke Manajemen Menu & Stok</a>
+    </div>
+
+    <div class="form-layout-grid">
+      <!-- Form Input Menu Baru -->
+      <section class="form-card-box">
+        <h1>Tambah Menu Baru Kedaiku</h1>
+        <p class="sub">Menu yang ditambahkan akan langsung muncul di halaman Admin & Aplikasi Pelanggan.</p>
+
+        <form onsubmit="submitNewMenu(event)">
+          <div class="field-group">
+            <label for="menu-name">Nama Menu *</label>
+            <input type="text" id="menu-name" class="field-input" placeholder="Contoh: Cireng Bumbu Rujak" required oninput="updatePreview()">
+          </div>
+
+          <div class="field-group">
+            <label>Kategori Menu *</label>
+            <div class="cat-radio-grid">
+              <div class="cat-choice-card selected" id="cat-card-ringan" onclick="selectCategory('ringan')">
+                <span style="font-size:20px;">🍿</span>
+                <div>
+                  <strong>Makanan Ringan</strong>
+                  <span>Camilan & Jajanan</span>
+                </div>
+              </div>
+              <div class="cat-choice-card" id="cat-card-berat" onclick="selectCategory('berat')">
+                <span style="font-size:20px;">🍜</span>
+                <div>
+                  <strong>Makanan Berat</strong>
+                  <span>Menu Utama & Kenyang</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col-row">
+            <div class="field-group">
+              <label for="menu-price">Harga Jual (Rp) *</label>
+              <input type="number" id="menu-price" class="field-input" value="10000" min="1000" step="500" required oninput="updatePreview()">
+            </div>
+            <div class="field-group">
+              <label for="menu-stock">Stok Porsi Awal *</label>
+              <input type="number" id="menu-stock" class="field-input" value="20" min="1" required oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="menu-desc">Keterangan Menu *</label>
+            <textarea id="menu-desc" class="field-textarea" placeholder="Contoh: Cireng krispi di luar lembut di dalam dengan sambal rujak pedas manis..." required oninput="updatePreview()"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Foto Menu *</label>
+            <div class="upload-drop-area" onclick="document.getElementById('menu-photo-file').click()">
+              <strong>📸 Pilih / Unggah Foto Menu</strong>
+              <span>Format JPG, PNG, atau WEBP (Otomatis tampil di aplikasi pelanggan)</span>
+            </div>
+            <input type="file" id="menu-photo-file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+          </div>
+
+          <button type="submit" class="btn-submit-new-menu">✓ Simpan & Terbitkan Menu Baru</button>
+        </form>
+      </section>
+
+      <!-- Live Preview Card -->
+      <aside class="preview-card-wrap">
+        <h2>Pratinjau di Aplikasi Pelanggan</h2>
+        <p class="p-sub">Tampilan langsung saat dilihat pelanggan</p>
+
+        <div class="mock-phone-card">
+          <img id="prev-img" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80" alt="Pratinjau Menu">
+          <div class="mock-phone-body">
+            <span class="mock-cat-pill" id="prev-cat">🍿 Makanan Ringan</span>
+            <h3 id="prev-name">Nama Menu Baru</h3>
+            <p id="prev-desc">Keterangan rasa dan detail penyajian menu akan tampil di sini.</p>
+            <div class="mock-foot">
+              <strong id="prev-price">Rp 10.000</strong>
+              <span id="prev-stock">● Tersedia (20 Porsi)</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('kedaiku_admin_auth') !== 'true') {
+      window.location.href = 'admin-login.html';
+    }
+
+    let chosenCategory = 'ringan';
+    let uploadedImageData = 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80';
+
+    function selectCategory(cat) {
+      chosenCategory = cat;
+      document.getElementById('cat-card-ringan').classList.toggle('selected', cat === 'ringan');
+      document.getElementById('cat-card-berat').classList.toggle('selected', cat === 'berat');
+      updatePreview();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedImageData = e.target.result;
+        document.getElementById('prev-img').src = uploadedImageData;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePreview() {
+      const name = document.getElementById('menu-name').value.trim() || 'Nama Menu Baru';
+      const desc = document.getElementById('menu-desc').value.trim() || 'Keterangan rasa dan detail penyajian menu akan tampil di sini.';
+      const price = Number(document.getElementById('menu-price').value || 10000);
+      const stock = Number(document.getElementById('menu-stock').value || 20);
+
+      document.getElementById('prev-name').textContent = name;
+      document.getElementById('prev-desc').textContent = desc;
+      document.getElementById('prev-price').textContent = 'Rp ' + price.toLocaleString('id-ID');
+      document.getElementById('prev-stock').textContent = `● Tersedia (${stock} Porsi)`;
+      document.getElementById('prev-cat').textContent = chosenCategory === 'ringan'
+        ? '🍿 Makanan Ringan'
+        : '🍜 Makanan Berat';
+    }
+
+    function submitNewMenu(e) {
+      e.preventDefault();
+      const name = document.getElementById('menu-name').value.trim();
+      const desc = document.getElementById('menu-desc').value.trim();
+      const price = Number(document.getElementById('menu-price').value || 10000);
+      const stock = Number(document.getElementById('menu-stock').value || 20);
+
+      const catalog = JSON.parse(localStorage.getItem('kedaiku_menu_catalog') || '[]');
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4);
+
+      catalog.push({
+        id: slug,
+        name: name,
+        price: price,
+        desc: desc,
+        category: chosenCategory,
+        stock: stock,
+        soldOut: stock <= 0,
+        image: uploadedImageData
+      });
+
+      localStorage.setItem('kedaiku_menu_catalog', JSON.stringify(catalog));
+      alert(`Menu "${name}" berhasil ditambahkan ke kategori ${chosenCategory === 'ringan' ? 'Makanan Ringan' : 'Makanan Berat'}!`);
+      window.location.href = 'admin-menu.html';
+    }
+    // ... kode JavaScript lain di atas sini ...
+
+    const savedProf = JSON.parse(localStorage.getItem('kedaiku_cashier_profile') || 'null');
+    if (savedProf?.name) {
+      document.querySelectorAll('.kedai-owner-chip span').forEach(el => el.textContent = savedProf.name);
+    }
+  </script>
+  <script src="kedaiku-sync.js"></script>
+</body>
+</html>

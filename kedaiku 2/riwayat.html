@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Riwayat Pesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    .header-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero Banner Riwayat */
+    .history-hero-banner {
+      background: linear-gradient(135deg, #fbe9df 0%, #f7dfd2 100%);
+      border-radius: 24px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .loyal-pill {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .history-hero-banner h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .history-hero-banner p {
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.45;
+    }
+
+    .bowl-circle-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: #f3cbb8;
+      color: #a9320f;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Filter Chips */
+    .filter-tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .filter-chip {
+      border: 1px solid #efe4de;
+      background-color: #ffffff;
+      color: #5c3a2e;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      border-color: #a9320f;
+    }
+
+    /* History Order Card */
+    .history-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .hc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .hc-id-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hc-receipt-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .hc-id-group strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .hc-id-group span {
+      display: block;
+      font-size: 10.5px;
+      color: #8c7b74;
+    }
+
+    .status-selesai-pill {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Inner Item Box */
+    .hc-items-box {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hc-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hc-menu-list {
+      flex: 1;
+      font-size: 11.5px;
+      color: #6e5d56;
+      line-height: 1.45;
+    }
+
+    .hc-menu-list strong {
+      color: #2d1810;
+      font-size: 12.5px;
+    }
+
+    /* Payment Row */
+    .hc-pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .hc-pay-left span {
+      display: block;
+      font-size: 10px;
+      color: #8c7b74;
+    }
+
+    .hc-pay-left strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .method-chip {
+      background-color: #faeee8;
+      color: #5c3a2e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Card Action Buttons */
+    .hc-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+    }
+
+    .btn-lihat-nota {
+      background-color: #f7e6de;
+      color: #2d1810;
+      border: none;
+      padding: 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pesan-lagi {
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Bottom Promo Dapur Card */
+    .kitchen-promo-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f7dfd2 100%);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .kitchen-promo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Modal Detail Nota */
+    .nota-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 24, 16, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 140;
+    }
+
+    .nota-card {
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 22px 18px;
+      max-width: 360px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="profil.html" class="circle-btn" aria-label="Kembali ke Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Riwayat Pesanan</h1>
+        </div>
+      </div>
+
+      <div class="header-actions-right">
+        <a href="https://wa.me/6281234567890" target="_blank" class="circle-btn" aria-label="Bantuan">🎧</a>
+        <a href="profil.html" class="circle-btn solid-brand" aria-label="Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="history-hero-banner">
+      <div>
+        <span class="loyal-pill">✪ PELANGGAN SETIA KEDAI</span>
+        <h2 id="hero-total-orders">0 Pesanan Kudapan</h2>
+        <p>Terima kasih telah menemani cita rasa khas nusantara!</p>
+      </div>
+      <div class="bowl-circle-icon">🍜</div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs-row">
+      <button type="button" class="filter-chip active" data-filter="all" onclick="setHistoryFilter('all')">Semua Pesanan</button>
+      <button type="button" class="filter-chip" data-filter="selesai" id="tab-selesai-count" onclick="setHistoryFilter('selesai')">Selesai (0)</button>
+      <button type="button" class="filter-chip" data-filter="batal" onclick="setHistoryFilter('batal')">Dibatalkan (0)</button>
+    </div>
+
+    <!-- List Riwayat Pesanan Pelanggan -->
+    <div id="history-list-container"></div>
+
+    <!-- Bottom Kitchen Info Card -->
+    <section class="kitchen-promo-card">
+      <div class="kitchen-promo-icon">🍲</div>
+      <div>
+        <h3 style="font-size:13.5px; font-weight:800; color:#2d1810; margin-bottom:4px;">Hangat Langsung dari Dapur</h3>
+        <p style="font-size:11px; color:#6e5d56; line-height:1.45; margin-bottom:8px;">
+          Setiap pesanan dimasak fresh langsung dari dapur Kedaiku tanpa perantara. Butuh pesanan khusus acara keluarga atau kantor?
+        </p>
+        <a href="https://wa.me/6281234567890" target="_blank" style="font-size:11.5px; font-weight:800; color:#a9320f; text-decoration:none;">
+          Hubungi Dapur Kami Langsung →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Lihat Nota -->
+  <div id="nota-modal" class="nota-backdrop hidden" onclick="closeNotaModal()">
+    <div class="nota-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:16px; color:#2d1810;" id="nota-title">Nota #KD-88</strong>
+        <button type="button" onclick="closeNotaModal()" style="border:none; background:#faeee8; width:30px; height:30px; border-radius:50%; font-weight:700; cursor:pointer;">✕</button>
+      </div>
+      <div id="nota-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const menuImages = {
+      'Ayam Geprek': 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=250&q=80',
+      'Mie Jebew': 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=250&q=80',
+      'Mie Omlet Telur': 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=250&q=80',
+      'Mie spageti': 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=250&q=80',
+      'Udang Keju': 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=250&q=80',
+      'Udang Rambutan': 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80',
+      'Lumpia Beef': 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=250&q=80',
+      'Basreng': 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=250&q=80',
+      'Roti Bakar Coklat Keju': 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=250&q=80',
+      'Piscok': 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=250&q=80',
+      'Otak-Otak': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=250&q=80',
+      'Dimsum Ayam': 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=250&q=80',
+      'Sosis Bakar': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=250&q=80'
+    };
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    const historyData = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+    let currentFilter = 'all';
+
+    document.getElementById('hero-total-orders').textContent = `${historyData.length} Pesanan Kudapan`;
+    document.getElementById('tab-selesai-count').textContent = `Selesai (${historyData.length})`;
+
+    function setHistoryFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('history-list-container');
+
+      if (currentFilter === 'batal' || historyData.length === 0) {
+        container.innerHTML = `
+          <div style="background:#ffffff; border:1px solid #f2e8e3; border-radius:22px; padding:32px 18px; text-align:center;">
+            <div style="font-size:34px; margin-bottom:8px;">🧾</div>
+            <strong style="font-size:14px; color:#2d1810; display:block; margin-bottom:4px;">
+              ${currentFilter === 'batal' ? 'Tidak Ada Pesanan Dibatalkan' : 'Belum Ada Riwayat Pesanan'}
+            </strong>
+            <p style="font-size:11.5px; color:#7c6f69; margin-bottom:14px;">
+              ${currentFilter === 'batal' ? 'Semua pesananmu berhasil dinikmati dengan lancar!' : 'Pesanan yang sudah kamu selesaikan akan muncul otomatis di sini.'}
+            </p>
+            <a href="daftar-menu.html?mode=all" class="primary-action-btn" style="display:inline-flex; padding:10px 20px; font-size:12px;">Mulai Jajan Sekarang</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = historyData.map((ord, idx) => {
+        const firstItem = ord.items[0] || { name: 'Ayam Geprek', qty: 1 };
+        const thumbUrl = menuImages[firstItem.name] || 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80';
+        const itemsLines = ord.items.map((it, i) =>
+          i === 0 ? `<strong>${it.qty}× ${it.name}</strong>` : `<div>${it.qty}× ${it.name}</div>`
+        ).join('');
+
+        return `
+          <article class="history-card">
+            <div class="hc-top-row">
+              <div class="hc-id-group">
+                <div class="hc-receipt-icon">🧾</div>
+                <div>
+                  <strong>#${ord.queueNumber || ord.orderNumber}</strong>
+                  <span>${ord.completedAt || 'Selesai hari ini'}</span>
+                </div>
+              </div>
+              <span class="status-selesai-pill">● Selesai</span>
+            </div>
+
+            <div class="hc-items-box">
+              <img src="${thumbUrl}" alt="${firstItem.name}" class="hc-thumb">
+              <div class="hc-menu-list">
+                ${itemsLines}
+              </div>
+            </div>
+
+            <div class="hc-pay-row">
+              <div class="hc-pay-left">
+                <span>Total Pembayaran</span>
+                <strong>${formatRupiah(ord.total)}</strong>
+              </div>
+              <span class="method-chip">${ord.method === 'QRIS' ? '📱 QRIS Dapur Kedai' : '🏦 ' + ord.method}</span>
+            </div>
+
+            <div class="hc-btn-row">
+              <button type="button" class="btn-lihat-nota" onclick="openNota(${idx})">Lihat Nota</button>
+              <button type="button" class="btn-pesan-lagi" onclick="reorderItems(${idx})">
+                <span>↻</span>
+                <span>Pesan Lagi</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openNota(idx) {
+      const ord = historyData[idx];
+      if (!ord) return;
+
+      document.getElementById('nota-title').textContent = `Nota #${ord.orderNumber} (${ord.queueNumber})`;
+      const itemsHtml = ord.items.map(it => `
+        <div style="display:flex; justify-content:space-between; font-size:12px; padding:6px 0; border-bottom:1px dashed #efe4de;">
+          <div>
+            <strong style="color:#2d1810;">${it.qty}× ${it.name}</strong>
+            <div style="font-size:10.5px; color:#8c7b74;">${it.note || 'Original'}</div>
+          </div>
+          <strong style="color:#2d1810;">${formatRupiah(it.price * it.qty)}</strong>
+        </div>
+      `).join('');
+
+      const ratingHtml = ord.rating ? `
+        <div style="margin-top:12px; background:#fdf6f2; padding:10px; border-radius:12px; font-size:11.5px;">
+          <strong style="color:#a9320f;">Ulasanmu: ${'★'.repeat(ord.rating)}</strong>
+          ${ord.reviewText ? `<p style="color:#5c3a2e; margin-top:4px;">"${ord.reviewText}"</p>` : ''}
+          ${ord.reviewPhoto ? `<img src="${ord.reviewPhoto}" style="width:100%; max-height:140px; object-fit:cover; border-radius:10px; margin-top:8px;">` : ''}
+        </div>
+      ` : '';
+
+      document.getElementById('nota-body').innerHTML = `
+        <p style="font-size:11px; color:#8c7b74; margin-bottom:10px;">Selesai: ${ord.completedAt || '-'}</p>
+        ${itemsHtml}
+        <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:13.5px;">
+          <strong>Total Dibayar (${ord.method})</strong>
+          <strong style="color:#a9320f;">${formatRupiah(ord.total)}</strong>
+        </div>
+        ${ratingHtml}
+      `;
+      document.getElementById('nota-modal').classList.remove('hidden');
+    }
+
+    function closeNotaModal() {
+      document.getElementById('nota-modal').classList.add('hidden');
+    }
+
+    function reorderItems(idx) {
+      const ord = historyData[idx];
+      if (!ord) return;
+      const clonedCart = ord.items.map(it => ({ ...it }));
+      localStorage.setItem('kedaiku_cart', JSON.stringify(clonedCart));
+      window.location.href = 'keranjang.html';
+    }
+
+    renderHistoryList();
+  </script>
+<script src="sync-pesanan-pelanggan.js"></script>
+</body>
+</html>

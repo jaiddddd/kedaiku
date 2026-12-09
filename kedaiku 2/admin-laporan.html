@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku POS - Laporan Kas & Penjualan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #fbf5f1;
+      color: #2d1810;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .pos-sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      border-right: 1px solid #f0e4dd;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px 20px;
+    }
+
+    .sb-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .sb-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.1;
+    }
+
+    .sb-brand-text span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #8c7b74;
+      margin-top: 2px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6e5d56;
+      transition: all 0.2s ease;
+    }
+
+    .sb-link:hover {
+      background-color: #fdf4ef;
+      color: #a9320f;
+    }
+
+    .sb-link.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    .sb-bottom-box {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .sb-bottom-box strong {
+      display: block;
+      color: #2d1810;
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+
+    .logout-pos-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #a9320f;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 10.5px;
+    }
+
+    /* Main Area */
+    .pos-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pos-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f0e4dd;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-pills-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-status-pill {
+      background-color: #fdf2ec;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-orange {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #d9531e;
+    }
+
+    .today-counter-pill {
+      font-size: 11.5px;
+      color: #6e5d56;
+      font-weight: 600;
+    }
+
+    .sync-badge {
+      background-color: #f6ebe5;
+      color: #5c3a2e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kedai-owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .owner-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .pos-workspace {
+      padding: 20px 24px 48px;
+      flex: 1;
+    }
+
+    /* Top Title & Controls */
+    .report-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .bread-badge {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .bread-date {
+      font-size: 11px;
+      color: #7c6f69;
+      font-weight: 600;
+    }
+
+    .report-top-left h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .report-top-left p {
+      font-size: 11.5px;
+      color: #7c6f69;
+    }
+
+    .report-top-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .period-and-expense-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .period-switcher {
+      background-color: #ffffff;
+      border: 1px solid #eadad2;
+      border-radius: 999px;
+      padding: 3px;
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .period-btn {
+      border: none;
+      background: transparent;
+      color: #6e5d56;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .period-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    .btn-record-expense {
+      background-color: #fae3d7;
+      border: 1px solid #f0cbb7;
+      color: #a9320f;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-export-excel {
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    /* 4 KPI Summary Cards */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-card-top span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7c6f69;
+    }
+
+    .kpi-icon-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .kpi-amount {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 6px;
+    }
+
+    .kpi-amount.expense-red {
+      color: #a9320f;
+    }
+
+    .kpi-sub-note {
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .kpi-trend-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    /* Middle Grid: Weekly Chart + Cash Drawer Summary */
+    .mid-analytics-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .mid-analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 24px;
+      padding: 18px 20px;
+    }
+
+    .panel-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-head-row h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 2px;
+    }
+
+    .panel-head-row p {
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .legend-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .leg-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: #fdf2ec;
+      color: #6e5d56;
+    }
+
+    .leg-pill.active {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    /* Bar Chart */
+    .bar-chart-area {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 165px;
+      padding: 12px 6px 4px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bar-val-top {
+      font-size: 9px;
+      font-weight: 800;
+      color: #7c6f69;
+    }
+
+    .bar-col.is-today .bar-val-top {
+      color: #a9320f;
+    }
+
+    .bar-pillar {
+      width: 100%;
+      max-width: 34px;
+      background-color: #f8d8c9;
+      border-radius: 10px 10px 6px 6px;
+      min-height: 16px;
+      transition: height 0.3s ease;
+    }
+
+    .bar-col.is-today .bar-pillar {
+      background-color: #a9320f;
+    }
+
+    .bar-day-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7c6f69;
+    }
+
+    .bar-col.is-today .bar-day-label {
+      color: #a9320f;
+      font-weight: 800;
+    }
+
+    .chart-avg-footer {
+      background-color: #fdf4ef;
+      border-radius: 12px;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-top: 12px;
+    }
+
+    .chart-avg-footer span {
+      color: #6e5d56;
+      font-weight: 600;
+    }
+
+    .chart-avg-footer strong {
+      color: #a9320f;
+      font-weight: 800;
+    }
+
+    /* Cash Drawer Summary */
+    .drawer-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed #efe2db;
+      font-size: 12px;
+    }
+
+    .drawer-line span {
+      color: #6e5d56;
+      font-weight: 600;
+    }
+
+    .drawer-line strong {
+      color: #2d1810;
+      font-weight: 800;
+    }
+
+    .drawer-total-box {
+      background-color: #fdf4ef;
+      border: 1px solid #f0dcd2;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-total-box small {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: #a9320f;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .drawer-total-box span {
+      font-size: 10px;
+      color: #6e5d56;
+    }
+
+    .drawer-total-box strong {
+      font-size: 19px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    /* Transaction History Table Panel */
+    .ledger-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .ledger-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-tab {
+      background-color: #fdf4ef;
+      border: none;
+      color: #5c3a2e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ledger-tab.active {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.cash-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    table.cash-table th {
+      background-color: #fdf2ec;
+      color: #7c6f69;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    table.cash-table th:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+
+    table.cash-table th:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+
+    table.cash-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f6ece7;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+
+    .td-time {
+      color: #7c6f69;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .td-desc strong {
+      display: block;
+      color: #2d1810;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    .td-desc span {
+      display: block;
+      color: #7c6f69;
+      font-size: 10.5px;
+      margin-top: 2px;
+    }
+
+    .cat-pill-sale {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cat-pill-exp {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .amt-plus {
+      color: #a9320f;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .amt-minus {
+      color: #dc2626;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-chip-done {
+      background-color: #fdf4ef;
+      color: #5c3a2e;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toast-pos {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background-color: #2d1810;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .toast-pos.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="pos-sidebar">
+    <div>
+      <div class="sb-brand">
+        <div class="sb-logo">🏪</div>
+        <div class="sb-brand-text">
+          <strong>Kedaiku POS</strong>
+          <span>POS & SISTEM DAPUR</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="admin.html" class="sb-link">
+          <span>📋</span>
+          <span>Pantau Pesanan Aktif</span>
+        </a>
+        <a href="admin-menu.html" class="sb-link">
+          <span>🍱</span>
+          <span>Menu & Stok</span>
+        </a>
+        <a href="admin-laporan.html" class="sb-link active">
+          <span>📊</span>
+          <span>Laporan Kas & Riwayat</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sb-bottom-box">
+      <strong>Terminal Kasir #01</strong>
+      <span>v2.4.0 Online</span><br>
+      <a href="admin-login.html" class="logout-pos-link" onclick="localStorage.removeItem('kedaiku_admin_auth')">↪ Kunci Kasir (PIN)</a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="pos-main">
+    <header class="pos-header">
+      <div class="header-pills-left">
+        <span class="open-status-pill"><span class="dot-orange"></span> Kedai Buka</span>
+        <span class="today-counter-pill">📋 Total Hari Ini: <strong id="header-orders-count">0 Pesanan</strong></span>
+      </div>
+
+      <div class="header-pills-left">
+        <span class="sync-badge"><span class="dot-orange"></span> Tersinkronisasi</span>
+       <a href="admin-profil.html" class="kedai-owner-chip" style="text-decoration:none; color:#2d1810; cursor:pointer;" title="Buka Profil Kasir & Pengaturan">
+          <span>Kedai Ku</span>
+          <div class="owner-avatar">👤</div>
+        </a>
+      </div>
+    </header>
+
+    <main class="pos-workspace">
+      <div class="report-top-row">
+        <div class="report-top-left">
+          <div class="breadcrumb-line">
+            <span class="bread-badge">KEUANGAN & KASIR</span>
+            <span class="bread-date" id="report-date-label">Hari Ini</span>
+          </div>
+          <h1>Laporan Kas & Penjualan</h1>
+          <p>Pantau arus kas masuk dari pesanan pelanggan, pengeluaran belanja bahan baku, dan ekspor laporan harian/mingguan/bulanan.</p>
+        </div>
+
+        <div class="report-top-actions">
+          <div class="period-and-expense-row">
+            <div class="period-switcher">
+              <button type="button" class="period-btn active" onclick="setPeriod('daily', this)">Hari Ini</button>
+              <button type="button" class="period-btn" onclick="setPeriod('weekly', this)">Minggu Ini</button>
+              <button type="button" class="period-btn" onclick="setPeriod('monthly', this)">Bulan Ini</button>
+            </div>
+            <a href="admin-pengeluaran.html" class="btn-record-expense">🧾 Catat Pengeluaran</a>
+          </div>
+
+          <button type="button" class="btn-export-excel" onclick="exportToExcelCSV()">
+            📥 Ekspor Excel (.xlsx) / CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <span>Total Penjualan Kotor</span>
+            <div class="kpi-icon-circle">💰</div>
+          </div>
+          <div class="kpi-amount" id="kpi-gross-sales">Rp 0</div>
+          <div class="kpi-sub-note">
+            <span class="kpi-trend-pill" id="kpi-period-tag">Hari Ini</span>
+            <span id="kpi-total-tx">0 pesanan masuk</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <span>Pemasukan QRIS & Transfer</span>
+            <div class="kpi-icon-circle">📱</div>
+          </div>
+          <div class="kpi-amount" id="kpi-digital-sales">Rp 0</div>
+          <div class="kpi-sub-note" id="kpi-digital-sub">0 Transaksi • 0% omzet</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <span>Pemasukan Tunai / Laci Kas</span>
+            <div class="kpi-icon-circle">💵</div>
+          </div>
+          <div class="kpi-amount" id="kpi-cash-sales">Rp 0</div>
+          <div class="kpi-sub-note" id="kpi-cash-sub">0 Transaksi • 0% omzet</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <span>Pengeluaran Bahan Baku</span>
+            <div class="kpi-icon-circle">🛒</div>
+          </div>
+          <div class="kpi-amount expense-red" id="kpi-expense-total">Rp 0</div>
+          <div class="kpi-sub-note" id="kpi-expense-sub">0 Catatan Belanja</div>
+        </div>
+      </section>
+
+      <!-- Middle Grid: Chart + Cash Drawer Summary -->
+      <section class="mid-analytics-grid">
+        <div class="panel-card">
+          <div class="panel-head-row">
+            <div>
+              <h2>Tren Penjualan Mingguan</h2>
+              <p>Perbandingan omzet harian Senin - Minggu (dalam Rupiah)</p>
+            </div>
+            <div class="legend-pills">
+              <span class="leg-pill">● Hari Lain</span>
+              <span class="leg-pill active">● Hari Ini</span>
+            </div>
+          </div>
+
+          <div class="bar-chart-area" id="weekly-bar-chart"></div>
+
+          <div class="chart-avg-footer">
+            <span>Rata-rata penjualan harian minggu ini:</span>
+            <strong id="weekly-avg-sales">Rp 0 / hari</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head-row">
+            <div>
+              <h2>Ringkasan Laci Kas</h2>
+              <p>Shift Operasional • Kasir Utama</p>
+            </div>
+            <span class="bread-badge">● AKTIF</span>
+          </div>
+
+          <div class="drawer-line">
+            <span>Modal Awal Kasir</span>
+            <strong>Rp 300.000</strong>
+          </div>
+          <div class="drawer-line">
+            <span>Penjualan Tunai</span>
+            <strong style="color:#a9320f;" id="drawer-cash-in">+ Rp 0</strong>
+          </div>
+          <div class="drawer-line">
+            <span>Pengeluaran Tunai (Laci)</span>
+            <strong style="color:#dc2626;" id="drawer-cash-out">- Rp 0</strong>
+          </div>
+
+          <div class="drawer-total-box">
+            <div>
+              <small>TOTAL KAS FISIK SEHARUSNYA</small>
+              <span>Siap disetor & hitung fisik laci</span>
+            </div>
+            <strong id="drawer-physical-total">Rp 300.000</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Riwayat Transaksi & Arus Kas -->
+      <section class="panel-card">
+        <div class="ledger-header-flex">
+          <div>
+            <h2 style="font-size:15.5px; font-weight:800;">Riwayat Transaksi & Arus Kas</h2>
+            <p style="font-size:11px; color:#7c6f69;">Catatan real-time pemasukan penjualan dan pengeluaran belanja kedai</p>
+          </div>
+
+          <div class="ledger-tabs">
+            <button type="button" class="ledger-tab active" onclick="setLedgerFilter('all', this)">Semua Arus Kas</button>
+            <button type="button" class="ledger-tab" onclick="setLedgerFilter('income', this)">Pemasukan Penjualan</button>
+            <button type="button" class="ledger-tab" onclick="setLedgerFilter('expense', this)">Pengeluaran Bahan Baku</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cash-table">
+            <thead>
+              <tr>
+                <th>WAKTU</th>
+                <th>KETERANGAN / ID PESANAN</th>
+                <th>KATEGORI</th>
+                <th>METODE</th>
+                <th>NOMINAL</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-pos" class="toast-pos hidden"></div>
+
+  <script>
+    if (localStorage.getItem('kedaiku_admin_auth') !== 'true') {
+      window.location.href = 'admin-login.html';
+    }
+
+    const INITIAL_CASH_DRAWER = 300000;
+    let currentPeriod = 'daily';
+    let currentLedgerFilter = 'all';
+    let lastFilteredTransactions = [];
+
+    document.getElementById('report-date-label').textContent = new Date().toLocaleDateString('id-ID', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function getAllCombinedTransactions() {
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      const adminHistory = JSON.parse(localStorage.getItem('kedaiku_admin_history') || '[]');
+      const expenses = JSON.parse(localStorage.getItem('kedaiku_expenses') || '[]');
+
+      // Gabungkan pesanan dari posOrders dan adminHistory tanpa duplikat ID
+      const orderMap = new Map();
+      [...adminHistory, ...posOrders].forEach(o => {
+        if (o && o.id) orderMap.set(o.id, o);
+      });
+
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+      const list = [];
+
+      orderMap.forEach(order => {
+        const itemsSummary = (order.items || []).map(i => `${i.qty}x ${i.name}`).join(', ') || 'Pesanan Kedaiku';
+        const methodRaw = order.paymentMethod || 'QRIS Lunas';
+        let methodClean = 'QRIS';
+        if (methodRaw.toLowerCase().includes('bank') || methodRaw.toLowerCase().includes('tf')) {
+          methodClean = 'Transfer Bank';
+        } else if (methodRaw.toLowerCase().includes('tunai') || methodRaw.toLowerCase().includes('cash')) {
+          methodClean = 'Tunai';
+        }
+
+        list.push({
+          type: 'income',
+          dateKey: order.dateKey || todayStr,
+          time: order.orderClock || 'Hari ini',
+          title: `${order.id} ${order.customerName || 'Pelanggan'}`,
+          subtitle: itemsSummary,
+          category: 'Penjualan',
+          method: methodClean,
+          amount: Number(order.total || 0),
+          status: order.status === 'completed' ? 'Selesai' : 'Masuk'
+        });
+      });
+
+      expenses.forEach(exp => {
+        list.push({
+          type: 'expense',
+          dateKey: exp.dateKey || todayStr,
+          time: exp.time || 'Hari ini',
+          title: exp.title,
+          subtitle: `${exp.supplier || 'Belanja Kedai'}${exp.receiptNo ? ' • ' + exp.receiptNo : ''}`,
+          category: exp.category || 'Bahan Baku',
+          method: exp.sourceLabel || 'Tunai',
+          sourceCode: exp.sourceCode || 'cash',
+          amount: Number(exp.amount || 0),
+          status: 'Tercatat'
+        });
+      });
+
+      return list;
+    }
+
+    function filterByPeriod(transactions, period) {
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const currentMonthPrefix = todayKey.slice(0, 7);
+
+      const sevenDaysAgo = new Date();
+      sevenDaysAgo.setDate(now.getDate() - 6);
+      sevenDaysAgo.setHours(0, 0, 0, 0);
+
+      return transactions.filter(tx => {
+        if (period === 'daily') {
+          return tx.dateKey === todayKey;
+        }
+        if (period === 'weekly') {
+          const d = new Date(tx.dateKey + 'T00:00:00');
+          return !isNaN(d) ? d >= sevenDaysAgo : true;
+        }
+        if (period === 'monthly') {
+          return (tx.dateKey || '').startsWith(currentMonthPrefix);
+        }
+        return true;
+      });
+    }
+
+    function setPeriod(period, btn) {
+      currentPeriod = period;
+      document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderReport();
+    }
+
+    function setLedgerFilter(filter, btn) {
+      currentLedgerFilter = filter;
+      document.querySelectorAll('.ledger-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderReport();
+    }
+
+    function renderReport() {
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      document.getElementById('header-orders-count').textContent = `${posOrders.length} Pesanan`;
+
+      const allTx = getAllCombinedTransactions();
+      const periodTx = filterByPeriod(allTx, currentPeriod);
+      lastFilteredTransactions = periodTx;
+
+      const incomes = periodTx.filter(t => t.type === 'income');
+      const expenses = periodTx.filter(t => t.type === 'expense');
+
+      const grossTotal = incomes.reduce((s, t) => s + t.amount, 0);
+      const cashIncomes = incomes.filter(t => t.method === 'Tunai');
+      const digitalIncomes = incomes.filter(t => t.method !== 'Tunai');
+
+      const cashSalesTotal = cashIncomes.reduce((s, t) => s + t.amount, 0);
+      const digitalSalesTotal = digitalIncomes.reduce((s, t) => s + t.amount, 0);
+      const expenseTotal = expenses.reduce((s, t) => s + t.amount, 0);
+
+      const digitalPct = grossTotal > 0 ? Math.round((digitalSalesTotal / grossTotal) * 100) : 0;
+      const cashPct = grossTotal > 0 ? Math.round((cashSalesTotal / grossTotal) * 100) : 0;
+
+      const periodNames = { daily: 'Hari Ini', weekly: 'Minggu Ini', monthly: 'Bulan Ini' };
+      document.getElementById('kpi-period-tag').textContent = periodNames[currentPeriod];
+      document.getElementById('kpi-gross-sales').textContent = formatRp(grossTotal);
+      document.getElementById('kpi-total-tx').textContent = `${incomes.length} pesanan masuk`;
+
+      document.getElementById('kpi-digital-sales').textContent = formatRp(digitalSalesTotal);
+      document.getElementById('kpi-digital-sub').textContent = `${digitalIncomes.length} Transaksi • ${digitalPct}% omzet`;
+
+      document.getElementById('kpi-cash-sales').textContent = formatRp(cashSalesTotal);
+      document.getElementById('kpi-cash-sub').textContent = `${cashIncomes.length} Transaksi • ${cashPct}% omzet`;
+
+      document.getElementById('kpi-expense-total').textContent = formatRp(expenseTotal);
+      document.getElementById('kpi-expense-sub').textContent = `${expenses.length} Catatan Belanja`;
+
+      // Ringkasan Laci Kas (Tunai)
+      const cashOutDrawer = expenses
+        .filter(e => e.sourceCode === 'cash' || (e.method || '').toLowerCase().includes('tunai'))
+        .reduce((s, e) => s + e.amount, 0);
+      const physicalCash = INITIAL_CASH_DRAWER + cashSalesTotal - cashOutDrawer;
+
+      document.getElementById('drawer-cash-in').textContent = `+ ${formatRp(cashSalesTotal)}`;
+      document.getElementById('drawer-cash-out').textContent = `- ${formatRp(cashOutDrawer)}`;
+      document.getElementById('drawer-physical-total').textContent = formatRp(physicalCash);
+
+      // Tren Mingguan (Sen - Min) berdasarkan transaksi yang ada
+      renderWeeklyChart(allTx);
+
+      // Tabel Riwayat Arus Kas
+      const visibleLedger = periodTx.filter(t => {
+        if (currentLedgerFilter === 'income') return t.type === 'income';
+        if (currentLedgerFilter === 'expense') return t.type === 'expense';
+        return true;
+      });
+
+      const tbody = document.getElementById('ledger-tbody');
+      if (visibleLedger.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:32px; color:#7c6f69;">
+              Belum ada catatan transaksi penjualan atau pengeluaran pada periode <strong>${periodNames[currentPeriod]}</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = visibleLedger.map(tx => `
+        <tr>
+          <td class="td-time">${tx.time}</td>
+          <td class="td-desc">
+            <strong>${tx.title}</strong>
+            <span>${tx.subtitle}</span>
+          </td>
+          <td>
+            <span class="${tx.type === 'income' ? 'cat-pill-sale' : 'cat-pill-exp'}">${tx.category}</span>
+          </td>
+          <td style="font-weight:700; color:#5c3a2e;">${tx.method}</td>
+          <td class="${tx.type === 'income' ? 'amt-plus' : 'amt-minus'}">
+            ${tx.type === 'income' ? '+' : '-'}${formatRp(tx.amount)}
+          </td>
+          <td>
+            <span class="status-chip-done">● ${tx.status}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderWeeklyChart(allTx) {
+      const dayLabels = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      const orderedDays = [1, 2, 3, 4, 5, 6, 0]; // Sen - Min
+      const now = new Date();
+      const todayDayIdx = now.getDay();
+
+      // Hitung total penjualan per hari dalam 7 hari terakhir
+      const totalsByDay = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+      allTx.filter(t => t.type === 'income').forEach(t => {
+        const d = new Date((t.dateKey || '') + 'T00:00:00');
+        if (!isNaN(d)) {
+          totalsByDay[d.getDay()] += t.amount;
+        }
+      });
+
+      const maxVal = Math.max(...Object.values(totalsByDay), 100000);
+      const weekSum = Object.values(totalsByDay).reduce((a, b) => a + b, 0);
+      const avgDaily = Math.round(weekSum / 7);
+
+      document.getElementById('weekly-avg-sales').textContent = `${formatRp(avgDaily)} / hari`;
+
+      const chartEl = document.getElementById('weekly-bar-chart');
+      chartEl.innerHTML = orderedDays.map(dayIdx => {
+        const val = totalsByDay[dayIdx] || 0;
+        const heightPct = val === 0 ? 12 : Math.max(18, Math.round((val / maxVal) * 115));
+        const shortVal = val >= 1000000
+          ? (val / 1000000).toFixed(1) + 'jt'
+          : (val > 0 ? Math.round(val / 1000) + 'rb' : 'Rp 0');
+        const isToday = dayIdx === todayDayIdx;
+
+        return `
+          <div class="bar-col ${isToday ? 'is-today' : ''}">
+            <span class="bar-val-top">${shortVal}</span>
+            <div class="bar-pillar" style="height:${heightPct}px;"></div>
+            <span class="bar-day-label">${dayLabels[dayIdx]}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportToExcelCSV() {
+      const periodNames = { daily: 'Harian', weekly: 'Mingguan', monthly: 'Bulanan' };
+      const label = periodNames[currentPeriod] || 'Harian';
+      const rows = [
+        ['LAPORAN KAS & PENJUALAN KEDAIKU (' + label.toUpperCase() + ')'],
+        ['Tanggal Unduh', new Date().toLocaleString('id-ID')],
+        [],
+        ['Tanggal', 'Waktu', 'Keterangan / ID Pesanan', 'Detail Item / Supplier', 'Jenis Arus', 'Kategori', 'Metode Pembayaran', 'Nominal (Rp)', 'Status']
+      ];
+
+      lastFilteredTransactions.forEach(tx => {
+        rows.push([
+          tx.dateKey,
+          tx.time,
+          `"${(tx.title || '').replace(/"/g, '""')}"`,
+          `"${(tx.subtitle || '').replace(/"/g, '""')}"`,
+          tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
+          tx.category,
+          tx.method,
+          tx.type === 'income' ? tx.amount : -tx.amount,
+          tx.status
+        ]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Laporan-Kas-Kedaiku-${label}-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`📥 File Excel Laporan ${label} berhasil diunduh!`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-pos');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    renderReport();
+    const savedProf = JSON.parse(localStorage.getItem('kedaiku_cashier_profile') || 'null');
+if (savedProf?.name) {
+  document.querySelectorAll('.kedai-owner-chip span').forEach(el => el.textContent = savedProf.name);
+}
+  </script>
+<script src="kedaiku-sync.js"></script>
+</body>
+</html>

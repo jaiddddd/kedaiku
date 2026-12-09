@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku POS - Catat Pengeluaran Kedai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #fbf5f1;
+      color: #2d1810;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .pos-sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      border-right: 1px solid #f0e4dd;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px 20px;
+    }
+
+    .sb-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .sb-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .sb-brand-text span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #8c7b74;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6e5d56;
+    }
+
+    .sb-link.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    .sb-bottom-box {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    /* Main Area */
+    .pos-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pos-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f0e4dd;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-pills-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-status-pill {
+      background-color: #fdf2ec;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-orange {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #d9531e;
+    }
+
+    .kedai-owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .owner-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .pos-workspace {
+      padding: 20px 24px 48px;
+      flex: 1;
+    }
+
+    .top-bar-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .bread-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #a9320f;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .top-bar-flex h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 3px;
+    }
+
+    .top-bar-flex p {
+      font-size: 11.5px;
+      color: #7c6f69;
+    }
+
+    .btn-back-report {
+      background-color: #fae3d7;
+      color: #a9320f;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main 2-Column Layout */
+    .expense-layout-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        flex-direction: column;
+      }
+      .pos-sidebar {
+        width: 100%;
+      }
+      .expense-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-panel {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .form-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-head-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .form-head-left h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .form-head-left span {
+      font-size: 11px;
+      color: #7c6f69;
+    }
+
+    .time-pill-badge {
+      background-color: #fdf2ec;
+      color: #a9320f;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 8px;
+    }
+
+    /* Category Pills */
+    .exp-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-cat-btn {
+      background-color: #fdf4ef;
+      border: 1px solid #eadad2;
+      color: #5c3a2e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .exp-cat-btn.active {
+      background-color: #a9320f;
+      border-color: #a9320f;
+      color: #ffffff;
+    }
+
+    .helper-hint {
+      font-size: 10.5px;
+      color: #8c7b74;
+      margin-bottom: 16px;
+    }
+
+    /* Nominal Box */
+    .nominal-box-wrap {
+      background-color: #fdf6f2;
+      border: 1px solid #eadad2;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .nominal-top-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .nominal-input-row {
+      background-color: #ffffff;
+      border: 1.5px solid #eadad2;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .nominal-input-row span {
+      font-size: 18px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    .nominal-input-row input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 22px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .quick-add-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chip-btn {
+      background-color: #fae3d7;
+      border: none;
+      color: #a9320f;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .clear-nom-btn {
+      background-color: #ffffff;
+      border: 1px solid #eadad2;
+      color: #6e5d56;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Source of Funds Cards */
+    .source-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .source-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .source-card {
+      background-color: #fdf6f2;
+      border: 1.5px solid #eadad2;
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .source-card.selected {
+      background-color: #fae3d7;
+      border-color: #a9320f;
+    }
+
+    .source-card strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+      margin: 6px 0 3px;
+    }
+
+    .source-card p {
+      font-size: 10px;
+      color: #6e5d56;
+      line-height: 1.35;
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .text-field {
+      width: 100%;
+      background-color: #fdf6f2;
+      border: 1px solid #eadad2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #2d1810;
+      outline: none;
+    }
+
+    .text-field:focus {
+      border-color: #a9320f;
+      background-color: #ffffff;
+    }
+
+    .receipt-upload-box {
+      border: 1.5px dashed #dfbcae;
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      color: #6e5d56;
+    }
+
+    .form-footer-btns {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f2e8e3;
+    }
+
+    .btn-reset-form {
+      background: none;
+      border: none;
+      color: #6e5d56;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-save-expense {
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.24);
+    }
+
+    /* Right Column Impact & Today List */
+    .impact-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .impact-result-box {
+      background-color: #fdf4ef;
+      border: 1px solid #f0dcd2;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .impact-result-box span {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #7c6f69;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .impact-result-box strong {
+      font-size: 20px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    .today-exp-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5ebe6;
+      font-size: 11.5px;
+    }
+
+    .today-exp-item strong {
+      display: block;
+      color: #2d1810;
+      font-weight: 800;
+    }
+
+    .today-exp-item small {
+      color: #8c7b74;
+      font-size: 10px;
+    }
+
+    /* Modal Backdrop & Cards */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 24, 16, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 160;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .popup-card {
+      background-color: #ffffff;
+      border-radius: 26px;
+      width: 100%;
+      max-width: 450px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.25);
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #efe2db;
+    }
+
+    .confirm-sisa-box {
+      background-color: #fdf4ef;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 18px;
+    }
+
+    .popup-btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-popup-outline {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #eadad2;
+      color: #2d1810;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-popup-primary {
+      flex: 1.3;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="pos-sidebar">
+    <div>
+      <div class="sb-brand">
+        <div class="sb-logo">🏪</div>
+        <div class="sb-brand-text">
+          <strong>Kedaiku POS</strong>
+          <span>POS & SISTEM DAPUR</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="admin.html" class="sb-link">
+          <span>📋</span>
+          <span>Pantau Pesanan Aktif</span>
+        </a>
+        <a href="admin-menu.html" class="sb-link">
+          <span>🍱</span>
+          <span>Menu & Stok</span>
+        </a>
+        <a href="admin-laporan.html" class="sb-link active">
+          <span>📊</span>
+          <span>Laporan Kas & Riwayat</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sb-bottom-box">
+      <strong>Terminal Kasir #01</strong>
+      <span>v2.4.0 Online</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="pos-main">
+    <header class="pos-header">
+      <div class="header-pills-left">
+        <span class="open-status-pill"><span class="dot-orange"></span> Kedai Buka</span>
+      </div>
+      <div class="kedai-owner-chip">
+        <span>Kedai Ku</span>
+        <div class="owner-avatar">👤</div>
+      </div>
+    </header>
+
+    <main class="pos-workspace">
+      <div class="top-bar-flex">
+        <div>
+          <span class="bread-tag">KEUANGAN & KASIR • FORM ARUS KAS KELUAR</span>
+          <h1>Catat Pengeluaran Kedai</h1>
+          <p>Catat belanja bahan baku harian, operasional dapur, atau pengeluaran tak terduga agar arus kas tercatat akurat.</p>
+        </div>
+        <a href="admin-laporan.html" class="btn-back-report">← Kembali ke Laporan Kas</a>
+      </div>
+
+      <div class="expense-layout-grid">
+        <!-- Left Form -->
+        <div>
+          <form class="card-panel" onsubmit="openConfirmPopup(event)">
+            <div class="form-head-row">
+              <div class="form-head-left">
+                <div class="form-head-icon">🧾</div>
+                <div>
+                  <h2>Formulir Pengeluaran Baru</h2>
+                  <span>Pastikan jumlah dan sumber kas terisi dengan tepat</span>
+                </div>
+              </div>
+              <span class="time-pill-badge" id="current-clock-pill">🕒 Hari Ini</span>
+            </div>
+
+            <label class="field-label">Kategori Pengeluaran *</label>
+            <div class="exp-cat-pills">
+              <button type="button" class="exp-cat-btn active" onclick="selectExpCategory('Bahan Baku', this)">🍳 Belanja Bahan Baku Dapur</button>
+              <button type="button" class="exp-cat-btn" onclick="selectExpCategory('Kemasan', this)">🛍️ Kemasan & Packaging</button>
+              <button type="button" class="exp-cat-btn" onclick="selectExpCategory('Operasional', this)">🔥 Operasional & Utilitas</button>
+              <button type="button" class="exp-cat-btn" onclick="selectExpCategory('Kebersihan', this)">🧹 Kebersihan & Perlengkapan</button>
+              <button type="button" class="exp-cat-btn" onclick="selectExpCategory('Lain-lain', this)">📦 Lain-lain / Tak Terduga</button>
+            </div>
+            <p class="helper-hint">Contoh belanja: Ayam potong, Mie basah, Sayuran pasar, Bumbu dapur, Minyak goreng jerigen.</p>
+
+            <div class="nominal-box-wrap">
+              <div class="nominal-top-line">
+                <strong style="font-size:11.5px;">Nominal Pengeluaran *</strong>
+                <span style="color:#7c6f69;" id="max-cash-hint">Saldo laci tunai: Rp 300.000</span>
+              </div>
+
+              <div class="nominal-input-row">
+                <span>Rp</span>
+                <input type="number" id="exp-amount" value="50000" min="1000" step="500" required oninput="updateImpactPreview()">
+              </div>
+
+              <div class="quick-add-row">
+                <div class="quick-chips">
+                  <span style="font-size:10.5px; color:#7c6f69; font-weight:700;">Tambah Cepat:</span>
+                  <button type="button" class="quick-chip-btn" onclick="addNominal(10000)">+Rp 10.000</button>
+                  <button type="button" class="quick-chip-btn" onclick="addNominal(50000)">+Rp 50.000</button>
+                  <button type="button" class="quick-chip-btn" onclick="addNominal(100000)">+Rp 100.000</button>
+                </div>
+                <button type="button" class="clear-nom-btn" onclick="clearNominal()">Bersihkan</button>
+              </div>
+            </div>
+
+            <label class="field-label">Sumber Dana / Asal Kas *</label>
+            <div class="source-grid-3">
+              <div class="source-card selected" id="src-cash" onclick="selectSource('cash', 'Uang Tunai Laci Kas')">
+                <span>💵</span>
+                <strong>Uang Tunai Laci Kas</strong>
+                <p>Memotong kas fisik kasir secara langsung</p>
+              </div>
+              <div class="source-card" id="src-transfer" onclick="selectSource('transfer', 'Transfer / QRIS Toko')">
+                <span>🏦</span>
+                <strong>Transfer / QRIS Toko</strong>
+                <p>Rekening / saldo digital operasional</p>
+              </div>
+              <div class="source-card" id="src-owner" onclick="selectSource('owner', 'Uang Pribadi Pemilik')">
+                <span>👤</span>
+                <strong>Uang Pribadi Pemilik</strong>
+                <p>Reimburse kemudian</p>
+              </div>
+            </div>
+
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label">Nama Pengeluaran / Barang *</label>
+                <input type="text" id="exp-title" class="text-field" placeholder="Contoh: Minyak Goreng & Ayam" required>
+              </div>
+              <div>
+                <label class="field-label">Nama Toko / Supplier / Pasar</label>
+                <input type="text" id="exp-supplier" class="text-field" placeholder="Contoh: Pasar Tradisional">
+              </div>
+            </div>
+
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label">Nomor Nota / Struk Fisik (Opsional)</label>
+                <input type="text" id="exp-receipt" class="text-field" placeholder="Contoh: Nota #BLJ-01">
+              </div>
+              <div>
+                <label class="field-label">Foto Struk / Nota Pembelian</label>
+                <div class="receipt-upload-box" onclick="document.getElementById('receipt-file').click()">
+                  <span id="receipt-file-label">📷 Pilih Foto Struk / Nota</span>
+                </div>
+                <input type="file" id="receipt-file" accept="image/*" style="display:none;" onchange="handleReceiptSelect(event)">
+              </div>
+            </div>
+
+            <div class="form-footer-btns">
+              <button type="reset" class="btn-reset-form" onclick="setTimeout(updateImpactPreview, 20)">↻ Reset Formulir</button>
+              <button type="submit" class="btn-save-expense">🧾 Simpan & Catat Pengeluaran</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Impact & Today Expense List -->
+        <div>
+          <section class="card-panel">
+            <div class="form-head-row" style="margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:14.5px; font-weight:800;">📊 Dampak ke Laci Kas Kasir</h2>
+                <span style="font-size:10.5px; color:#7c6f69;">Proyeksi saldo tunai fisik setelah pengeluaran baru diproses</span>
+              </div>
+            </div>
+
+            <div class="impact-line">
+              <span style="color:#6e5d56;">Saldo Tunai Saat Ini di Laci</span>
+              <strong id="imp-current-cash">Rp 300.000</strong>
+            </div>
+            <div class="impact-line">
+              <span style="color:#a9320f;">Pengeluaran Baru (Formulir)</span>
+              <strong style="color:#dc2626;" id="imp-new-deduct">- Rp 50.000</strong>
+            </div>
+
+            <div class="impact-result-box">
+              <span>SISA KAS FISIK AKHIR</span>
+              <strong id="imp-after-cash">Rp 250.000</strong>
+            </div>
+
+            <p style="font-size:10.5px; color:#7c6f69; line-height:1.45;">
+              🛡️ Pencatatan ini akan langsung masuk ke Laporan Kas & Riwayat Arus Kas.
+            </p>
+          </section>
+
+          <section class="card-panel">
+            <div class="form-head-row" style="margin-bottom:10px;">
+              <div>
+                <span style="font-size:9px; font-weight:800; color:#a9320f;">REKAPITULASI HARI INI</span>
+                <h2 style="font-size:15px; font-weight:800;">Pengeluaran Hari Ini</h2>
+              </div>
+              <strong style="font-size:15px; color:#a9320f;" id="today-exp-sum">Rp 0</strong>
+            </div>
+
+            <div id="today-exp-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- POP-UP 1: Konfirmasi Catat Pengeluaran Kas -->
+  <div id="confirm-exp-modal" class="modal-backdrop hidden" onclick="closeConfirmPopup()">
+    <div class="popup-card" onclick="event.stopPropagation()">
+      <h2 style="font-size:17px; font-weight:800; margin-bottom:4px;">🧾 Konfirmasi Catat Pengeluaran Kas</h2>
+      <p style="font-size:11px; color:#7c6f69; margin-bottom:14px;">Pastikan data belanja dan pemotongan saldo kasir sudah sesuai.</p>
+
+      <div class="confirm-row">
+        <span style="color:#7c6f69;">Nominal Pengeluaran</span>
+        <strong style="color:#a9320f; font-size:15px;" id="cf-amount">Rp 0</strong>
+      </div>
+      <div class="confirm-row">
+        <span style="color:#7c6f69;">Kategori</span>
+        <strong id="cf-cat">Bahan Baku</strong>
+      </div>
+      <div class="confirm-row">
+        <span style="color:#7c6f69;">Item Belanja</span>
+        <strong id="cf-title">-</strong>
+      </div>
+      <div class="confirm-row">
+        <span style="color:#7c6f69;">Toko / Supplier</span>
+        <strong id="cf-supplier">-</strong>
+      </div>
+      <div class="confirm-row">
+        <span style="color:#7c6f69;">Sumber Dana</span>
+        <strong id="cf-source">-</strong>
+      </div>
+
+      <div class="confirm-sisa-box">
+        <div>
+          <span style="display:block; font-size:9.5px; font-weight:800; color:#7c6f69;">SISA SALDO KAS LACI</span>
+          <small style="font-size:10px; color:#8c7b74;" id="cf-prev-cash">Dari saldo awal Rp 300.000</small>
+        </div>
+        <strong style="font-size:17px; color:#a9320f;" id="cf-after-cash">Rp 250.000</strong>
+      </div>
+
+      <div class="popup-btn-row">
+        <button type="button" class="btn-popup-outline" onclick="closeConfirmPopup()">Periksa Kembali</button>
+        <button type="button" class="btn-popup-primary" onclick="finalizeSaveExpense()">✓ Ya, Simpan & Potong Kas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP 2: Pengeluaran Berhasil Dicatat! -->
+  <div id="success-exp-modal" class="modal-backdrop hidden">
+    <div class="popup-card" style="text-align:center;">
+      <div style="width:48px; height:48px; border-radius:50%; background:#fae3d7; color:#a9320f; display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto 10px;">✓</div>
+      <span style="background:#fae3d7; color:#a9320f; font-size:9.5px; font-weight:800; padding:3px 10px; border-radius:999px;">● Status: Terverifikasi Kasir & Diposting</span>
+      <h2 style="font-size:19px; font-weight:800; margin:8px 0 4px;">Pengeluaran Berhasil Dicatat!</h2>
+      <p style="font-size:11px; color:#7c6f69; margin-bottom:14px;">Detail transaksi belanja telah tersimpan otomatis ke Laporan Kas.</p>
+
+      <div style="background:#fdf6f2; border-radius:16px; padding:12px 14px; text-align:left; margin-bottom:16px;">
+        <div class="confirm-row">
+          <span style="color:#7c6f69;">Nominal Dipotong</span>
+          <strong style="color:#a9320f; font-size:15px;" id="sc-amount">Rp 0</strong>
+        </div>
+        <div class="confirm-row">
+          <span style="color:#7c6f69;">Barang / Belanjaan</span>
+          <strong id="sc-title">-</strong>
+        </div>
+        <div class="confirm-row">
+          <span style="color:#7c6f69;">Sumber Kas</span>
+          <strong id="sc-source">-</strong>
+        </div>
+        <div class="confirm-row" style="border:none;">
+          <span style="color:#7c6f69;">Sisa Kas Fisik Laci</span>
+          <strong style="color:#a9320f;" id="sc-after-cash">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="popup-btn-row">
+        <button type="button" class="btn-popup-outline" onclick="window.print()">🖨️ Cetak Struk</button>
+        <a href="admin-laporan.html" class="btn-popup-primary" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">📊 Lihat di Laporan Kas</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('kedaiku_admin_auth') !== 'true') {
+      window.location.href = 'admin-login.html';
+    }
+
+    const INITIAL_CASH = 300000;
+    let selectedExpCategory = 'Bahan Baku';
+    let selectedSourceCode = 'cash';
+    let selectedSourceLabel = 'Uang Tunai Laci Kas';
+    let hasReceiptPhoto = false;
+    let pendingExpenseData = null;
+
+    document.getElementById('current-clock-pill').textContent = '🕒 ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function getCurrentCashDrawerBalance() {
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      const adminHistory = JSON.parse(localStorage.getItem('kedaiku_admin_history') || '[]');
+      const expenses = JSON.parse(localStorage.getItem('kedaiku_expenses') || '[]');
+
+      const orderMap = new Map();
+      [...adminHistory, ...posOrders].forEach(o => { if (o && o.id) orderMap.set(o.id, o); });
+
+      let cashSales = 0;
+      orderMap.forEach(o => {
+        if ((o.paymentMethod || '').toLowerCase().includes('tunai')) {
+          cashSales += Number(o.total || 0);
+        }
+      });
+
+      const cashOut = expenses
+        .filter(e => e.sourceCode === 'cash')
+        .reduce((s, e) => s + Number(e.amount || 0), 0);
+
+      return INITIAL_CASH + cashSales - cashOut;
+    }
+
+    function selectExpCategory(cat, btn) {
+      selectedExpCategory = cat;
+      document.querySelectorAll('.exp-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectSource(code, label) {
+      selectedSourceCode = code;
+      selectedSourceLabel = label;
+      document.getElementById('src-cash').classList.toggle('selected', code === 'cash');
+      document.getElementById('src-transfer').classList.toggle('selected', code === 'transfer');
+      document.getElementById('src-owner').classList.toggle('selected', code === 'owner');
+      updateImpactPreview();
+    }
+
+    function addNominal(val) {
+      const input = document.getElementById('exp-amount');
+      input.value = Number(input.value || 0) + val;
+      updateImpactPreview();
+    }
+
+    function clearNominal() {
+      document.getElementById('exp-amount').value = 0;
+      updateImpactPreview();
+    }
+
+    function handleReceiptSelect(e) {
+      const file = e.target.files[0];
+      if (file) {
+        hasReceiptPhoto = true;
+        document.getElementById('receipt-file-label').textContent = '✓ Foto terlampir: ' + file.name;
+      }
+    }
+
+    function updateImpactPreview() {
+      const currentCash = getCurrentCashDrawerBalance();
+      const amount = Number(document.getElementById('exp-amount').value || 0);
+      const deductFromDrawer = selectedSourceCode === 'cash' ? amount : 0;
+      const afterCash = currentCash - deductFromDrawer;
+
+      document.getElementById('max-cash-hint').textContent = `Saldo laci tunai: ${formatRp(currentCash)}`;
+      document.getElementById('imp-current-cash').textContent = formatRp(currentCash);
+      document.getElementById('imp-new-deduct').textContent = selectedSourceCode === 'cash'
+        ? `- ${formatRp(amount)}`
+        : `Rp 0 (Non-Laci)`;
+      document.getElementById('imp-after-cash').textContent = formatRp(afterCash);
+    }
+
+    function openConfirmPopup(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('exp-amount').value || 0);
+      if (amount <= 0) {
+        alert('Nominal pengeluaran harus lebih dari Rp 0.');
+        return;
+      }
+
+      const title = document.getElementById('exp-title').value.trim();
+      const supplier = document.getElementById('exp-supplier').value.trim() || 'Pasar / Toko';
+      const receiptNo = document.getElementById('exp-receipt').value.trim();
+
+      const currentCash = getCurrentCashDrawerBalance();
+      const deduct = selectedSourceCode === 'cash' ? amount : 0;
+      const afterCash = currentCash - deduct;
+
+      const now = new Date();
+      const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+      pendingExpenseData = {
+        id: 'EXP-' + Date.now().toString().slice(-5),
+        dateKey,
+        time: timeStr,
+        category: selectedExpCategory,
+        amount,
+        sourceCode: selectedSourceCode,
+        sourceLabel: selectedSourceLabel,
+        title,
+        supplier,
+        receiptNo: hasReceiptPhoto ? `${receiptNo || 'Nota'} (Foto Terlampir)` : receiptNo,
+        afterCash
+      };
+
+      document.getElementById('cf-amount').textContent = formatRp(amount);
+      document.getElementById('cf-cat').textContent = selectedExpCategory;
+      document.getElementById('cf-title').textContent = title;
+      document.getElementById('cf-supplier').textContent = supplier;
+      document.getElementById('cf-source').textContent = selectedSourceLabel;
+      document.getElementById('cf-prev-cash').textContent = `Dari saldo laci ${formatRp(currentCash)}`;
+      document.getElementById('cf-after-cash').textContent = formatRp(afterCash);
+
+      document.getElementById('confirm-exp-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmPopup() {
+      document.getElementById('confirm-exp-modal').classList.add('hidden');
+    }
+
+    function finalizeSaveExpense() {
+      if (!pendingExpenseData) return;
+
+      const expenses = JSON.parse(localStorage.getItem('kedaiku_expenses') || '[]');
+      expenses.unshift(pendingExpenseData);
+      localStorage.setItem('kedaiku_expenses', JSON.stringify(expenses));
+
+      closeConfirmPopup();
+
+      document.getElementById('sc-amount').textContent = formatRp(pendingExpenseData.amount);
+      document.getElementById('sc-title').textContent = pendingExpenseData.title;
+      document.getElementById('sc-source').textContent = pendingExpenseData.sourceLabel;
+      document.getElementById('sc-after-cash').textContent = formatRp(pendingExpenseData.afterCash);
+
+      document.getElementById('success-exp-modal').classList.remove('hidden');
+      renderTodayExpenses();
+    }
+
+    function renderTodayExpenses() {
+      const expenses = JSON.parse(localStorage.getItem('kedaiku_expenses') || '[]');
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const todayList = expenses.filter(e => e.dateKey === todayKey);
+
+      const sum = todayList.reduce((s, e) => s + Number(e.amount || 0), 0);
+      document.getElementById('today-exp-sum').textContent = formatRp(sum);
+
+      const listEl = document.getElementById('today-exp-list');
+      if (todayList.length === 0) {
+        listEl.innerHTML = `<p style="font-size:11.5px; color:#8c7b74; padding:12px 0;">Belum ada pengeluaran yang dicatat hari ini.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = todayList.map(e => `
+        <div class="today-exp-item">
+          <div>
+            <strong>${e.title}</strong>
+            <small>${e.sourceLabel} • ${e.time}</small>
+          </div>
+          <strong style="color:#dc2626;">-${formatRp(e.amount)}</strong>
+        </div>
+      `).join('');
+    }
+
+    updateImpactPreview();
+    renderTodayExpenses();
+  </script>
+
+</body>
+</html>

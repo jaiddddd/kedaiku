@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Profil Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    .profile-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .store-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .profile-top-bar h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .user-hero-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-verified {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .user-meta h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 2px;
+    }
+
+    .user-meta p {
+      font-size: 11.5px;
+      color: #7c6f69;
+      margin-bottom: 5px;
+    }
+
+    .member-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .edit-pencil-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #5c3a2e;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .level-box {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .level-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      margin-bottom: 7px;
+    }
+
+    .level-head strong {
+      color: #2d1810;
+    }
+
+    .level-head span {
+      color: #a9320f;
+      font-weight: 800;
+    }
+
+    .level-track {
+      width: 100%;
+      height: 6px;
+      background-color: #ecd8ce;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .level-fill {
+      height: 100%;
+      background-color: #a9320f;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .level-sub {
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .poin-card-box {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .poin-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .poin-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .poin-history-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a9320f;
+      text-decoration: none;
+    }
+
+    .poin-inner-panel {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .poin-inner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .poin-coin-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .poin-inner-left span {
+      display: block;
+      font-size: 10px;
+      color: #7c6f69;
+    }
+
+    .poin-inner-left strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .tukar-poin-pill {
+      background-color: #fae3d7;
+      color: #a9320f;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #7c6f69;
+      margin: 14px 4px 8px;
+      text-transform: uppercase;
+    }
+
+    .section-title-normal {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1810;
+      margin: 4px 4px 8px;
+    }
+
+    .menu-group-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .menu-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      text-decoration: none;
+      color: #2d1810;
+      border-bottom: 1px solid #f7efeb;
+      background: #ffffff;
+      width: 100%;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .menu-list-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .menu-item-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2d1810;
+    }
+
+    .menu-item-text span {
+      display: block;
+      font-size: 11px;
+      color: #8c7b74;
+    }
+
+    .version-chip {
+      background-color: #faeee8;
+      color: #8c7b74;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .chevron-right {
+      color: #9e8e87;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .logout-card-btn {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 20px;
+      padding: 14px;
+      color: #c93b14;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .profile-footer-note {
+      text-align: center;
+      font-size: 10px;
+      color: #9e8e87;
+      line-height: 1.5;
+      margin-top: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background-color: #ffffff;
+      border-top: 1px solid #f0e6e1;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 12px;
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: #8c7b74;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-item.active {
+      color: #a9320f;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 24, 16, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 140;
+    }
+
+    .logout-modal-card {
+      background-color: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+      animation: popModal 0.22s ease;
+    }
+
+    .modal-x-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      border: none;
+      color: #5c3a2e;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logout-icon-halo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .logout-modal-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 8px;
+    }
+
+    .logout-modal-card p {
+      font-size: 12.5px;
+      color: #6e5d56;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .btn-logout-confirm {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+    }
+
+    .btn-logout-cancel {
+      width: 100%;
+      background-color: #f7e6de;
+      color: #2d1810;
+      border: none;
+      padding: 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .edit-input {
+      width: 100%;
+      background-color: #fdf6f2;
+      border: 1px solid #e6d5cd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #2d1810;
+      margin-bottom: 10px;
+      outline: none;
+      text-align: left;
+    }
+
+    @keyframes popModal {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 96px;">
+    <!-- Top Title -->
+    <div class="profile-top-bar">
+      <div class="store-badge-icon">🏪</div>
+      <h1>Profil</h1>
+    </div>
+
+    <!-- Card Info Pengguna Login -->
+    <section class="user-hero-card">
+      <div class="user-row">
+        <div class="user-left">
+          <div class="avatar-circle" id="profile-avatar-initial">
+            J
+            <span class="avatar-verified">✓</span>
+          </div>
+          <div class="user-meta">
+            <h2 id="profile-user-name">Pelanggan Kedaiku</h2>
+            <p id="profile-user-phone">+62 812-••••-4321</p>
+            <span class="member-tag">✪ Pencinta Jajan Sejati</span>
+          </div>
+        </div>
+        <button type="button" class="edit-pencil-btn" onclick="openEditProfile()" aria-label="Edit Profil">✎</button>
+      </div>
+
+      <div class="level-box">
+        <div class="level-head">
+          <strong>👑 Level Sultan Kudapan</strong>
+          <span id="profile-level-count">1/20 Pesanan</span>
+        </div>
+        <div class="level-track">
+          <div class="level-fill" id="profile-level-bar" style="width: 10%;"></div>
+        </div>
+        <p class="level-sub" id="profile-level-sub">19 pesanan lagi menuju Kupon Martabak Spesial gratis!</p>
+      </div>
+    </section>
+
+    <!-- Card Poin Gurih (Terhubung ke poin.html) -->
+    <section class="poin-card-box">
+      <div class="poin-top-row">
+        <div class="poin-title">
+          <span style="color:#a9320f;">◉</span>
+          <span>Poin Gurih</span>
+        </div>
+        <a href="poin.html" class="poin-history-link">Riwayat Poin ></a>
+      </div>
+
+      <div class="poin-inner-panel">
+        <div class="poin-inner-left">
+          <div class="poin-coin-icon">🪙</div>
+          <div>
+            <span>Total Saldo Poin</span>
+            <strong id="profile-poin-total">1.450 Poin</strong>
+          </div>
+        </div>
+        <a href="poin.html" class="tukar-poin-pill">
+          <span>🎁</span>
+          <span>Tukar Poin</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Aktivitas Saya -->
+    <h2 class="section-title-normal">Aktivitas Saya</h2>
+    <div class="menu-group-card">
+      <a href="riwayat.html" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">🧾</div>
+          <div class="menu-item-text">
+            <strong>Riwayat</strong>
+            <span id="profile-history-sub">Semua Pesanan</span>
+          </div>
+        </div>
+        <span class="chevron-right">›</span>
+      </a>
+    </div>
+
+    <!-- Bantuan & Info Lainnya -->
+    <div class="section-kicker">BANTUAN & INFO LAINNYA</div>
+    <div class="menu-group-card">
+      <a href="https://wa.me/6281234567890" target="_blank" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">🎧</div>
+          <div class="menu-item-text">
+            <strong>Tanya Mbok Kedaiku</strong>
+            <span>Pusat bantuan respons cepat</span>
+          </div>
+        </div>
+        <span class="chevron-right">›</span>
+      </a>
+
+      <a href="faq.html" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">❓</div>
+          <div class="menu-item-text">
+            <strong>FAQ & Pertanyaan Umum</strong>
+            <span>Seputar pemesanan & akun</span>
+          </div>
+        </div>
+        <span class="chevron-right">›</span>
+      </a>
+
+      <a href="kebijakan.html" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">🛡️</div>
+          <div class="menu-item-text">
+            <strong>Kebijakan & Ketentuan</strong>
+            <span>Jaminan higienitas & privasi</span>
+          </div>
+        </div>
+        <span class="chevron-right">›</span>
+      </a>
+
+      <a href="tentang.html" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">ℹ️</div>
+          <div class="menu-item-text">
+            <strong>Tentang Kedaiku</strong>
+            <span>Cita Rasa Nusantara Autentik</span>
+          </div>
+        </div>
+        <span class="version-chip">v2.4.0</span>
+      </a>
+    </div>
+
+    <!-- Akun & Keamanan -->
+    <div class="section-kicker">AKUN & KEAMANAN</div>
+    <div class="menu-group-card">
+      <a href="metode-pembayaran.html" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">💳</div>
+          <div class="menu-item-text">
+            <strong>Metode Pembayaran</strong>
+            <span id="profile-pay-sub">QRIS, Transfer Bank</span>
+          </div>
+        </div>
+        <span class="chevron-right">›</span>
+      </a>
+
+      <a href="pengingat-sore.html" class="menu-list-item">
+        <div class="menu-item-left">
+          <div class="menu-item-icon">🔔</div>
+          <div class="menu-item-text">
+            <strong>Pengingat Camilan Sore</strong>
+            <span id="profile-snack-sub">Aktif setiap pk 15.30 WIB</span>
+          </div>
+        </div>
+        <span class="chevron-right">›</span>
+      </a>
+    </div>
+
+    <!-- Tombol Keluar dari Akun -->
+    <button type="button" class="logout-card-btn" onclick="openLogoutModal()">
+      <span>↪</span>
+      <span>Keluar dari Akun</span>
+    </button>
+
+    <p class="profile-footer-note">
+      Kedaiku Indonesia • Menghubungkan Dapur Tradisi dengan Selera<br>Masa Kini
+    </p>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="menu.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Beranda</span>
+      </a>
+
+      <a href="daftar-menu.html?mode=all" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+          <path d="M7 2v20"/>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+        </svg>
+        <span>Menu</span>
+      </a>
+
+      <a href="pesanan.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+        </svg>
+        <span>Pesanan</span>
+      </a>
+
+      <a href="profil.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Pop-up Konfirmasi Keluar dari Akun Kedaiku? -->
+  <div id="logout-modal" class="modal-backdrop hidden" onclick="closeLogoutModal()">
+    <div class="logout-modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-x-btn" onclick="closeLogoutModal()">✕</button>
+
+      <div class="logout-icon-halo">↪</div>
+      <h2>Keluar dari Akun Kedaiku?</h2>
+      <p>
+        Apakah kamu yakin ingin keluar? Kamu perlu masuk kembali untuk melihat riwayat pesanan dan poin kudapan kamu.
+      </p>
+
+      <button type="button" class="btn-logout-confirm" onclick="confirmLogout()">Ya, Keluar Akun ✓</button>
+      <button type="button" class="btn-logout-cancel" onclick="closeLogoutModal()">Tetap di Sini</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Edit Profil Cepat -->
+  <div id="edit-profile-modal" class="modal-backdrop hidden" onclick="closeEditProfile()">
+    <div class="logout-modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-x-btn" onclick="closeEditProfile()">✕</button>
+      <h2 style="margin-bottom:14px;">Edit Data Profil</h2>
+      <input type="text" id="edit-name-input" class="edit-input" placeholder="Nama Lengkap">
+      <input type="text" id="edit-phone-input" class="edit-input" placeholder="Nomor WhatsApp / HP">
+      <button type="button" class="btn-logout-confirm" onclick="saveProfileEdit()">Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    function maskPhone(phone) {
+      if (!phone) return '+62 812-••••-4321';
+      const cleaned = phone.replace(/\s+/g, '');
+      if (cleaned.length < 8) return phone;
+      return cleaned.slice(0, 6) + '-••••-' + cleaned.slice(-4);
+    }
+
+    function loadProfileData() {
+      const user = JSON.parse(localStorage.getItem('kedaiku_user') || 'null');
+      const displayName = user && (user.name || user.username || user.email)
+        ? (user.name || user.username || user.email.split('@')[0])
+        : 'jaid';
+      const rawPhone = user && user.phone ? user.phone : '+62 81288994321';
+
+      document.getElementById('profile-user-name').textContent = displayName;
+      document.getElementById('profile-avatar-initial').childNodes[0].nodeValue = displayName.charAt(0).toUpperCase();
+      document.getElementById('profile-user-phone').textContent = maskPhone(rawPhone);
+
+      const history = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+      const totalOrders = history.length;
+      const cappedOrders = Math.min(20, totalOrders);
+      const remaining = Math.max(0, 20 - totalOrders);
+
+      document.getElementById('profile-level-count').textContent = `${totalOrders}/20 Pesanan`;
+      document.getElementById('profile-level-bar').style.width = `${Math.max(8, Math.round((cappedOrders / 20) * 100))}%`;
+      document.getElementById('profile-level-sub').textContent = remaining > 0
+        ? `${remaining} pesanan lagi menuju Kupon Martabak Spesial gratis!`
+        : `Selamat! Kamu sudah membuka Kupon Martabak Spesial gratis!`;
+
+      document.getElementById('profile-history-sub').textContent = totalOrders > 0
+        ? `Semua Pesanan (${totalOrders} transaksi)`
+        : 'Semua Pesanan';
+
+      const savedPoin = localStorage.getItem('kedaiku_poin');
+      const basePoin = savedPoin !== null ? Number(savedPoin) : 1450;
+      document.getElementById('profile-poin-total').textContent = `${basePoin.toLocaleString('id-ID')} Poin`;
+
+      const prefPay = localStorage.getItem('kedaiku_preferred_payment');
+      if (prefPay) {
+        document.getElementById('profile-pay-sub').textContent = `Utama: ${prefPay} • QRIS, Transfer Bank`;
+      }
+
+      const snackCfg = JSON.parse(localStorage.getItem('kedaiku_snack_reminder') || 'null');
+      if (snackCfg) {
+        document.getElementById('profile-snack-sub').textContent = snackCfg.enabled
+          ? `Aktif setiap pk ${snackCfg.time} WIB`
+          : `Nonaktif (Jadwal ${snackCfg.time} WIB)`;
+      }
+    }
+
+    function openLogoutModal() {
+      document.getElementById('logout-modal').classList.remove('hidden');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logout-modal').classList.add('hidden');
+    }
+
+    function confirmLogout() {
+      localStorage.removeItem('kedaiku_user');
+      localStorage.removeItem('kedaiku_is_logged_in');
+      window.location.href = 'index.html';
+    }
+
+    function openEditProfile() {
+      const user = JSON.parse(localStorage.getItem('kedaiku_user') || '{}');
+      document.getElementById('edit-name-input').value = user.name || document.getElementById('profile-user-name').textContent;
+      document.getElementById('edit-phone-input').value = user.phone || '+62 81288994321';
+      document.getElementById('edit-profile-modal').classList.remove('hidden');
+    }
+
+    function closeEditProfile() {
+      document.getElementById('edit-profile-modal').classList.add('hidden');
+    }
+
+    function saveProfileEdit() {
+      const user = JSON.parse(localStorage.getItem('kedaiku_user') || '{}');
+      const newName = document.getElementById('edit-name-input').value.trim();
+      const newPhone = document.getElementById('edit-phone-input').value.trim();
+      if (newName) user.name = newName;
+      if (newPhone) user.phone = newPhone;
+      localStorage.setItem('kedaiku_user', JSON.stringify(user));
+      closeEditProfile();
+      loadProfileData();
+      showToast('Profil berhasil diperbarui!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    loadProfileData();
+  </script>
+
+</body>
+</html>
