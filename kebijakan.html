@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Kebijakan & Ketentuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    /* Version Hero Banner */
+    .policy-version-banner {
+      background: linear-gradient(135deg, #fbe9df 0%, #f6dcd0 100%);
+      border-radius: 22px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ver-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #a9320f;
+      margin-bottom: 3px;
+    }
+
+    .policy-version-banner p {
+      font-size: 11.5px;
+      color: #5c3a2e;
+    }
+
+    .policy-version-banner p strong {
+      color: #2d1810;
+    }
+
+    .shield-circle-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #f3cbb8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Switch Tabs */
+    .policy-switch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .policy-tab-btn {
+      background-color: #faeae2;
+      color: #5c3a2e;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .policy-tab-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.2);
+    }
+
+    /* Section White Cards */
+    .policy-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .komitmen-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .policy-card h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.3;
+    }
+
+    .policy-body-text {
+      font-size: 12px;
+      color: #5c4b44;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    /* Header with Icon */
+    .card-icon-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-round-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .halal-sub-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .sub-caption {
+      font-size: 11px;
+      color: #7c6f69;
+      margin-top: 2px;
+    }
+
+    /* Inner Peach Boxes */
+    .peach-detail-box {
+      background-color: #fdf4ef;
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .peach-mini-icon {
+      color: #a9320f;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .peach-detail-box strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 3px;
+    }
+
+    .peach-detail-box p {
+      font-size: 11px;
+      color: #5c4b44;
+      line-height: 1.5;
+    }
+
+    /* Payment Protocol Rows */
+    .pay-protocol-row {
+      background-color: #fdf4ef;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 9px;
+    }
+
+    .pay-proto-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .pay-proto-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #a9320f;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .security-footnote {
+      font-size: 10.5px;
+      font-style: italic;
+      color: #7c6f69;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    /* Checklist Refund */
+    .refund-checklist {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .refund-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 11.5px;
+      color: #5c4b44;
+      line-height: 1.5;
+      margin-bottom: 9px;
+    }
+
+    .refund-checklist li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-circle-mark {
+      color: #a9320f;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Save PDF Button */
+    .btn-save-pdf {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin: 6px 0 14px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+    }
+
+    /* Support Center Card */
+    .support-center-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f6dcd0 100%);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .support-headset-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .support-center-card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .support-center-card p {
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.5;
+      margin-bottom: 9px;
+    }
+
+    .support-contacts-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    .policy-bottom-note {
+      text-align: center;
+      font-size: 10.5px;
+      color: #7c6f69;
+      line-height: 1.5;
+    }
+
+    .policy-bottom-note strong {
+      display: block;
+      color: #a9320f;
+      margin-top: 3px;
+    }
+
+    @media print {
+      .top-header, .policy-switch-grid, .btn-save-pdf {
+        display: none !important;
+      }
+      .mobile-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="profil.html" class="circle-btn" aria-label="Kembali ke Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Kebijakan & ketentuan</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Version Banner -->
+    <section class="policy-version-banner">
+      <div>
+        <div class="ver-kicker">● VERSI RESMI 3.2</div>
+        <p>Pembaruan terakhir: <strong>15 Maret 2026</strong></p>
+      </div>
+      <div class="shield-circle-badge">🛡️</div>
+    </section>
+
+    <!-- Switch Tabs: Ketentuan Layanan vs Kebijakan Privasi -->
+    <div class="policy-switch-grid">
+      <button type="button" class="policy-tab-btn active" id="tab-layanan" onclick="switchPolicyTab('layanan')">
+        <span>⚖️</span>
+        <span>Ketentuan Layanan</span>
+      </button>
+      <button type="button" class="policy-tab-btn" id="tab-privasi" onclick="switchPolicyTab('privasi')">
+        <span>🔒</span>
+        <span>Kebijakan Privasi</span>
+      </button>
+    </div>
+
+    <!-- KONTEN 1: KETENTUAN LAYANAN -->
+    <div id="content-layanan">
+      <!-- Panduan Bersantap & Pemesanan -->
+      <article class="policy-card">
+        <span class="komitmen-pill">🍴 Komitmen Rasa Nusantara</span>
+        <h2>Panduan Bersantap & Pemesanan</h2>
+        <p class="policy-body-text">
+          Kedaiku adalah usaha dapur kuliner UMKM kami sendiri yang menyajikan aneka jajanan kekinian dan camilan hangat langsung dari wajan dan kukusan kami ke tangan Anda. Seluruh hidangan dimasak fresh setiap hari dengan resep pilihan.
+        </p>
+      </article>
+
+      <!-- Jaminan Kebersihan & Mutu -->
+      <article class="policy-card">
+        <div class="card-icon-header">
+          <div class="card-round-icon">🏅</div>
+          <div>
+            <h2>Jaminan Kebersihan & Mutu</h2>
+            <span class="halal-sub-pill">Standar Halal & Higienis Kedaiku</span>
+          </div>
+        </div>
+        <p class="policy-body-text">Kami memegang teguh standar higienitas dan mutu dapur sendiri:</p>
+
+        <div class="peach-detail-box">
+          <span class="peach-mini-icon">🛢️</span>
+          <div>
+            <strong>Minyak Berkualitas:</strong>
+            <p>Penggunaan minyak goreng baru & dibatasi maksimal 2× siklus penggorengan demi sajian renyah dan sehat.</p>
+          </div>
+        </div>
+
+        <div class="peach-detail-box">
+          <span class="peach-mini-icon">🌿</span>
+          <div>
+            <strong>Kemasan Alami & Ramah Lingkungan:</strong>
+            <p>Menggunakan wadah <em>food-grade</em> higienis bebas pemutih dan kemasan ramah pangan untuk menjaga kualitas rasa.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Transaksi & Pembayaran -->
+      <article class="policy-card">
+        <div class="card-icon-header">
+          <div class="card-round-icon">💳</div>
+          <div>
+            <h2>Transaksi & Pembayaran</h2>
+            <p class="sub-caption">Protokol keamanan pembayaran non-tunai</p>
+          </div>
+        </div>
+        <p class="policy-body-text">Pembayaran langsung ke kasir dapur Kedaiku secara aman melalui:</p>
+
+        <div class="pay-protocol-row">
+          <div class="pay-proto-left">
+            <span style="color:#a9320f;">📱</span>
+            <span>QRIS Nasional Terpadu</span>
+          </div>
+          <span class="pay-proto-badge">Instan</span>
+        </div>
+
+        <div class="pay-protocol-row">
+          <div class="pay-proto-left">
+            <span style="color:#a9320f;">🏦</span>
+            <span>Transfer Bank / Rekening Resmi Kedaiku</span>
+          </div>
+          <span class="pay-proto-badge">Verifikasi<br>24/7</span>
+        </div>
+
+        <p class="security-footnote">
+          *Kedaiku tidak pernah meminta informasi PIN, OTP, atau kata sandi dompet digital pelanggan.
+        </p>
+      </article>
+
+      <!-- Ketentuan Ambil Langsung di Kedai Kami -->
+      <article class="policy-card">
+        <div class="card-icon-header">
+          <div class="card-round-icon">⏱️</div>
+          <div>
+            <h2>Ketentuan Ambil Langsung di Kedai Kami</h2>
+            <p class="sub-caption">Golden window kerenyahan gorengan</p>
+          </div>
+        </div>
+
+        <div class="peach-detail-box">
+          <span class="peach-mini-icon">🔥</span>
+          <div>
+            <strong>Batas Toleransi Maksimal: 45 Menit</strong>
+            <p>
+              Demi menjaga kehangatan hidangan dan kerenyahan camilan langsung dari wajan, pembeli diimbau mengambil paket maksimal 45 menit setelah pesanan selesai dimasak agar kualitas rasa tetap prima.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pengembalian Dana (Refund) -->
+      <article class="policy-card">
+        <div class="card-icon-header">
+          <div class="card-round-icon">🔄</div>
+          <div>
+            <h2>Pengembalian Dana (Refund)</h2>
+            <p class="sub-caption">Perlindungan hak pelanggan & kompensasi</p>
+          </div>
+        </div>
+        <p class="policy-body-text">
+          Kompensasi dan pengembalian saldo 100% diproses langsung ke rekening asal dalam kondisi:
+        </p>
+
+        <ul class="refund-checklist">
+          <li>
+            <span class="check-circle-mark">⊙</span>
+            <span>Bahan atau stok jajanan di dapur kami habis mendadak.</span>
+          </li>
+          <li>
+            <span class="check-circle-mark">⊙</span>
+            <span>Ketidaksesuaian jumlah atau jenis jajanan terhadap nota pemesanan.</span>
+          </li>
+          <li>
+            <span class="check-circle-mark">⊙</span>
+            <span>Keterlambatan penyiapan pesanan di dapur kami melebihi estimasi waktu yang dijanjikan.</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- KONTEN 2: KEBIJAKAN PRIVASI -->
+    <div id="content-privasi" class="hidden">
+      <article class="policy-card">
+        <span class="komitmen-pill">🔒 Perlindungan Data Pelanggan</span>
+        <h2>Kerahasiaan Akun & Riwayat Pesanan</h2>
+        <p class="policy-body-text">
+          Kedaiku hanya menyimpan informasi dasar seperti nama panggilan, nomor WhatsApp/HP untuk verifikasi antrean, serta riwayat transaksi guna menghitung perolehan <strong>Poin Gurih</strong> dan voucher loyalitas Anda.
+        </p>
+
+        <div class="peach-detail-box">
+          <span class="peach-mini-icon">🛡️</span>
+          <div>
+            <strong>Tanpa Penyebaran ke Pihak Ketiga:</strong>
+            <p>Data kontak dan bukti pembayaran Anda digunakan secara eksklusif untuk keperluan pemrosesan pesanan internal dapur Kedaiku dan tidak pernah diperjualbelikan.</p>
+          </div>
+        </div>
+
+        <div class="peach-detail-box">
+          <span class="peach-mini-icon">📸</span>
+          <div>
+            <strong>Foto Bukti Transfer & Ulasan:</strong>
+            <p>Unggahan bukti transfer hanya diverifikasi oleh admin kasir, sedangkan foto ulasan hidangan digunakan untuk meningkatkan mutu layanan kedai.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Button Simpan Salinan Resmi (PDF) -->
+    <button type="button" class="btn-save-pdf" onclick="savePolicyPdf()">
+      <span>⬇</span>
+      <span>Simpan Salinan Resmi (PDF)</span>
+    </button>
+
+    <!-- Pusat Bantuan Sahabat Kedaiku -->
+    <section class="support-center-card">
+      <div class="support-headset-circle">🎧</div>
+      <div>
+        <h3>Pusat Bantuan Sahabat Kedaiku</h3>
+        <p>
+          Punya pertanyaan seputar hak konsumen atau kendala pesanan? Tim kami sedia mendampingi Anda setiap hari (07.00 - 22.00 WIB).
+        </p>
+        <div class="support-contacts-line">
+          <span>📞 0800-1-KEDAIKU</span>
+          <span>•</span>
+          <span>✉️ sahabat@kedaiku.id</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Note -->
+    <footer class="policy-bottom-note">
+      Disusun dengan cinta dari dapur Kedaiku untuk pelanggan setia kami.
+      <strong>♥ Dapur Kedaiku Kuliner Mandiri</strong>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    function switchPolicyTab(tab) {
+      const isLayanan = tab === 'layanan';
+      document.getElementById('tab-layanan').classList.toggle('active', isLayanan);
+      document.getElementById('tab-privasi').classList.toggle('active', !isLayanan);
+      document.getElementById('content-layanan').classList.toggle('hidden', !isLayanan);
+      document.getElementById('content-privasi').classList.toggle('hidden', isLayanan);
+    }
+
+    function savePolicyPdf() {
+      const t = document.getElementById('toast');
+      t.textContent = 'Menyiapkan dokumen Salinan Resmi PDF...';
+      t.classList.remove('hidden');
+      setTimeout(() => {
+        t.classList.add('hidden');
+        window.print();
+      }, 600);
+    }
+  </script>
+
+</body>
+</html>

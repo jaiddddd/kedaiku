@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pesan Jajanan Tanpa Antre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+  <main class="mobile-container">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="dot"></span>
+        <span>Kedaiku</span>
+      </div>
+      <a href="menu.html" class="skip-link">Lewati</a>
+    </header>
+
+    <!-- Main Content -->
+    <section class="onboarding-content">
+      <h1 class="brand-heading">Kedaiku</h1>
+
+      <!-- Hero Image Card -->
+      <div class="image-card">
+        <div class="image-wrapper">
+          <img src="assets/banner-jajanan.png" alt="Jajanan Kedaiku" onerror="this.src='https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80'">
+          <div class="speed-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            <span>Siap Ambil Cepat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headline & Deskripsi -->
+      <h2 class="headline">
+        Pesan Jajanan Tanpa<br>
+        Antre, <span class="highlight">Tinggal Ambil!</span>
+      </h2>
+
+      <p class="description">
+        Pilih jajanan pasar & camilan favorit dari<br>
+        pedagang lokal terdekat. Pesan duluan di<br>
+        aplikasi, ambil langsung saat sudah matang tanpa<br>
+        perlu mengantre.
+      </p>
+
+      <!-- Carousel Dots -->
+      <div class="dots-indicator">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- Bottom Action Section -->
+    <footer class="bottom-actions">
+      <!-- Tersambung ke tab Daftar di auth.html -->
+      <a href="auth.html?tab=daftar" class="primary-btn">
+        <span>Mulai Pesan</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+
+      <!-- Tersambung ke tab Masuk di auth.html -->
+      <p class="login-prompt">
+        Sudah punya akun? <a href="auth.html?tab=masuk">Masuk</a>
+      </p>
+
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 2.4 3.4-.4.4 3.4L20.6 10l-1.4 3.1 1.4 3.1-2.4 2.6-.4 3.4-3.4-.4L12 24l-2.4-2.2-3.4.4-.4-3.4L3.4 16.2l1.4-3.1-1.4-3.1 2.4-2.6.4-3.4 3.4.4L12 2z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+        <span>500+ UMKM & Warung Jajanan Nusantara Tergabung</span>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>

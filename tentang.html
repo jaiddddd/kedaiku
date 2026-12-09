@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Tentang Kedaiku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    /* Top Sub-bar */
+    .about-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Brand Hero Section */
+    .brand-hero-center {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(169, 50, 15, 0.12);
+    }
+
+    .brand-logo-inner {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mini-seal {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #d95d1e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #ffffff;
+    }
+
+    .brand-hero-center h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 3px;
+    }
+
+    .brand-tagline {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #a9320f;
+      margin-bottom: 10px;
+    }
+
+    .version-banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fae3d7;
+      color: #5c3a2e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .version-banner-pill span.official {
+      color: #a9320f;
+      font-weight: 800;
+    }
+
+    /* Kisah Kami Card */
+    .story-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 26px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(45, 24, 16, 0.03);
+    }
+
+    .story-corner-blob {
+      position: absolute;
+      top: -28px;
+      right: -28px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: #fdf2ec;
+      pointer-events: none;
+    }
+
+    .story-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #a9320f;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .story-card h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-card p {
+      font-size: 12px;
+      color: #5c4b44;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 2-Column Stats */
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .stat-circle-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin: 0 auto 8px;
+    }
+
+    .stat-box-card strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 2px;
+    }
+
+    .stat-box-card span {
+      display: block;
+      font-size: 10.5px;
+      color: #7c6f69;
+      font-weight: 600;
+    }
+
+    /* Pilar Kepercayaan */
+    .pillars-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pillars-head-row h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .pillars-head-row p {
+      font-size: 11px;
+      color: #7c6f69;
+    }
+
+    .pillar-badge-right {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .pillar-item-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .pillar-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .pillar-text h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+    }
+
+    .pillar-text p {
+      font-size: 11.5px;
+      color: #6e5d56;
+      line-height: 1.5;
+    }
+
+    /* Mari Terhubung Card (Hanya Informasi) */
+    .connect-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f6dcd0 100%);
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-top: 16px;
+      margin-bottom: 18px;
+    }
+
+    .connect-card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .connect-card p {
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .social-info-row {
+      background-color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(45, 24, 16, 0.04);
+      user-select: text;
+    }
+
+    .social-info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2d1810;
+    }
+
+    .social-mini-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .social-handle {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    /* Bangga Buatan Indonesia Footer */
+    .made-in-id-wrap {
+      text-align: center;
+      padding-bottom: 12px;
+    }
+
+    .bangga-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fae3d7;
+      color: #5c3a2e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .copyright-text {
+      font-size: 10px;
+      color: #8c7b74;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="profil.html" class="circle-btn" aria-label="Kembali ke Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Tentang Kedaiku</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Edition & Share -->
+    <div class="about-top-badges">
+      <span class="edition-pill">● Kuliner Kekinian & UMKM Lokal</span>
+      <button type="button" class="circle-btn" onclick="shareKedaiku()" aria-label="Bagikan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Brand Hero -->
+    <section class="brand-hero-center">
+      <div class="brand-logo-wrap">
+        <div class="brand-logo-inner">🍲</div>
+        <span class="brand-mini-seal">✓</span>
+      </div>
+      <h1>Kedaiku</h1>
+      <p class="brand-tagline">Cita Rasa Nusantara Autentik</p>
+      <div class="version-banner-pill">
+        <span>v2.4.0</span>
+        <span>•</span>
+        <span>Build 2026.1</span>
+        <span>•</span>
+        <span class="official">● Resmi Terkini</span>
+      </div>
+    </section>
+
+    <!-- Kisah Kami -->
+    <section class="story-card">
+      <div class="story-corner-blob"></div>
+      <div class="story-kicker">🔥 KISAH KAMI</div>
+      <h2>Menghadirkan Jajanan Hits Masa Kini dengan Sentuhan Hangat UMKM Lokal</h2>
+      <p>
+        Berawal dari semangat mengangkat kuliner favorit anak muda—mulai dari pedas gurihnya <strong>Mie Jebew</strong> dan <strong>Ayam Geprek</strong> hingga camilan renyah seperti <strong>Udang Keju, Dimsum, dan Basreng</strong>—<strong>Kedaiku</strong> hadir membawa pengalaman jajan yang lebih cepat, praktis, dan tanpa antre panjang.
+      </p>
+      <p>
+        Kami tumbuh bersama pelaku usaha kuliner lokal di sekitar kita, meracik setiap menu secara <em>fresh made-to-order</em> begitu pesanan masuk. Lewat layanan <em>self pick-up</em> digital dan sistem pembayaran nontunai, Kedaiku memastikan jajanan favoritmu tiba di tangan dalam kondisi hangat, higienis, dan pas di kantong.
+      </p>
+    </section>
+
+    <!-- 2-Column Stats -->
+    <div class="stats-grid-2">
+      <div class="stat-box-card">
+        <div class="stat-circle-icon">★</div>
+        <strong>4.9★</strong>
+        <span>Ulasan Kepuasan</span>
+      </div>
+      <div class="stat-box-card">
+        <div class="stat-circle-icon">🍽️</div>
+        <strong>13+</strong>
+        <span>Jajanan Tersedia</span>
+      </div>
+    </div>
+
+    <!-- Pilar Kepercayaan -->
+    <div class="pillars-head-row">
+      <div>
+        <h2>Pilar Kepercayaan</h2>
+        <p>Dedikasi kami di setiap racikan sajian</p>
+      </div>
+      <div class="pillar-badge-right">🛡️</div>
+    </div>
+
+    <article class="pillar-item-card">
+      <div class="pillar-icon-circle">📖</div>
+      <div class="pillar-text">
+        <h3>Resep Kekinian & Autentik</h3>
+        <p>Diracik dari bumbu pilihan dan resep favorit masa kini yang pas untuk selera pelajar, mahasiswa, hingga keluarga.</p>
+      </div>
+    </article>
+
+    <article class="pillar-item-card">
+      <div class="pillar-icon-circle">🤝</div>
+      <div class="pillar-text">
+        <h3>Dukungan UMKM Kuliner</h3>
+        <p>100% memberdayakan dapur usaha kuliner mandiri lokal serta pemasok bahan baku sekitar untuk memajukan ekonomi bersama.</p>
+      </div>
+    </article>
+
+    <article class="pillar-item-card">
+      <div class="pillar-icon-circle">♨️</div>
+      <div class="pillar-text">
+        <h3>Selalu Hangat & Segar</h3>
+        <p>Dimasak tepat saat pesanan terkonfirmasi dan dikemas dengan wadah ramah pangan agar tetap renyah dan hangat saat diambil.</p>
+      </div>
+    </article>
+
+    <!-- Mari Terhubung (Sekadar Informasi, Tanpa Link Keluar) -->
+    <section class="connect-card">
+      <h2>👥 Mari Terhubung</h2>
+      <p>Jelajahi menu jajanan terbaru, ulasan pelanggan, dan promo poin komunitas pencinta kuliner Kedaiku.</p>
+
+      <div class="social-info-row">
+        <div class="social-left">
+          <span class="social-mini-icon">📷</span>
+          <span>Instagram</span>
+        </div>
+        <span class="social-handle">@kedaiku.id</span>
+      </div>
+
+      <div class="social-info-row">
+        <div class="social-left">
+          <span class="social-mini-icon">🎵</span>
+          <span>TikTok</span>
+        </div>
+        <span class="social-handle">@jajanankedaiku</span>
+      </div>
+
+      <div class="social-info-row">
+        <div class="social-left">
+          <span class="social-mini-icon">🌐</span>
+          <span>Situs Resmi</span>
+        </div>
+        <span class="social-handle">www.kedaiku.id</span>
+      </div>
+    </section>
+
+    <!-- Footer Bangga Buatan Indonesia -->
+    <footer class="made-in-id-wrap">
+      <div class="bangga-pill">
+        <span style="color:#a9320f;">♥</span>
+        <span>Bangga Buatan Indonesia</span>
+      </div>
+      <p class="copyright-text">
+        Hak Cipta © 2026 Kedaiku Kuliner Nusantara.<br>
+        Seluruh hak cipta dilindungi undang-undang Republik Indonesia.
+      </p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    function shareKedaiku() {
+      const shareUrl = window.location.origin + '/menu.html';
+      navigator.clipboard?.writeText(shareUrl);
+      const t = document.getElementById('toast');
+      t.textContent = 'Tautan Kedaiku berhasil disalin!';
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+  </script>
+
+</body>
+</html>

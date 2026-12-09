@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<ht lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Beranda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<>
+
+  <main class="mobile-container">
+    <!-- Top Header -->
+    <header class="dash-header">
+      <div class="brand-logo">Kedaiku</div>
+      <div class="header-actions">
+        <button type="button" class="icon-circle" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+
+        <a href="javascript:void(0)" onclick="openCart()" class="icon-circle" aria-label="Keranjang">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Greeting & Search -->
+    <section class="greeting-section">
+      <p class="greeting-time" id="greeting-time">Selamat sore,</p>
+      <h1 class="greeting-title" id="greeting-user">Halo, Budi! Mau nyemil apa hari ini?</h1>
+
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="dash-search-input" placeholder="Cari Udang Keju, Udang Rambutan, Ayam.....">
+        <button type="submit" class="filter-btn" aria-label="Cari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Koin Kedaiku Card (Tersambung ke Halaman Poin) -->
+    <a href="poin.html" class="koin-card">
+      <div class="koin-icon-box">
+        <div class="coin-circle"></div>
+      </div>
+      <div class="koin-info">
+        <div class="koin-top">
+          <span class="koin-label">Koin Kedaiku ›</span>
+          <span class="koin-amount" id="koin-balance">12.450 <small>Poin</small></span>
+        </div>
+        <p class="koin-desc">Dapatkan 1 poin tiap belanja Rp 1.000 untuk ditukar jajanan gratis!</p>
+      </div>
+    </a>
+
+    <!-- Kategori Pilihan -->
+    <section class="category-section">
+      <h2 class="section-caps-title">KATEGORI PILIHAN</h2>
+      <div class="category-grid">
+        <a href="daftar-menu.html?mode=berat" class="category-card">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=150&q=80" alt="Makanan Berat">
+          </div>
+          <div class="cat-text">
+            <h3>Makanan Berat</h3>
+            <p>Nasi, Ayam & Mie</p>
+          </div>
+        </a>
+
+        <a href="daftar-menu.html?mode=ringan" class="category-card">
+          <div class="cat-img-box">
+            <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=150&q=80" alt="Makanan Ringan">
+          </div>
+          <div class="cat-text">
+            <h3>Makanan Ringan</h3>
+            <p>Camilan & Kudapan</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Menu Best Seller -->
+    <section class="bestseller-section">
+      <div class="section-header">
+        <div>
+          <h2>Menu Best Seller</h2>
+          <p>Paling laris & siap bikin nagih sore ini</p>
+        </div>
+        <a href="daftar-menu.html?mode=all" class="see-all-link">Lihat Semua</a>
+      </div>
+
+      <div class="bestseller-list">
+        <!-- Item 1 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=250&q=80" alt="Ayam Geprek" class="menu-thumb">
+          <div class="menu-details">
+            <span class="menu-cat-tag">Makanan Berat</span>
+            <h3>Ayam Geprek</h3>
+            <div class="menu-meta">
+              <span class="star">★ 4.9</span>
+              <span class="dot">•</span>
+              <span>650+ terjual</span>
+            </div>
+            <div class="menu-price">Rp 15.000<small>/ porsi</small></div>
+          </div>
+          <button type="button" class="add-btn-outline" onclick="addToCart('Ayam Geprek', 15000)">+ Tambah</button>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=250&q=80" alt="Udang Keju" class="menu-thumb">
+          <div class="menu-details">
+            <span class="menu-cat-tag">Makanan Ringan</span>
+            <h3>Udang Keju</h3>
+            <div class="menu-meta">
+              <span class="star">★ 4.9</span>
+              <span class="dot">•</span>
+              <span>480+ terjual</span>
+            </div>
+            <div class="menu-price">Rp 12.000<small>/ porsi</small></div>
+          </div>
+          <button type="button" class="add-btn-outline" onclick="addToCart('Udang Keju', 12000)">+ Tambah</button>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=250&q=80" alt="Lumpia Beef" class="menu-thumb">
+          <div class="menu-details">
+            <span class="menu-cat-tag">Makanan Ringan</span>
+            <h3>Lumpia Beef</h3>
+            <div class="menu-meta">
+              <span class="star">★ 5</span>
+              <span class="dot">•</span>
+              <span>390+ terjual</span>
+            </div>
+            <div class="menu-price">Rp 10.000<small>/ porsi</small></div>
+          </div>
+          <button type="button" class="add-btn-outline" onclick="addToCart('Lumpia Beef', 10000)">+ Tambah</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="menu.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span>Beranda</span>
+      </a>
+
+      <a href="daftar-menu.html?mode=all" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+          <path d="M7 2v20"/>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+        </svg>
+        <span>Menu</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="checkAuthRedirect('pesanan.html')" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+        </svg>
+        <span>Pesanan</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="checkAuthRedirect('profil.html')" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Modal Wajib Login Sebelum Pesan -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-icon">🔒</div>
+      <h3>Masuk atau Daftar Dulu Yuk!</h3>
+      <p>Untuk mulai memesan jajanan dan mengumpulkan Koin Kedaiku, silakan masuk ke akunmu terlebih dahulu.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeLoginModal()">Nanti Saja</button>
+        <a href="auth.html?tab=masuk" class="btn-primary">Masuk / Daftar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Pesanan Ditambahkan ke Keranjang -->
+  <div id="cart-popup" class="cart-popup-backdrop hidden" onclick="closeCartPopup()">
+    <div class="cart-popup-sheet" onclick="event.stopPropagation()">
+      <div class="popup-drag-handle"></div>
+      <div class="popup-success-row">
+        <div class="popup-check-badge">✓</div>
+        <div class="popup-item-info">
+          <h4 id="popup-added-name">Pesanan Ditambahkan!</h4>
+          <p id="popup-cart-summary">Total 1 item di keranjang • Rp 15.000</p>
+        </div>
+      </div>
+      <div class="popup-btn-group">
+        <button type="button" class="popup-btn-continue" onclick="closeCartPopup()">Tambah Lagi</button>
+        <a href="keranjang.html" class="popup-btn-checkout">
+          <span>Lihat Keranjang</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const savedUser = localStorage.getItem('kedaiku_user');
+    const greetingEl = document.getElementById('greeting-user');
+    const koinEl = document.getElementById('koin-balance');
+
+    if (savedUser) {
+      const firstName = savedUser.split('@')[0].split(' ')[0];
+      const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
+      greetingEl.textContent = `Halo, ${formattedName}! Mau nyemil apa hari ini?`;
+    } else {
+      greetingEl.textContent = `Halo, Sobat Jajan! Mau nyemil apa hari ini?`;
+      koinEl.innerHTML = `0 <small>Poin</small>`;
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('kedaiku_cart') || '[]');
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+    }
+    updateCartBadge();
+
+    function addToCart(name, price) {
+      if (!localStorage.getItem('kedaiku_user')) {
+        document.getElementById('login-modal').classList.remove('hidden');
+        return;
+      }
+
+      let cart = JSON.parse(localStorage.getItem('kedaiku_cart') || '[]');
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem('kedaiku_cart', JSON.stringify(cart));
+      updateCartBadge();
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('popup-added-name').textContent = `${name} masuk keranjang!`;
+      document.getElementById('popup-cart-summary').textContent = `Total ${totalQty} item • ${formatRupiah(totalPrice)}`;
+      document.getElementById('cart-popup').classList.remove('hidden');
+    }
+
+    function closeCartPopup() {
+      document.getElementById('cart-popup').classList.add('hidden');
+    }
+
+    function openCart() {
+      if (!localStorage.getItem('kedaiku_user')) {
+        document.getElementById('login-modal').classList.remove('hidden');
+        return;
+      }
+      window.location.href = 'keranjang.html';
+    }
+
+    function checkAuthRedirect(target) {
+      if (!localStorage.getItem('kedaiku_user')) {
+        document.getElementById('login-modal').classList.remove('hidden');
+        return;
+      }
+      window.location.href = target;
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('dash-search-input').value.trim();
+      window.location.href = `daftar-menu.html?mode=all&search=${encodeURIComponent(q)}`;
+    }
+  </script>
+<!-- Kode-kode lain di menu.html ada di atas sini -->
+
+  <script src="kedaiku-sync.js"></script>
+</body>
+</html>

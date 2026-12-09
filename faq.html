@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - FAQ dan Pertanyaan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    /* Search Input Bar */
+    .faq-search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .faq-search-box input {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #f0e6e1;
+      border-radius: 999px;
+      padding: 12px 16px 12px 42px;
+      font-size: 12.5px;
+      color: #2d1810;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(45, 24, 16, 0.03);
+    }
+
+    .faq-search-box input::placeholder {
+      color: #a3958f;
+    }
+
+    .faq-search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8c7b74;
+      font-size: 15px;
+    }
+
+    /* Hero Info Card */
+    .faq-hero-banner {
+      background: linear-gradient(135deg, #fbe9df 0%, #f5d8c8 100%);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .faq-ladle-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    .faq-hero-banner h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 3px;
+    }
+
+    .faq-hero-banner p {
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.45;
+    }
+
+    /* Category Pills */
+    .faq-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .faq-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .faq-tab-btn {
+      background-color: #ffffff;
+      border: 1px solid #efe4de;
+      color: #5c3a2e;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .faq-tab-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      border-color: #a9320f;
+    }
+
+    /* Accordion Item Card */
+    .faq-item-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-question-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-q-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .faq-q-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .faq-q-text-wrap h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.38;
+    }
+
+    .faq-q-preview {
+      font-size: 11px;
+      color: #8c7b74;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .faq-item-card.open .faq-q-preview {
+      display: none;
+    }
+
+    .faq-chevron-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item-card.open .faq-chevron-btn {
+      transform: rotate(180deg);
+    }
+
+    /* Expanded Answer Box */
+    .faq-answer-box {
+      display: none;
+      background-color: #fdf4ef;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: #5c3a2e;
+      line-height: 1.55;
+    }
+
+    .faq-item-card.open .faq-answer-box {
+      display: block;
+    }
+
+    .faq-answer-box strong.highlight {
+      color: #a9320f;
+      font-weight: 700;
+    }
+
+    /* Helpful Feedback Row */
+    .helpful-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #ead8cf;
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .helpful-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .help-vote-btn {
+      background-color: #ffffff;
+      border: 1px solid #ead8cf;
+      color: #5c3a2e;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .help-vote-btn.voted {
+      background-color: #a9320f;
+      color: #ffffff;
+      border-color: #a9320f;
+    }
+
+    /* Bottom Contact Mbok Card */
+    .mbok-help-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f6dcd0 100%);
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .mbok-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      margin: 0 auto 10px;
+      box-shadow: 0 6px 14px rgba(45, 24, 16, 0.12);
+    }
+
+    .mbok-help-card h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 5px;
+    }
+
+    .mbok-help-card p {
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .btn-chat-mbok {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.22);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="profil.html" class="circle-btn" aria-label="Kembali ke Profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>FAQ dan Pertanyaan</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search Input -->
+    <div class="faq-search-box">
+      <span class="faq-search-icon">🔍</span>
+      <input type="text" id="faq-search-input" placeholder="Cari pertanyaan atau kata kunci (cth: bayar, poin)..." oninput="renderFaqList()">
+    </div>
+
+    <!-- Hero Info Banner -->
+    <section class="faq-hero-banner">
+      <div class="faq-ladle-badge">🍲</div>
+      <div>
+        <h2>Butuh info jajanan hangat?</h2>
+        <p>Semua jawaban seputar pesanan & kupon ada di sini.</p>
+      </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="faq-tabs">
+      <button type="button" class="faq-tab-btn active" data-cat="all" onclick="setFaqCategory('all')">Semua</button>
+      <button type="button" class="faq-tab-btn" data-cat="pemesanan" onclick="setFaqCategory('pemesanan')">Pemesanan</button>
+      <button type="button" class="faq-tab-btn" data-cat="pembayaran" onclick="setFaqCategory('pembayaran')">Pembayaran QRIS/Transfer</button>
+      <button type="button" class="faq-tab-btn" data-cat="poin" onclick="setFaqCategory('poin')">Koin Gurih</button>
+    </div>
+
+    <!-- Accordion List Container -->
+    <div id="faq-list-container"></div>
+
+    <!-- Bottom Card: Pertanyaan Belum Terjawab? -->
+    <section class="mbok-help-card">
+      <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=200&q=80" alt="Mbok Kedaiku" class="mbok-avatar">
+      <h2>Pertanyaan belum terjawab?</h2>
+      <p>
+        Jangan bingung, Mbok Kedaiku siap bantu kamu kapan saja lewat obrolan ramah langsung.
+      </p>
+      <a href="https://wa.me/6281234567890?text=Halo%20Mbok%20Kedaiku,%20saya%20mau%20tanya%20seputar%20pesanan" target="_blank" class="btn-chat-mbok">
+        <span>💬</span>
+        <span>Tanya Mbok Kedaiku Langsung</span>
+      </a>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const faqItems = [
+      {
+        id: 1,
+        category: 'pemesanan',
+        icon: '🏪',
+        question: 'Bagaimana cara mengambil jajanan yang sudah dipesan?',
+        preview: 'Tunjukkan nomor antrean di halaman Pesanan saat status Siap Diambil.',
+        answerHtml: 'Cukup tunjukkan kode pesanan atau nomor antrean di halaman <strong class="highlight">"Pesanan"</strong> kepada kasir kedai yang kamu pilih saat jajananmu berstatus <strong class="highlight">"Siap Diambil"</strong>.',
+        isOpen: true
+      },
+      {
+        id: 2,
+        category: 'pembayaran',
+        icon: '⏱️',
+        question: 'Berapa lama batas waktu pembayaran via QRIS dan Transfer?',
+        preview: 'Maksimal 10–15 menit sebelum pesanan otomatis dibatalkan.',
+        answerHtml: 'Batas waktu pembayaran adalah <strong class="highlight">10 menit</strong> sejak checkout dibuat. Jika melewati batas waktu tersebut, sistem akan membatalkan pesanan secara otomatis agar antrean dapur tetap akurat.',
+        isOpen: false
+      },
+      {
+        id: 3,
+        category: 'poin',
+        icon: '🏷️',
+        question: 'Bagaimana cara menukarkan Koin Gurih menjadi Voucher Diskon?',
+        preview: 'Buka menu Profil → Poin Gurih → pilih hadiah atau voucher yang tersedia.',
+        answerHtml: 'Masuk ke halaman <strong class="highlight">Profil</strong> lalu ketuk tombol <strong class="highlight">Tukar Poin</strong> pada kartu Poin Gurih. Kamu bisa langsung menukarkan saldo poinmu dengan potongan harga maupun porsi jajanan gratis!',
+        isOpen: false
+      },
+      {
+        id: 4,
+        category: 'pemesanan',
+        icon: '⊗',
+        question: 'Apakah pesanan jajanan yang sudah dimasak bisa dibatalkan?',
+        preview: 'Pesanan yang sudah masuk tahap racik dapur tidak dapat dibatalkan.',
+        answerHtml: 'Demi menjaga kualitas hidangan yang dimasak <em>fresh made-to-order</em>, pesanan yang pembayarannya sudah terkonfirmasi dan berstatus <strong class="highlight">Sedang Disiapkan Dapur</strong> tidak dapat dibatalkan.',
+        isOpen: false
+      },
+      {
+        id: 5,
+        category: 'pembayaran',
+        icon: '💳',
+        question: 'Metode pembayaran apa saja yang saat ini didukung Kedaiku?',
+        preview: 'Mendukung QRIS semua e-wallet/m-banking serta Transfer Bank.',
+        answerHtml: 'Saat ini Kedaiku mendukung pembayaran non-tunai melalui <strong class="highlight">QRIS</strong> (GoPay, OVO, DANA, ShopeePay, dan semua m-Banking) serta <strong class="highlight">Transfer Bank</strong> (BCA, Mandiri, dan BRI).',
+        isOpen: false
+      }
+    ];
+
+    let activeCategory = 'all';
+
+    function setFaqCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.faq-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderFaqList();
+    }
+
+    function toggleFaq(id) {
+      const target = faqItems.find(item => item.id === id);
+      if (target) {
+        target.isOpen = !target.isOpen;
+        renderFaqList();
+      }
+    }
+
+    function voteHelpful(event, id, isYes) {
+      event.stopPropagation();
+      const target = faqItems.find(item => item.id === id);
+      if (target) {
+        target.vote = isYes ? 'yes' : 'no';
+        renderFaqList();
+        showToast(isYes ? 'Terima kasih! Senang jawaban ini membantu 😊' : 'Terima kasih atas masukannya!');
+      }
+    }
+
+    function renderFaqList() {
+      const keyword = document.getElementById('faq-search-input').value.trim().toLowerCase();
+      const container = document.getElementById('faq-list-container');
+
+      const filtered = faqItems.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchText = !keyword ||
+          item.question.toLowerCase().includes(keyword) ||
+          item.preview.toLowerCase().includes(keyword) ||
+          item.answerHtml.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="background:#ffffff; border:1px solid #f2e8e3; border-radius:22px; padding:28px 16px; text-align:center;">
+            <div style="font-size:30px; margin-bottom:6px;">🔎</div>
+            <strong style="font-size:13.5px; color:#2d1810; display:block; margin-bottom:4px;">Pertanyaan tidak ditemukan</strong>
+            <p style="font-size:11px; color:#7c6f69;">Coba kata kunci lain atau tanyakan langsung ke Mbok Kedaiku di bawah.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <article class="faq-item-card ${item.isOpen ? 'open' : ''}">
+          <div class="faq-question-row" onclick="toggleFaq(${item.id})">
+            <div class="faq-q-left">
+              <div class="faq-q-icon">${item.icon}</div>
+              <div class="faq-q-text-wrap">
+                <h3>${item.question}</h3>
+                <p class="faq-q-preview">${item.preview}</p>
+              </div>
+            </div>
+            <div class="faq-chevron-btn">⌄</div>
+          </div>
+
+          <div class="faq-answer-box">
+            <p>${item.answerHtml}</p>
+            <div class="helpful-row">
+              <span>Apakah membantu?</span>
+              <div class="helpful-btns">
+                <button type="button" class="help-vote-btn ${item.vote === 'yes' ? 'voted' : ''}" onclick="voteHelpful(event, ${item.id}, true)">👍 Ya</button>
+                <button type="button" class="help-vote-btn ${item.vote === 'no' ? 'voted' : ''}" onclick="voteHelpful(event, ${item.id}, false)">👎 Tidak</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    renderFaqList();
+  </script>
+
+</body>
+</html>

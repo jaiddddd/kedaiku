@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pesanan Selesai & Ulasan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    /* Hero Pesanan Selesai */
+    .done-hero-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 26px;
+      padding: 22px 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .done-icon-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .done-halo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .done-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-float-badge {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #f7dfd2;
+      color: #a9320f;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .mini-float-badge.top-right { top: 2px; right: -2px; }
+    .mini-float-badge.bottom-left { bottom: 2px; left: -2px; }
+
+    .delivered-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .done-hero-card h1 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .done-hero-card p {
+      font-size: 11.5px;
+      color: #6e5d56;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .queue-strip-bar {
+      background-color: #fdf4ef;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #5c3a2e;
+    }
+
+    /* Kartu Poin Didapatkan */
+    .poin-gain-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f7dfd2 100%);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .poin-gain-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .poin-star-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .poin-gain-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .poin-gain-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    .got-pill {
+      background-color: #ffffff;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .reward-progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5c3a2e;
+      margin-bottom: 5px;
+    }
+
+    .reward-bar-track {
+      width: 100%;
+      height: 6px;
+      background-color: rgba(169, 50, 15, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .reward-bar-fill {
+      height: 100%;
+      width: 30%;
+      background-color: #a9320f;
+      border-radius: 999px;
+    }
+
+    .lihat-poin-link {
+      font-size: 11px;
+      font-weight: 800;
+      color: #a9320f;
+      text-decoration: none;
+    }
+
+    /* Review Kilat Card */
+    .review-card {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(45, 24, 16, 0.03);
+    }
+
+    .review-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #a9320f;
+      margin-bottom: 4px;
+    }
+
+    .review-card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 12px;
+    }
+
+    .star-rating-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 30px;
+      color: #e6d8d1;
+      cursor: pointer;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .star-btn.active {
+      color: #a9320f;
+      transform: scale(1.08);
+    }
+
+    .praise-tags {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .praise-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .review-input-box {
+      width: 100%;
+      background-color: #fdf6f2;
+      border: 1px solid #efe4de;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #2d1810;
+      resize: none;
+      outline: none;
+      margin-top: 6px;
+      text-align: left;
+    }
+
+    /* Kotak Upload Foto Ulasan */
+    .photo-upload-box {
+      margin-top: 10px;
+      border: 1.5px dashed #e2c5b6;
+      background-color: #fdf8f5;
+      border-radius: 16px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .photo-upload-box:hover {
+      border-color: #a9320f;
+      background-color: #faeee8;
+    }
+
+    .photo-upload-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .photo-upload-box strong {
+      font-size: 12px;
+      color: #2d1810;
+    }
+
+    .photo-upload-box span {
+      font-size: 10.5px;
+      color: #8c7b74;
+    }
+
+    /* Preview Foto Terpilih */
+    .photo-preview-wrap {
+      position: relative;
+      margin-top: 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #efe4de;
+    }
+
+    .photo-preview-wrap img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background-color: rgba(45, 24, 16, 0.78);
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Rincian Pesanan Diserahkan */
+    .delivered-item-row {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .delivered-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .delivered-info {
+      flex: 1;
+    }
+
+    .delivered-info strong {
+      font-size: 12.5px;
+      color: #2d1810;
+      display: block;
+    }
+
+    .delivered-info small {
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    .delivered-price {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .staff-strip {
+      background-color: #fdf4ef;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #5c3a2e;
+    }
+
+    /* Action Buttons */
+    .review-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-submit-review {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(169, 50, 15, 0.25);
+    }
+
+    .btn-order-again {
+      width: 100%;
+      background-color: #f7e6de;
+      color: #2d1810;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Pop-up Terima Kasih Telah Memberikan Ulasan */
+    .thanks-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 24, 16, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 130;
+    }
+
+    .thanks-modal-card {
+      background-color: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+      animation: popScale 0.25s ease;
+    }
+
+    .thanks-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #5c3a2e;
+      cursor: pointer;
+    }
+
+    .rosette-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #fae3d7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .rosette-inner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d8621e, #a9320f);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thanks-pill {
+      display: inline-block;
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .thanks-modal-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2d1810;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .thanks-modal-card p {
+      font-size: 12px;
+      color: #6e5d56;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .bonus-poin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fae3d7;
+      color: #5c3a2e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .bonus-poin-pill span {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes popScale {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="menu.html" class="circle-btn" aria-label="Ke Beranda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Kedaiku Pesanan Selesai</h1>
+          <p id="rev-order-sub">#KDK-88219 • Kedaiku UMKM</p>
+        </div>
+      </div>
+
+      <a href="https://wa.me/6281234567890" target="_blank" class="circle-btn" aria-label="Bantuan">?</a>
+    </header>
+
+    <!-- Hero Card: Selamat Menikmati -->
+    <section class="done-hero-card">
+      <div class="done-icon-wrap">
+        <span class="mini-float-badge top-right">🍴</span>
+        <div class="done-halo">
+          <div class="done-circle">✓</div>
+        </div>
+        <span class="mini-float-badge bottom-left">🛍️</span>
+      </div>
+
+      <span class="delivered-pill">● PESANAN BERHASIL DISERAHKAN</span>
+      <h1>Selamat Menikmati Jajanan Hangat Kedaiku!</h1>
+      <p>
+        Terima kasih banyak telah jajan langsung di Dapur Kedaiku. Seluruh hidangan dimasak fresh khusus untuk kamu.
+      </p>
+
+      <div class="queue-strip-bar">
+        <span>🎟️ Nomor Antrean: <strong id="rev-queue-code" style="color:#a9320f;">KD-88</strong></span>
+        <span id="rev-completed-time" style="color:#7c6f69;">Selesai hari ini</span>
+      </div>
+    </section>
+
+    <!-- Poin Didapatkan Card -->
+    <section class="poin-gain-card">
+      <div class="poin-gain-top">
+        <div class="poin-star-circle">✪</div>
+        <div style="flex:1;">
+          <div class="poin-gain-head">
+            <h2 id="rev-poin-title">+56 Poin Kedaiku</h2>
+            <span class="got-pill">Didapatkan!</span>
+          </div>
+          <p style="font-size:11px; color:#5c3a2e; line-height:1.45;">
+            Setiap pembelian otomatis mengumpulkan poin. Kumpulkan hingga 200 poin untuk gratis 1 porsi jajanan favoritmu!
+          </p>
+        </div>
+      </div>
+
+      <div class="reward-progress-row">
+        <span>Progress Reward</span>
+        <span id="rev-poin-progress-text" style="color:#a9320f;">56 / 200 Poin</span>
+      </div>
+      <div class="reward-bar-track">
+        <div class="reward-bar-fill" id="rev-poin-bar"></div>
+      </div>
+
+      <a href="poin.html" class="lihat-poin-link">Lihat Total Poin Saya →</a>
+    </section>
+
+    <!-- Review Kilat + Tempat Upload Foto -->
+    <section class="review-card">
+      <div class="review-kicker">☺ REVIEW KILAT</div>
+      <h2>Bagaimana rasa jajananmu hari ini?</h2>
+
+      <div class="star-rating-row" id="star-buttons">
+        <button type="button" class="star-btn active" data-val="1" onclick="setRating(1)">★</button>
+        <button type="button" class="star-btn active" data-val="2" onclick="setRating(2)">★</button>
+        <button type="button" class="star-btn active" data-val="3" onclick="setRating(3)">★</button>
+        <button type="button" class="star-btn active" data-val="4" onclick="setRating(4)">★</button>
+        <button type="button" class="star-btn active" data-val="5" onclick="setRating(5)">★</button>
+      </div>
+
+      <div class="praise-tags">
+        <span class="praise-pill" id="praise-main">Luar Biasa Mantap! ✨</span>
+        <span class="praise-pill" id="praise-sub">Luar Biasa Enak! 😋</span>
+      </div>
+
+      <textarea id="review-comment" class="review-input-box" rows="2" placeholder="Ceritakan pengalaman jajanmu di Kedaiku (opsional)..."></textarea>
+
+      <!-- Input File Tersembunyi -->
+      <input type="file" id="review-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+      <!-- Kotak Klik Upload Foto -->
+      <div id="photo-upload-box" class="photo-upload-box" onclick="document.getElementById('review-photo-input').click()">
+        <div class="photo-upload-icon">📷</div>
+        <strong>Tambah Foto Jajananmu (Opsional)</strong>
+        <span>Klik untuk pilih atau ambil foto pesanan (+20 Poin)</span>
+      </div>
+
+      <!-- Preview Foto Setelah Dipilih -->
+      <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+        <img id="photo-preview-img" src="" alt="Preview Foto Ulasan">
+        <button type="button" class="remove-photo-btn" onclick="removeSelectedPhoto()">✕ Hapus Foto</button>
+      </div>
+    </section>
+
+    <!-- Rincian Pesanan Diserahkan -->
+    <section class="card-box">
+      <div class="card-header-row">
+        <div class="card-header-left">
+          <h2>🛍️ Rincian Pesanan Diserahkan</h2>
+        </div>
+        <span class="count-pill" id="rev-item-count">3 Item</span>
+      </div>
+
+      <div id="rev-items-list"></div>
+
+      <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #efe4de;">
+        <div class="summary-row">
+          <span>Metode Pembayaran</span>
+          <strong id="rev-pay-method" style="color:#a9320f;">QRIS (Lunas)</strong>
+        </div>
+        <div class="summary-row" style="margin-bottom:0;">
+          <strong style="font-size:13.5px; color:#2d1810;">Total Pembayaran</strong>
+          <strong id="rev-grand-total" style="font-size:17px; color:#a9320f;">Rp 39.000</strong>
+        </div>
+      </div>
+
+      <div class="staff-strip">
+        <div>
+          <span style="display:block; font-size:9.5px; color:#8c7b74;">Diserahkan langsung oleh:</span>
+          <strong>Mbok Kedaiku • Dapur Utama Kajen</strong>
+        </div>
+        <span style="color:#a9320f; font-weight:800;">✔</span>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="review-actions">
+      <button type="button" class="btn-submit-review" onclick="submitReview()">
+        <span>📷</span>
+        <span>Beri Ulasan Rasa & Foto (+20 Poin)</span>
+      </button>
+
+      <a href="daftar-menu.html?mode=all" class="btn-order-again">
+        <span>🍴</span>
+        <span>Pesan Menu Lainnya</span>
+      </a>
+    </div>
+
+    <p style="text-align:center; font-size:11px; color:#7c6f69; margin-top:12px;">
+      💬 Butuh bantuan terkait pesanan ini? <a href="https://wa.me/6281234567890" target="_blank" style="color:#a9320f; font-weight:700; text-decoration:none;">Hubungi WhatsApp Mbok</a>
+    </p>
+  </main>
+
+  <!-- Pop-up Terima Kasih Telah Memberikan Ulasan -->
+  <div id="thanks-review-modal" class="thanks-modal-backdrop hidden">
+    <div class="thanks-modal-card">
+      <button type="button" class="thanks-close-btn" onclick="goToMenu()">✕</button>
+
+      <div class="rosette-badge">
+        <div class="rosette-inner">✓</div>
+      </div>
+
+      <span class="thanks-pill">● TERIMA KASIH ATAS ULASANMU</span>
+      <h2>Terima Kasih Telah Memberikan Ulasan!</h2>
+      <p>
+        Ulasan dan fotomu sangat berharga bagi kami dan pelanggan lain. Ulasanmu berhasil dikirim!<br>
+        <strong style="color:#a9320f;">kamu mendapatkan +20 Poin Kedaiku!</strong>
+      </p>
+
+      <div class="bonus-poin-pill">
+        <span>✓</span>
+        <strong>+20 Poin Ditambahkan</strong>
+      </div>
+
+      <a href="menu.html" class="primary-action-btn" style="width:100%;">
+        <span>Kembali ke Halaman Utama</span>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const menuImages = {
+      'Ayam Geprek': 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=250&q=80',
+      'Mie Jebew': 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=250&q=80',
+      'Mie Omlet Telur': 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=250&q=80',
+      'Mie spageti': 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=250&q=80',
+      'Udang Keju': 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=250&q=80',
+      'Udang Rambutan': 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80',
+      'Lumpia Beef': 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=250&q=80',
+      'Basreng': 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=250&q=80',
+      'Roti Bakar Coklat Keju': 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=250&q=80',
+      'Piscok': 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=250&q=80',
+      'Otak-Otak': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=250&q=80',
+      'Dimsum Ayam': 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=250&q=80',
+      'Sosis Bakar': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=250&q=80'
+    };
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    const history = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+    const latestOrder = history[0] || {
+      orderNumber: 'KDK-88219',
+      queueNumber: 'KD-88',
+      items: [
+        { name: 'Ayam Geprek', price: 15000, qty: 1, note: 'Sambal dipisah, ekstra pedas' },
+        { name: 'Mie Jebew', price: 12000, qty: 1, note: 'Pedas sedang, tanpa seledri' },
+        { name: 'Mie Omlet Telur', price: 12000, qty: 1, note: 'Original renyah gurih' }
+      ],
+      total: 39000,
+      points: 56,
+      method: 'QRIS'
+    };
+
+    document.getElementById('rev-order-sub').textContent = `#${latestOrder.orderNumber} • Kedaiku UMKM`;
+    document.getElementById('rev-queue-code').textContent = latestOrder.queueNumber;
+
+    const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+    document.getElementById('rev-completed-time').textContent = `Selesai ${nowTime}`;
+
+    const earnedPts = latestOrder.points || Math.floor(latestOrder.total / 700);
+    document.getElementById('rev-poin-title').textContent = `+${earnedPts} Poin Kedaiku`;
+    document.getElementById('rev-poin-progress-text').textContent = `${Math.min(200, earnedPts)} / 200 Poin`;
+    document.getElementById('rev-poin-bar').style.width = `${Math.min(100, Math.round((earnedPts / 200) * 100))}%`;
+
+    const totalQty = latestOrder.items.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById('rev-item-count').textContent = `${totalQty} Item`;
+    document.getElementById('rev-pay-method').textContent = `${latestOrder.method} (Lunas)`;
+    document.getElementById('rev-grand-total').textContent = formatRupiah(latestOrder.total);
+
+    document.getElementById('rev-items-list').innerHTML = latestOrder.items.map(item => `
+      <div class="delivered-item-row">
+        <img src="${menuImages[item.name] || 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80'}" alt="${item.name}" class="delivered-thumb">
+        <div class="delivered-info">
+          <strong>${item.qty}× ${item.name}</strong>
+          <small>${item.note ? item.note : 'Original renyah gurih'}</small>
+        </div>
+        <span class="delivered-price">${formatRupiah(item.price * item.qty)}</span>
+      </div>
+    `).join('');
+
+    let selectedRating = 5;
+    let uploadedPhotoData = '';
+
+    const praiseMap = {
+      1: ['Kurang Cocok 😕', 'Masukan diterima, terima kasih!'],
+      2: ['Lumayan 🙂', 'Akan kami tingkatkan lagi!'],
+      3: ['Cukup Enak 😊', 'Porsi pas & hangat!'],
+      4: ['Enak Banget! 😍', 'Bumbu meresap & gurih!'],
+      5: ['Luar Biasa Mantap! ✨', 'Luar Biasa Enak! 😋']
+    };
+
+    function setRating(val) {
+      selectedRating = val;
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) <= val);
+      });
+      document.getElementById('praise-main').textContent = praiseMap[val][0];
+      document.getElementById('praise-sub').textContent = praiseMap[val][1];
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedPhotoData = e.target.result;
+        document.getElementById('photo-preview-img').src = uploadedPhotoData;
+        document.getElementById('photo-upload-box').classList.add('hidden');
+        document.getElementById('photo-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSelectedPhoto() {
+      uploadedPhotoData = '';
+      document.getElementById('review-photo-input').value = '';
+      document.getElementById('photo-preview-wrap').classList.add('hidden');
+      document.getElementById('photo-upload-box').classList.remove('hidden');
+    }
+
+    function submitReview() {
+      if (history.length > 0) {
+        history[0].rating = selectedRating;
+        history[0].reviewText = document.getElementById('review-comment').value.trim();
+        if (uploadedPhotoData) {
+          history[0].reviewPhoto = uploadedPhotoData;
+        }
+        localStorage.setItem('kedaiku_order_history', JSON.stringify(history));
+      }
+
+      // Tambahkan poin pesanan + 20 poin bonus ulasan ke total saldo poin pengguna
+      const currentPoin = Number(localStorage.getItem('kedaiku_poin') || 1450);
+      const totalAdded = (latestOrder.points || 0) + 20;
+      localStorage.setItem('kedaiku_poin', String(currentPoin + totalAdded));
+
+      document.getElementById('thanks-review-modal').classList.remove('hidden');
+    }SS
+
+    function goToMenu() {
+      window.location.href = 'menu.html';
+    }
+  </script>
+
+</body>
+</html>

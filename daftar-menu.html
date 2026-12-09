@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Daftar Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <main class="mobile-container menu-page-container">
+    <!-- Top Header -->
+    <header class="menu-page-header">
+      <a href="menu.html" class="back-circle-btn" aria-label="Kembali ke Beranda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <h1 id="page-title">Daftar Menu</h1>
+    </header>
+
+    <!-- Search Input -->
+    <div class="search-bar menu-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="menu-search-input" placeholder="Cari menu favoritmu (Basreng pedas daun..." oninput="renderMenus()">
+    </div>
+
+    <!-- Filter Pills -->
+    <div id="filter-pills-row" class="filter-pills-row">
+      <button type="button" class="filter-pill active" data-cat="all" onclick="setCategory('all')">Semua Menu</button>
+      <button type="button" class="filter-pill" data-cat="ringan" onclick="setCategory('ringan')">Makanan ringan</button>
+      <button type="button" class="filter-pill" data-cat="berat" onclick="setCategory('berat')">Makanan berat</button>
+    </div>
+
+    <!-- Section Info -->
+    <div class="menu-list-header">
+      <div>
+        <h2 id="list-heading">Pilihan Menu Populer</h2>
+        <p>Siap saji hangat langsung dari wajan</p>
+      </div>
+      <span id="menu-count-text" class="menu-count">13 Menu Tersedia</span>
+    </div>
+
+    <!-- Container Daftar Item Menu -->
+    <section id="menu-items-container" class="full-menu-list"></section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="menu.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Beranda</span>
+      </a>
+
+      <a href="daftar-menu.html?mode=all" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+          <path d="M7 2v20"/>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+        </svg>
+        <span class="active-dot-label">Menu</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="checkAuthRedirect('pesanan.html')" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+        </svg>
+        <span>Pesanan</span>
+      </a>
+
+      <a href="javascript:void(0)" onclick="checkAuthRedirect('profil.html')" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Modal Wajib Login Sebelum Pesan -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-icon">🔒</div>
+      <h3>Masuk atau Daftar Dulu Yuk!</h3>
+      <p>Untuk mulai memesan jajanan dan mengumpulkan Koin Kedaiku, silakan masuk ke akunmu terlebih dahulu.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeLoginModal()">Nanti Saja</button>
+        <a href="auth.html?tab=masuk" class="btn-primary">Masuk / Daftar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Pesanan Ditambahkan ke Keranjang -->
+  <div id="cart-popup" class="cart-popup-backdrop hidden" onclick="closeCartPopup()">
+    <div class="cart-popup-sheet" onclick="event.stopPropagation()">
+      <div class="popup-drag-handle"></div>
+      <div class="popup-success-row">
+        <div class="popup-check-badge">✓</div>
+        <div class="popup-item-info">
+          <h4 id="popup-added-name">Pesanan Ditambahkan!</h4>
+          <p id="popup-cart-summary">Total 1 item di keranjang • Rp 15.000</p>
+        </div>
+      </div>
+      <div class="popup-btn-group">
+        <button type="button" class="popup-btn-continue" onclick="closeCartPopup()">Tambah Lagi</button>
+        <a href="keranjang.html" class="popup-btn-checkout">
+          <span>Lihat Keranjang</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuData = [
+      // 9 Makanan Ringan
+      {
+        name: 'Basreng',
+        category: 'ringan',
+        rating: '4.9',
+        desc: 'Bakso goreng renyah gurih melimpah cabai pedas dan aroma segar daun...',
+        price: 8000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Roti Bakar Coklat Keju',
+        category: 'ringan',
+        rating: '4.8',
+        desc: 'Roti tebal bakar mentega wangi dipadu lelehan cokelat pekat & parutan keju...',
+        price: 10000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Piscok',
+        category: 'ringan',
+        rating: '4.9',
+        desc: 'Kulit krispi keemasan dengan isian pisang raja manis dan coklat leleh legit...',
+        price: 8000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Otak-Otak',
+        category: 'ringan',
+        rating: '4.8',
+        desc: 'Gurih ikan tenggiri kenyal bertekstur renyah di luar, disajikan dengan bumbu...',
+        price: 8000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Lumpia Beef',
+        category: 'ringan',
+        rating: '4.9',
+        desc: 'Kulit krispi renyah berisi daging sapi cincang berbumbu, potongan sayur...',
+        price: 10000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Udang Keju',
+        category: 'ringan',
+        rating: '4.9',
+        desc: 'Olahan udang juicy berbalut tepung renyah dengan lelehan keju mozzarella...',
+        price: 12000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Udang Rambutan',
+        category: 'ringan',
+        rating: '4.8',
+        desc: 'Baluran serat kulit pangsit renyah gurih berselimut daging udang cincang tebal',
+        price: 12000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Dimsum Ayam',
+        category: 'ringan',
+        rating: '4.9',
+        desc: 'Dimsum daging ayam udang montok lembut disajikan lengkap dengan chili...',
+        price: 10000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Sosis Bakar',
+        category: 'ringan',
+        rating: '4.8',
+        desc: 'Sosis jumbo premium panggang bumbu BBQ manis gurih asap dengan...',
+        price: 6000,
+        unit: '/ pcs',
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=250&q=80'
+      },
+
+      // 4 Makanan Berat
+      {
+        name: 'Mie Jebew',
+        category: 'berat',
+        rating: '4.9',
+        desc: 'Mie pedas yang ditaburi dengan ayam yang lembut dan pangsit yang renyah',
+        price: 12000,
+        unit: '/ porsi',
+        badge: 'Level 1-5',
+        img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Ayam Geprek',
+        category: 'berat',
+        rating: '4.8',
+        desc: 'Nasi putih dengan lauk ayam geprek dibarengi sambal korek / hijau / Geprek',
+        price: 15000,
+        unit: '/ porsi',
+        img: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Mie spageti',
+        category: 'berat',
+        rating: '4.8',
+        desc: 'spageti dengan pilihan 3 rasa',
+        price: 15000,
+        unit: '/ pcs',
+        img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=250&q=80'
+      },
+      {
+        name: 'Mie Omlet Telur',
+        category: 'berat',
+        rating: '4.8',
+        desc: 'paduan mie dan telur yang digoreng kemudian di bentuk menjadi gulungan.',
+        price: 12000,
+        unit: '/ pcs',
+        img: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=250&q=80'
+      }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const mode = urlParams.get('mode') || 'all';
+    const initialSearch = urlParams.get('search') || '';
+    let activeCategory = 'all';
+
+    if (initialSearch) {
+      document.getElementById('menu-search-input').value = initialSearch;
+    }
+
+    const filterRow = document.getElementById('filter-pills-row');
+    const pageTitle = document.getElementById('page-title');
+
+    if (mode === 'berat') {
+      activeCategory = 'berat';
+      filterRow.classList.add('hidden');
+      pageTitle.textContent = 'Makanan Berat';
+    } else if (mode === 'ringan') {
+      activeCategory = 'ringan';
+      filterRow.classList.add('hidden');
+      pageTitle.textContent = 'Makanan Ringan';
+    } else {
+      activeCategory = 'all';
+      filterRow.classList.remove('hidden');
+      pageTitle.textContent = 'Daftar Menu';
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderMenus();
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function renderMenus() {
+      const keyword = document.getElementById('menu-search-input').value.toLowerCase();
+      const container = document.getElementById('menu-items-container');
+
+      const filtered = menuData.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchSearch = item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('menu-count-text').textContent = `${filtered.length} Menu Tersedia`;
+
+      container.innerHTML = filtered.map(item => `
+        <div class="full-menu-card">
+          <div class="circle-thumb-wrap">
+            <img src="${item.img}" alt="${item.name}">
+            ${item.badge ? `<span class="level-tag">${item.badge}</span>` : ''}
+          </div>
+          <div class="full-menu-info">
+            <div class="title-rating-row">
+              <h3>${item.name}</h3>
+              <span class="rating-text">★ ${item.rating}</span>
+            </div>
+            <p class="item-desc">${item.desc}</p>
+            <div class="price-action-row">
+              <div>
+                <span class="harga-label">HARGA</span>
+                <div class="harga-val">${formatRupiah(item.price)} <small>${item.unit}</small></div>
+              </div>
+              <button type="button" class="add-btn-solid" onclick="addToCart('${item.name}', ${item.price})">+ Tambah</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(name, price) {
+      if (!localStorage.getItem('kedaiku_user')) {
+        document.getElementById('login-modal').classList.remove('hidden');
+        return;
+      }
+
+      let cart = JSON.parse(localStorage.getItem('kedaiku_cart') || '[]');
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      localStorage.setItem('kedaiku_cart', JSON.stringify(cart));
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('popup-added-name').textContent = `${name} masuk keranjang!`;
+      document.getElementById('popup-cart-summary').textContent = `Total ${totalQty} item • ${formatRupiah(totalPrice)}`;
+      document.getElementById('cart-popup').classList.remove('hidden');
+    }
+
+    function closeCartPopup() {
+      document.getElementById('cart-popup').classList.add('hidden');
+    }
+
+    function checkAuthRedirect(target) {
+      if (!localStorage.getItem('kedaiku_user')) {
+        document.getElementById('login-modal').classList.remove('hidden');
+        return;
+      }
+      window.location.href = target;
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    renderMenus();
+  </script>
+<script src="kedaiku-sync.js"></script>
+</body>
+</html>

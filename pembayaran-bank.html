@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pembayaran Transfer Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    .bank-timer-card {
+      background: linear-gradient(135deg, #fbe9df 0%, #f7dfd2 100%);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .bank-timer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .timer-badges-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .big-countdown {
+      font-size: 28px;
+      font-weight: 800;
+      color: #a9320f;
+      margin: 4px 0 8px;
+    }
+    .order-chip-white {
+      background-color: #ffffff;
+      color: #2d1810;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .copy-pill-btn {
+      background-color: #faeee8;
+      color: #a9320f;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .warning-note {
+      background-color: #fdf4ef;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+    .bank-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: #f7ebe5;
+      padding: 4px;
+      border-radius: 999px;
+      margin: 12px 0 14px;
+    }
+    .bank-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 0;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #5c3a2e;
+      cursor: pointer;
+    }
+    .bank-tab-btn.active {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+    .rekening-box {
+      background-color: #fdf4ef;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .rek-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .bank-badge-code {
+      background-color: #ffffff;
+      color: #2d1810;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .rek-number-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rek-number {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2d1810;
+      letter-spacing: 0.4px;
+    }
+    .solid-copy-btn {
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .guide-accordion {
+      background-color: #ffffff;
+      border: 1px solid #f2e8e3;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .guide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .guide-body {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #efe4de;
+      font-size: 11.5px;
+      color: #5c3a2e;
+      line-height: 1.55;
+    }
+    .expired-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 24, 16, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+    .expired-box {
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="keranjang.html" class="circle-btn" aria-label="Kembali">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Pembayaran Transfer Bank</h1>
+          <p>Kedaiku Kuliner Mandiri</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Timer Card -->
+    <section class="bank-timer-card">
+      <div class="bank-timer-top">
+        <span style="font-size:12px; font-weight:700; color:#5c3a2e;">⏱️ Batas Waktu Pembayaran</span>
+        <div class="timer-badges-right">
+          <span class="order-chip-white" id="bank-order-no">#KDK-00000</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="big-countdown" id="bank-timer">10:00</div>
+        <span style="font-size:11px; font-weight:600; color:#6e5d56;">Pesanan Anda diamankan</span>
+      </div>
+      <p style="font-size:10.5px; color:#a9320f; font-weight:600;">⚠️ Pesanan otomatis dibatalkan jika waktu habis</p>
+    </section>
+
+    <!-- Total Tagihan Transfer -->
+    <section class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:12px; font-weight:600; color:#6e5d56;">Total Tagihan Transfer</span>
+        <span style="background:#faeee8; color:#a9320f; font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px;">Termasuk Kode Unik</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="bank-total-amount" style="font-size:24px; font-weight:800; color:#2d1810;">Rp 0</strong>
+        <button type="button" class="copy-pill-btn" onclick="copyNominal()">📋 Salin Jumlah</button>
+      </div>
+
+      <div class="warning-note">
+        ℹ️ Mohon transfer tepat hingga digit terakhir agar verifikasi berjalan lancar dan dapur Kedaiku segera meracik pesanan.
+      </div>
+    </section>
+
+    <!-- Pilih Rekening Kedaiku -->
+    <section class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:15px; font-weight:800; color:#2d1810;">Pilih Rekening Kedaiku</h2>
+        <span style="font-size:10px; font-weight:700; color:#a9320f;">Semua Bank Bebas Biaya</span>
+      </div>
+
+      <div class="bank-tabs">
+        <button type="button" class="bank-tab-btn active" data-bank="bca" onclick="switchBank('bca')">BCA</button>
+        <button type="button" class="bank-tab-btn" data-bank="mandiri" onclick="switchBank('mandiri')">Mandiri</button>
+        <button type="button" class="bank-tab-btn" data-bank="bri" onclick="switchBank('bri')">BRI</button>
+      </div>
+
+      <div class="rekening-box">
+        <div class="rek-top-row">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="bank-badge-code" id="bank-short-code">BCA</span>
+            <strong id="bank-full-name" style="font-size:12.5px; color:#2d1810;">Bank Central Asia (BCA)</strong>
+          </div>
+          <span style="font-size:10.5px; color:#8c7b74;">Dapur Utama</span>
+        </div>
+
+        <div class="rek-number-row">
+          <div>
+            <div class="rek-number" id="bank-rek-number">7810 9923 44</div>
+            <div style="font-size:11.5px; color:#6e5d56; margin-top:2px;">a.n. Kedaiku Kuliner Mandiri</div>
+          </div>
+          <button type="button" class="solid-copy-btn" onclick="copyRekening()">📋 Salin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panduan Ringkas Transfer -->
+    <section class="guide-accordion" onclick="toggleGuide()">
+      <div class="guide-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="width:34px; height:34px; border-radius:10px; background:#faeee8; display:flex; align-items:center; justify-content:center;">📖</span>
+          <div>
+            <strong style="font-size:13px; color:#2d1810; display:block;">Panduan Ringkas Transfer</strong>
+            <span style="font-size:10.5px; color:#8c7b74;">ATM, BCA Mobile, Livin' & BRImo</span>
+          </div>
+        </div>
+        <span id="guide-arrow" style="color:#7c6f69;">⌄</span>
+      </div>
+      <div id="guide-content" class="guide-body hidden">
+1. Buka aplikasi m-Banking (BCA Mobile / Livin' / BRImo) atau mesin ATM terdekat.<br>
+2. Pilih menu <strong>Transfer Antar Rekening / Antar Bank</strong> dan masukkan nomor rekening tujuan di atas.<br>
+3. Pastikan nama penerima <strong>Kedaiku Kuliner Mandiri</strong> dan masukkan nominal transfer yang sesuai.<br>
+4. Simpan bukti transfer, lalu tekan tombol <strong>Ajukan Verifikasi Pembayaran</strong> di bawah.
+      </div>
+    </section>
+
+    <!-- Tombol Ajukan Verifikasi Pembayaran -->
+    <button type="button" id="btn-confirm-transfer" class="primary-action-btn" style="width:100%; margin-top:6px;" onclick="confirmTransferPaid()">
+      <span>✓</span>
+      <span>Ajukan Verifikasi Pembayaran</span>
+    </button>
+
+    <p style="text-align:center; font-size:11.5px; font-weight:600; color:#7c6f69; margin-top:12px;">
+      💬 Perlu Bantuan? Hubungi Mbok Kedaiku
+    </p>
+  </main>
+
+  <!-- Modal Waktu Habis -->
+  <div id="expired-modal" class="expired-overlay hidden">
+    <div class="expired-box">
+      <div style="font-size:36px; margin-bottom:10px;">⌛</div>
+      <h3 style="font-size:17px; font-weight:800; color:#2d1810; margin-bottom:6px;">Waktu Pembayaran Habis</h3>
+      <p style="font-size:12px; color:#6e5d56; line-height:1.5; margin-bottom:18px;">
+        Batas waktu transfer 10 menit telah berakhir dan pesanan dibatalkan otomatis demi keamanan sistem.
+      </p>
+      <a href="keranjang.html" class="primary-action-btn" style="width:100%;">Ulangi Checkout</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="kedaiku-sync.js"></script>
+  <script>
+    const bankAccounts = {
+      bca: {
+        code: 'BCA',
+        fullName: 'Bank Central Asia (BCA)',
+        number: '7810 9923 44'
+      },
+      mandiri: {
+        code: 'Mandiri',
+        fullName: 'Bank Mandiri Persero',
+        number: '137 00 1984726 5'
+      },
+      bri: {
+        code: 'BRI',
+        fullName: 'Bank Rakyat Indonesia',
+        number: '0068 01 048291 53 9'
+      }
+    };
+
+    let currentBank = 'bca';
+    const order = JSON.parse(localStorage.getItem('kedaiku_active_order') || 'null');
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    if (order) {
+      document.getElementById('bank-order-no').textContent = '#' + order.orderNumber;
+      document.getElementById('bank-total-amount').textContent = formatRupiah(order.total);
+    }
+
+    function switchBank(bankKey) {
+      currentBank = bankKey;
+      const data = bankAccounts[bankKey];
+      document.querySelectorAll('.bank-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bank === bankKey);
+      });
+      document.getElementById('bank-short-code').textContent = data.code;
+      document.getElementById('bank-full-name').textContent = data.fullName;
+      document.getElementById('bank-rek-number').textContent = data.number;
+    }
+
+    function toggleGuide() {
+      const content = document.getElementById('guide-content');
+      content.classList.toggle('hidden');
+    }
+
+    function copyRekening() {
+      const num = bankAccounts[currentBank].number.replace(/\s+/g, '');
+      navigator.clipboard?.writeText(num);
+      showToast(`Nomor rekening ${bankAccounts[currentBank].code} disalin!`);
+    }
+
+    function copyNominal() {
+      const amount = order ? order.total : 0;
+      navigator.clipboard?.writeText(String(amount));
+      showToast('Nominal transfer disalin!');
+    }
+
+    let secondsLeft = 10 * 60;
+    const timerInterval = setInterval(() => {
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('expired-modal').classList.remove('hidden');
+        return;
+      }
+      secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('bank-timer').textContent = `${m}:${s}`;
+    }, 1000);
+
+    function confirmTransferPaid() {
+      const btn = document.getElementById('btn-confirm-transfer');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>Mengirim Verifikasi...</span>';
+
+      if (order) {
+        const now = new Date();
+        const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const payLabel = `Transfer ${bankAccounts[currentBank].code}`;
+
+        order.method = payLabel;
+        order.status = 'Menunggu Konfirmasi Kasir';
+        order.dateKey = todayKey;
+        localStorage.setItem('kedaiku_active_order', JSON.stringify(order));
+
+        const custHistory = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+        const exists = custHistory.some(h => (h.id || h.orderNumber) === order.orderNumber);
+        if (!exists) {
+          custHistory.unshift({
+            id: order.orderNumber,
+            orderNumber: order.orderNumber,
+            dateKey: todayKey,
+            date: order.createdAt,
+            paymentMethod: payLabel,
+            note: order.specialNote || '',
+            status: 'Menunggu Konfirmasi Kasir',
+            items: order.items,
+            total: order.total
+          });
+          localStorage.setItem('kedaiku_order_history', JSON.stringify(custHistory));
+        }
+
+        localStorage.removeItem('kedaiku_cart');
+      }
+
+      setTimeout(() => {
+        window.location.href = 'menunggu-verifikasi.html';
+      }, 350);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+  </script>
+</body>
+</html>

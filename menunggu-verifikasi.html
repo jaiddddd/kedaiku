@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Menunggu Verifikasi Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    .verify-hero {
+      text-align: center;
+      padding: 14px 0 20px;
+    }
+    .pulse-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: #fce5cd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      animation: pulse 1.8s infinite;
+    }
+    .pulse-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: #d96b1f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .status-waiting-pill {
+      display: inline-block;
+      background-color: #fce5cd;
+      color: #b54708;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .verify-hero h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 8px;
+    }
+    .verify-hero p {
+      font-size: 12px;
+      color: #6e5d56;
+      line-height: 1.55;
+    }
+    .verify-detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #efe4de;
+    }
+    .verify-detail-row:last-child {
+      border-bottom: none;
+    }
+    .verify-detail-row span {
+      color: #7c6f69;
+    }
+    .verify-detail-row strong {
+      color: #2d1810;
+    }
+    .security-notice {
+      background-color: #fdf4ef;
+      border: 1px solid #f3d7c8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      color: #5c3a2e;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 107, 31, 0.35); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(217, 107, 31, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 107, 31, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="menu.html" class="circle-btn" aria-label="Beranda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Status Pembayaran</h1>
+          <p>Kedaiku Kuliner Mandiri</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Menunggu Verifikasi -->
+    <section class="verify-hero">
+      <div class="pulse-ring">
+        <div class="pulse-inner">⏳</div>
+      </div>
+      <span class="status-waiting-pill">● MENUNGGU VERIFIKASI ADMIN</span>
+      <h1>Pembayaran Sedang Dicek</h1>
+      <p>
+        Kasir & Admin Kedaiku sedang memverifikasi mutasi masuk untuk pesanan <strong id="ver-order-no" style="color:#a9320f;">#KDK-00000</strong>.
+      </p>
+    </section>
+
+    <!-- Info Keamanan -->
+    <div class="security-notice">
+      🛡️ <strong>Keamanan Transaksi:</strong> Halaman ini akan otomatis diperbarui begitu kasir memverifikasi pembayaran dan meneruskan pesanan ke dapur (± 1–2 menit).
+    </div>
+
+    <!-- Detail Ringkasan -->
+    <section class="card-box">
+      <div class="verify-detail-row">
+        <span>Nomor Pesanan</span>
+        <strong id="ver-detail-no">#KDK-00000</strong>
+      </div>
+      <div class="verify-detail-row">
+        <span>Metode Pembayaran</span>
+        <strong id="ver-method">QRIS</strong>
+      </div>
+      <div class="verify-detail-row">
+        <span>Total Tagihan</span>
+        <strong id="ver-total" style="color:#a9320f;">Rp 0</strong>
+      </div>
+      <div class="verify-detail-row">
+        <span>Status Saat Ini</span>
+        <strong id="ver-status-text" style="color:#b54708;">Menunggu Konfirmasi Kasir</strong>
+      </div>
+    </section>
+
+    <a href="menu.html" class="primary-action-btn" style="width:100%;">
+      <span>Kembali ke Beranda</span>
+    </a>
+  </main>
+
+  <script src="kedaiku-sync.js"></script>
+  <script>
+    const order = JSON.parse(localStorage.getItem('kedaiku_active_order') || 'null');
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    if (order) {
+      document.getElementById('ver-order-no').textContent = '#' + order.orderNumber;
+      document.getElementById('ver-detail-no').textContent = '#' + order.orderNumber;
+      document.getElementById('ver-method').textContent = order.method || 'QRIS';
+      document.getElementById('ver-total').textContent = formatRupiah(order.total || 0);
+    }
+
+    let isRedirecting = false;
+
+    function checkAdminVerification() {
+      if (!order || isRedirecting) return;
+
+      const cleanId = String(order.orderNumber || order.id || '').replace('#', '');
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      const custHistory = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+
+      const matchedPos = posOrders.find(p => String(p.id || '').replace('#', '') === cleanId);
+      const matchedHist = custHistory.find(h => String(h.id || h.orderNumber || '').replace('#', '') === cleanId);
+
+      const posApproved = matchedPos && ['cooking', 'ready', 'completed'].includes(matchedPos.status);
+      const histApproved = matchedHist && ['Sedang Dimasak Dapur', 'Siap Diambil di Kasir', 'Selesai Diambil', 'LUNAS'].includes(matchedHist.status);
+
+      if (posApproved || histApproved) {
+        isRedirecting = true;
+        const now = new Date();
+        order.status = 'LUNAS';
+        order.paidAt = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) +
+          ' • ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+        localStorage.setItem('kedaiku_active_order', JSON.stringify(order));
+
+        document.getElementById('ver-status-text').textContent = 'Terverifikasi Lunas ✓';
+        document.getElementById('ver-status-text').style.color = '#15803d';
+
+        setTimeout(() => {
+          window.location.href = 'pembayaran-berhasil.html';
+        }, 400);
+      }
+    }
+
+    // Pantau perubahan status dari admin setiap 1,5 detik & saat tab storage berubah
+    checkAdminVerification();
+    setInterval(checkAdminVerification, 1500);
+    window.addEventListener('storage', checkAdminVerification);
+  </script>
+
+</body>
+</html>

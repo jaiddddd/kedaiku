@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku POS - Profil Kasir & Pengaturan Akun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #fbf5f1;
+      color: #2d1810;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .pos-sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      border-right: 1px solid #f0e4dd;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px 20px;
+    }
+
+    .sb-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .sb-brand-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .sb-brand-text span {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #8c7b74;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sb-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6e5d56;
+      transition: all 0.2s ease;
+    }
+
+    .sb-link:hover {
+      background-color: #fdf4ef;
+      color: #a9320f;
+    }
+
+    .sb-link.active {
+      background-color: #a9320f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(169, 50, 15, 0.22);
+    }
+
+    .sb-footer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sb-help-box {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 10.5px;
+      color: #7c6f69;
+      text-decoration: none;
+    }
+
+    .sb-help-box strong {
+      display: block;
+      color: #2d1810;
+      font-size: 11px;
+    }
+
+    .sb-profile-chip {
+      background-color: #fae3d7;
+      border: 1.5px solid #a9320f;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .sb-prof-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sb-profile-chip strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .sb-profile-chip span {
+      display: block;
+      font-size: 9.5px;
+      color: #a9320f;
+      font-weight: 700;
+    }
+
+    /* Main Area */
+    .pos-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pos-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f0e4dd;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-pills-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-status-pill {
+      background-color: #fdf2ec;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-orange {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #d9531e;
+    }
+
+    .today-counter-pill {
+      font-size: 11.5px;
+      color: #6e5d56;
+      font-weight: 600;
+    }
+
+    .sync-badge {
+      background-color: #f6ebe5;
+      color: #5c3a2e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kedai-owner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+      text-decoration: none;
+    }
+
+    .owner-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .pos-workspace {
+      padding: 20px 24px 48px;
+      flex: 1;
+    }
+
+    /* Top Title Bar */
+    .prof-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .bread-path {
+      font-size: 10px;
+      font-weight: 700;
+      color: #a9320f;
+      margin-bottom: 4px;
+    }
+
+    .prof-top-left h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 3px;
+    }
+
+    .prof-top-left p {
+      font-size: 11.5px;
+      color: #7c6f69;
+    }
+
+    .btn-exit-shift {
+      background-color: #fae3d7;
+      border: 1px solid #f0cbb7;
+      color: #a9320f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-exit-shift:hover {
+      background-color: #a9320f;
+      color: #ffffff;
+    }
+
+    /* Main 2-Column Profile Layout */
+    .prof-grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        flex-direction: column;
+      }
+      .pos-sidebar {
+        width: 100%;
+      }
+      .prof-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p-card {
+      background-color: #ffffff;
+      border: 1px solid #f0e4dd;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    /* Identity Card */
+    .id-head-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .id-avatar-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .big-initials-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .staff-id-pill {
+      display: inline-block;
+      background-color: #fdf2ec;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .id-avatar-group h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .id-avatar-group span.role-sub {
+      font-size: 11px;
+      color: #7c6f69;
+    }
+
+    .btn-edit-profile {
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .contact-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .contact-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-pill-box {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-pill-box small {
+      display: block;
+      font-size: 9.5px;
+      color: #8c7b74;
+      margin-bottom: 2px;
+    }
+
+    .contact-pill-box strong {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .verified-tag {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Shift Performance Card */
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-title-row h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .shift-live-badge {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .metrics-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .metrics-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-mini-box {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .metric-mini-box span {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: #8c7b74;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .metric-mini-box strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: #2d1810;
+      margin-bottom: 2px;
+    }
+
+    .metric-mini-box small {
+      font-size: 10px;
+      color: #a9320f;
+      font-weight: 700;
+    }
+
+    .reconcile-banner {
+      background-color: #fdf2ec;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .reconcile-banner strong {
+      display: block;
+      color: #2d1810;
+      font-size: 11.5px;
+    }
+
+    .reconcile-banner span {
+      color: #6e5d56;
+    }
+
+    /* Permissions Grid */
+    .perm-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .perm-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .perm-item {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2d1810;
+    }
+
+    .perm-badge-on {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .perm-badge-lock {
+      background-color: #f1e5df;
+      color: #7c6f69;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Right Column: Security & Terminal & Logs */
+    .sec-row-box {
+      background-color: #fdf6f2;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sec-row-box small {
+      display: block;
+      font-size: 9.5px;
+      color: #8c7b74;
+    }
+
+    .sec-row-box strong {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .btn-change-pin {
+      background-color: #fae3d7;
+      border: none;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Switch */
+    .mini-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+
+    .mini-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .mini-slider {
+      position: absolute;
+      inset: 0;
+      background-color: #e2cfc6;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mini-slider:before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .mini-switch input:checked + .mini-slider {
+      background-color: #a9320f;
+    }
+
+    .mini-switch input:checked + .mini-slider:before {
+      transform: translateX(18px);
+    }
+
+    .term-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #efe2db;
+      font-size: 12px;
+    }
+
+    .term-row:last-child {
+      border-bottom: none;
+    }
+
+    .term-row small {
+      display: block;
+      font-size: 9.5px;
+      color: #8c7b74;
+    }
+
+    .term-row strong {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Activity Log */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 2px solid #fae3d7;
+      margin-left: 6px;
+      padding-left: 14px;
+    }
+
+    .log-item {
+      position: relative;
+    }
+
+    .log-item::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #a9320f;
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      color: #8c7b74;
+      margin-bottom: 2px;
+    }
+
+    .log-tag {
+      background-color: #fae3d7;
+      color: #a9320f;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .log-item strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2d1810;
+    }
+
+    .log-item p {
+      font-size: 10.5px;
+      color: #7c6f69;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(45, 24, 16, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 160;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border-radius: 26px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.25);
+    }
+
+    .field-grp {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .field-grp label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .field-grp input {
+      width: 100%;
+      background-color: #fdf6f2;
+      border: 1px solid #eadad2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .exit-summary-box {
+      background-color: #fdf6f2;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 14px 0 18px;
+      text-align: left;
+    }
+
+    .exit-metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e5d2c9;
+      margin-bottom: 10px;
+    }
+
+    .exit-metrics-3 span {
+      display: block;
+      font-size: 9.5px;
+      color: #8c7b74;
+    }
+
+    .exit-metrics-3 strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #a9320f;
+    }
+
+    .btn-full-primary {
+      width: 100%;
+      background-color: #a9320f;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .btn-full-cream {
+      width: 100%;
+      background-color: #fdf4ef;
+      color: #2d1810;
+      border: none;
+      padding: 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast-pos {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background-color: #2d1810;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+    }
+
+    .toast-pos.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="pos-sidebar">
+    <div>
+      <div class="sb-brand">
+        <div class="sb-logo">🏪</div>
+        <div class="sb-brand-text">
+          <strong>Kedaiku POS</strong>
+          <span>POS & SISTEM DAPUR</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="admin.html" class="sb-link">
+          <span>📋</span>
+          <span>Pantau Pesanan Aktif</span>
+        </a>
+        <a href="admin-menu.html" class="sb-link">
+          <span>🍱</span>
+          <span>Menu & Stok</span>
+        </a>
+        <a href="admin-laporan.html" class="sb-link">
+          <span>📊</span>
+          <span>Laporan Kas & Riwayat</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sb-footer-stack">
+      <a href="https://wa.me/6281298432210" target="_blank" class="sb-help-box">
+        <span>🎧</span>
+        <div>
+          <strong>Bantuan Kedai</strong>
+          <span>Hubungi Tim Teknis</span>
+        </div>
+      </a>
+
+      <a href="admin-profil.html" class="sb-profile-chip">
+        <div class="sb-prof-avatar" id="sb-avatar-initials">KK</div>
+        <div>
+          <strong id="sb-cashier-name">Kedai Ku</strong>
+          <span>Kasir Utama</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="pos-main">
+    <header class="pos-header">
+      <div class="header-pills-left">
+        <span class="open-status-pill"><span class="dot-orange"></span> Kedai Buka • Shift Aktif</span>
+        <span class="today-counter-pill">📋 Pesanan Hari Ini: <strong id="header-orders-count">0</strong></span>
+      </div>
+
+      <div class="header-pills-left">
+        <span class="sync-badge"><span class="dot-orange"></span> Sinkron Cloud Aktif</span>
+        <a href="admin-profil.html" class="kedai-owner-chip">
+          <span id="header-cashier-name">Kedai Ku</span>
+          <div class="owner-avatar">👤</div>
+        </a>
+      </div>
+    </header>
+
+    <main class="pos-workspace">
+      <div class="prof-top-row">
+        <div class="prof-top-left">
+          <div class="breadcrumb-path">Akun & Pengaturan > Profil Staf Kasir</div>
+          <h1>Profil Kasir & Pengaturan Akun</h1>
+          <p>Kelola data pribadi kasir, shift kerja aktif, keamanan PIN akses terminal, dan riwayat aktivitas transaksi.</p>
+        </div>
+
+        <button type="button" class="btn-exit-shift" onclick="openExitShiftModal()">
+          ↪ Keluar dari Sesi Kasir
+        </button>
+      </div>
+
+      <div class="prof-grid-2">
+        <!-- Left Column -->
+        <div>
+          <!-- Identity Card -->
+          <section class="p-card">
+            <div class="id-head-flex">
+              <div class="id-avatar-group">
+                <div class="big-initials-circle" id="prof-initials">KK</div>
+                <div>
+                  <span class="staff-id-pill">🪪 KDK-STF-004</span>
+                  <h2 id="prof-display-name">Kedai Ku</h2>
+                  <span class="role-sub" id="prof-role-sub">Kasir Utama • Pemilik Operasional Kedaiku</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn-edit-profile" onclick="openEditProfileModal()">✎ Edit Data Diri</button>
+            </div>
+
+            <div class="contact-grid-2">
+              <div class="contact-pill-box">
+                <div>
+                  <small>WhatsApp / Seluler</small>
+                  <strong id="prof-phone">0812-9843-2210</strong>
+                </div>
+                <span class="verified-tag">● Terverifikasi</span>
+              </div>
+
+              <div class="contact-pill-box">
+                <div>
+                  <small>Email Operasional</small>
+                  <strong id="prof-email">kedaiku44@gmail.com</strong>
+                </div>
+                <span>🔒</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Real-Time Shift Status & Performance -->
+          <section class="p-card">
+            <div class="card-title-row">
+              <h3>📈 Status Shift & Kinerja Kasir Hari Ini</h3>
+              <span class="shift-live-badge">● Sesi Sedang Berjalan</span>
+            </div>
+
+            <div class="metrics-grid-3">
+              <div class="metric-mini-box">
+                <span>JAM MASUK</span>
+                <strong id="shift-start-clock">08.00</strong>
+                <small>Buka Laci Kas Sukses</small>
+              </div>
+
+              <div class="metric-mini-box">
+                <span>TOTAL TRANSAKSI</span>
+                <strong id="shift-tx-count">0</strong>
+                <small id="shift-gross-omzet">Rp 0</small>
+              </div>
+
+              <div class="metric-mini-box">
+                <span>AKURASI KAS</span>
+                <strong>100%</strong>
+                <small>Sangat Presisi</small>
+              </div>
+
+              <div class="metric-mini-box">
+                <span>MODAL AWAL</span>
+                <strong>Rp 300 rb</strong>
+                <small>Kas Masuk Sesi</small>
+              </div>
+
+              <div class="metric-mini-box">
+                <span>FISIK TERAKHIR</span>
+                <strong id="shift-physical-cash">Rp 300.000</strong>
+                <small>Tunai Di Laci</small>
+              </div>
+
+              <div class="metric-mini-box">
+                <span>SELISIH KAS</span>
+                <strong>Rp 0</strong>
+                <small>Pas & Sinkron</small>
+              </div>
+            </div>
+
+            <div class="reconcile-banner">
+              <div>
+                <strong>Rekonsiliasi Sistem Berjalan Lancar</strong>
+                <span>Semua pemasukan QRIS, Tunai, dan Transfer telah terverifikasi real-time dengan bill pesanan.</span>
+              </div>
+              <span style="font-size:18px;">📈</span>
+            </div>
+          </section>
+
+          <!-- Permissions -->
+          <section class="p-card">
+            <div class="card-title-row">
+              <h3>🛡️ Hak Akses & Wewenang Terminal</h3>
+              <span style="font-size:10.5px; color:#7c6f69; font-weight:700;">Tingkat Hak: Supervisor Kasir</span>
+            </div>
+
+            <div class="perm-grid-2">
+              <div class="perm-item">
+                <span>✓ Terima & Konfirmasi Pesanan</span>
+                <span class="perm-badge-on">Aktif</span>
+              </div>
+              <div class="perm-item">
+                <span>✓ Buka & Tutup Laci Kasir</span>
+                <span class="perm-badge-on">Aktif</span>
+              </div>
+              <div class="perm-item">
+                <span>✓ Catat Pengeluaran Bahan Baku</span>
+                <span class="perm-badge-on">Aktif</span>
+              </div>
+              <div class="perm-item">
+                <span>✓ Ubah Status Menu / Stok</span>
+                <span class="perm-badge-on">Aktif</span>
+              </div>
+              <div class="perm-item">
+                <span>🔒 Tambah Menu Baru</span>
+                <span class="perm-badge-on">Aktif</span>
+              </div>
+              <div class="perm-item">
+                <span>🚫 Hapus Riwayat Transaksi</span>
+                <span class="perm-badge-lock">Dibatasi Owner</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <!-- Security & PIN -->
+          <section class="p-card">
+            <div class="card-title-row">
+              <h3>🔐 Keamanan & Kunci Terminal</h3>
+            </div>
+
+            <div class="sec-row-box">
+              <div>
+                <small>PIN Akses Cepat Terminal</small>
+                <strong>● ● ● ● <span style="font-weight:600; color:#7c6f69; font-size:11px;">(Tersimpan Aman)</span></strong>
+              </div>
+              <button type="button" class="btn-change-pin" onclick="openPinModal()">Ubah PIN</button>
+            </div>
+
+            <div class="sec-row-box">
+              <div>
+                <strong>Verifikasi PIN Serah Terima</strong>
+                <small>Wajib otorisasi PIN setiap pergantian laci uang fisik.</small>
+              </div>
+              <span class="perm-badge-on">Wajib</span>
+            </div>
+
+            <div class="sec-row-box" style="margin-bottom:0;">
+              <div>
+                <strong>Kunci Otomatis (Auto-Lock)</strong>
+                <small>Setelah 5 menit terminal idle.</small>
+              </div>
+              <label class="mini-switch">
+                <input type="checkbox" id="autolock-toggle" checked onchange="toggleAutoLock(this.checked)">
+                <span class="mini-slider"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Terminal & POS Device -->
+          <section class="p-card">
+            <div class="card-title-row">
+              <h3>🖥️ Terminal & Perangkat POS</h3>
+              <span class="dot-orange"></span>
+            </div>
+
+            <div class="term-row">
+              <div>
+                <small>Identitas Terminal</small>
+                <strong>Terminal Utama #01 (Front Counter)</strong>
+              </div>
+              <span style="font-size:11px; color:#7c6f69; font-weight:700;">v2.4.0</span>
+            </div>
+
+            <div class="term-row">
+              <div>
+                <small>Printer Thermal Struk</small>
+                <strong>Thermal 80mm (USB & BT)</strong>
+              </div>
+              <span class="perm-badge-on">● Siap Cetak</span>
+            </div>
+
+            <div class="term-row">
+              <div>
+                <small>Status Sinkronisasi</small>
+                <strong>Cloud Server Kedaiku ID</strong>
+              </div>
+              <span style="font-size:11px; color:#15803d; font-weight:800;">● Stabil</span>
+            </div>
+          </section>
+
+          <!-- Real-Time Activity Log -->
+          <section class="p-card">
+            <div class="card-title-row">
+              <h3>🕒 Log Aktivitas Shift Ini</h3>
+              <a href="admin-laporan.html" style="font-size:11px; color:#a9320f; font-weight:800; text-decoration:none;">Lihat Semua</a>
+            </div>
+
+            <div class="log-list" id="shift-activity-logs"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Edit Data Diri -->
+  <div id="edit-profile-modal" class="modal-backdrop hidden" onclick="closeEditProfileModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:4px;">✎ Edit Data Diri Kasir</h2>
+      <p style="font-size:11px; color:#7c6f69; margin-bottom:14px;">Perubahan nama dan kontak akan langsung diperbarui di seluruh sistem POS.</p>
+
+      <form onsubmit="saveProfileChanges(event)">
+        <div class="field-grp">
+          <label>Nama Kasir / Pemilik *</label>
+          <input type="text" id="edit-name-input" required>
+        </div>
+        <div class="field-grp">
+          <label>Jabatan / Peran</label>
+          <input type="text" id="edit-role-input" required>
+        </div>
+        <div class="field-grp">
+          <label>Nomor WhatsApp / Seluler *</label>
+          <input type="text" id="edit-phone-input" required>
+        </div>
+        <div class="field-grp">
+          <label>Email Operasional *</label>
+          <input type="email" id="edit-email-input" required>
+        </div>
+
+        <button type="submit" class="btn-full-primary" style="margin-top:6px;">✓ Simpan Perubahan Profil</button>
+        <button type="button" class="btn-full-cream" onclick="closeEditProfileModal()">Batal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Ubah PIN Terminal -->
+  <div id="change-pin-modal" class="modal-backdrop hidden" onclick="closePinModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:4px;">🔐 Ubah PIN Akses Terminal</h2>
+      <p style="font-size:11px; color:#7c6f69; margin-bottom:14px;">PIN baru 4-digit akan langsung digunakan saat membuka kunci kasir.</p>
+
+      <form onsubmit="saveNewPin(event)">
+        <div class="field-grp">
+          <label>PIN Lama (Default: 1234) *</label>
+          <input type="password" id="old-pin-input" maxlength="4" pattern="\d{4}" placeholder="••••" required>
+        </div>
+        <div class="field-grp">
+          <label>PIN Baru (4 Digit Angka) *</label>
+          <input type="password" id="new-pin-input" maxlength="4" pattern="\d{4}" placeholder="••••" required>
+        </div>
+        <div class="field-grp">
+          <label>Konfirmasi PIN Baru *</label>
+          <input type="password" id="confirm-pin-input" maxlength="4" pattern="\d{4}" placeholder="••••" required>
+        </div>
+
+        <button type="submit" class="btn-full-primary" style="margin-top:6px;">✓ Simpan PIN Baru</button>
+        <button type="button" class="btn-full-cream" onclick="closePinModal()">Batal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Keluar dari Sesi Kasir (Sesuai Screenshot 2) -->
+  <div id="exit-shift-modal" class="modal-backdrop hidden" onclick="closeExitShiftModal()">
+    <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
+      <div style="width:48px; height:48px; border-radius:50%; background:#fae3d7; color:#a9320f; display:flex; align-items:center; justify-content:center; font-size:20px; margin:0 auto 10px;">↪</div>
+      <h2 style="font-size:19px; font-weight:800; margin-bottom:6px;">Keluar dari Sesi Kasir?</h2>
+      <p style="font-size:11.5px; color:#7c6f69; line-height:1.45;">
+        Pastikan laci uang kas telah dikunci dan seluruh transaksi shift telah tercatat dengan benar sebelum keluar.
+      </p>
+
+      <div class="exit-summary-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:11.5px;" id="exit-cashier-label">🏪 Kedai Ku (Kasir Utama)</strong>
+          <span style="background:#dcfce7; color:#15803d; font-size:9.5px; font-weight:800; padding:3px 8px; border-radius:999px;">● Shift Aktif</span>
+        </div>
+
+        <div class="exit-metrics-3">
+          <div>
+            <span>Uang Fisik Laci</span>
+            <strong id="exit-drawer-cash">Rp 300.000</strong>
+            <small style="font-size:9px; color:#15803d;">✓ Selisih Rp 0</small>
+          </div>
+          <div>
+            <span>Total Transaksi</span>
+            <strong id="exit-total-tx">0 Pesanan</strong>
+            <small style="font-size:9px; color:#7c6f69;">Hari Ini</small>
+          </div>
+          <div>
+            <span>Jam Kerja</span>
+            <strong id="exit-work-clock">08:00</strong>
+            <small style="font-size:9px; color:#7c6f69;">s/d Sekarang</small>
+          </div>
+        </div>
+
+        <p style="font-size:10px; color:#6e5d56;">
+          🔒 Terminal akan terkunci otomatis dan memerlukan PIN 4-digit untuk masuk kembali.
+        </p>
+      </div>
+
+      <button type="button" class="btn-full-primary" onclick="confirmLockAndLogout()">
+        🔒 Ya, Keluar & Kunci Terminal
+      </button>
+      <button type="button" class="btn-full-cream" onclick="closeExitShiftModal()">
+        Tetap di Sesi Kasir
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-pos" class="toast-pos hidden"></div>
+
+  <script>
+    if (localStorage.getItem('kedaiku_admin_auth') !== 'true') {
+      window.location.href = 'admin-login.html';
+    }
+
+    const DEFAULT_CASHIER_PROFILE = {
+      name: 'Kedai Ku',
+      role: 'Kasir Utama • Pemilik Operasional Kedaiku',
+      phone: '0812-9843-2210',
+      email: 'kedaiku44@gmail.com',
+      autoLock: true,
+      shiftStart: '08.00'
+    };
+
+    let cashierProfile = JSON.parse(localStorage.getItem('kedaiku_cashier_profile') || 'null') || DEFAULT_CASHIER_PROFILE;
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function getInitials(name) {
+      return (name || 'KK')
+        .split(' ')
+        .map(w => w[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2);
+    }
+
+    function renderProfilePage() {
+      const initials = getInitials(cashierProfile.name);
+      document.getElementById('sb-avatar-initials').textContent = initials;
+      document.getElementById('prof-initials').textContent = initials;
+
+      document.getElementById('sb-cashier-name').textContent = cashierProfile.name;
+      document.getElementById('header-cashier-name').textContent = cashierProfile.name;
+      document.getElementById('prof-display-name').textContent = cashierProfile.name;
+      document.getElementById('prof-role-sub').textContent = cashierProfile.role;
+      document.getElementById('prof-phone').textContent = cashierProfile.phone;
+      document.getElementById('prof-email').textContent = cashierProfile.email;
+      document.getElementById('shift-start-clock').textContent = cashierProfile.shiftStart || '08.00';
+      document.getElementById('autolock-toggle').checked = cashierProfile.autoLock !== false;
+
+      // Hitung metrik real-time dari pesanan & pengeluaran hari ini
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+      const posOrders = JSON.parse(localStorage.getItem('kedaiku_pos_orders') || '[]');
+      const expenses = JSON.parse(localStorage.getItem('kedaiku_expenses') || '[]');
+      const todayExpenses = expenses.filter(e => e.dateKey === todayKey);
+
+      const totalTxToday = posOrders.length;
+      const grossOmzetToday = posOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const cashSalesToday = posOrders
+        .filter(o => (o.paymentMethod || '').toLowerCase().includes('tunai'))
+        .reduce((s, o) => s + Number(o.total || 0), 0);
+
+      const cashOutToday = todayExpenses
+        .filter(e => e.sourceCode === 'cash')
+        .reduce((s, e) => s + Number(e.amount || 0), 0);
+
+      const physicalDrawer = 300000 + cashSalesToday - cashOutToday;
+
+      document.getElementById('header-orders-count').textContent = totalTxToday;
+      document.getElementById('shift-tx-count').textContent = totalTxToday;
+      document.getElementById('shift-gross-omzet').textContent = formatRp(grossOmzetToday);
+      document.getElementById('shift-physical-cash').textContent = formatRp(physicalDrawer);
+
+      // Update modal keluar sesi
+      document.getElementById('exit-cashier-label').textContent = `🏪 ${cashierProfile.name} (Kasir Utama)`;
+      document.getElementById('exit-drawer-cash').textContent = formatRp(physicalDrawer);
+      document.getElementById('exit-total-tx').textContent = `${totalTxToday} Pesanan`;
+      document.getElementById('exit-work-clock').textContent = (cashierProfile.shiftStart || '08.00').replace('.', ':');
+
+      renderActivityLogs(posOrders, todayExpenses);
+    }
+
+    function renderActivityLogs(posOrders, todayExpenses) {
+      const logs = [];
+
+      todayExpenses.slice(0, 2).forEach(exp => {
+        logs.push({
+          time: exp.time || 'Hari ini',
+          tag: 'Kas Keluar',
+          title: `Catat belanja "${exp.title}"`,
+          sub: `${formatRp(exp.amount)} • ${exp.sourceLabel}`
+        });
+      });
+
+      posOrders.slice(0, 3).forEach(ord => {
+        logs.push({
+          time: ord.orderClock || 'Hari ini',
+          tag: 'Kasir',
+          title: ord.status === 'completed'
+            ? `Selesaikan pesanan ${ord.id}`
+            : `Terima pesanan masuk ${ord.id}`,
+          sub: `Pelanggan: ${ord.customerName} • ${ord.paymentMethod} ${formatRp(ord.total)}`
+        });
+      });
+
+      logs.push({
+        time: (cashierProfile.shiftStart || '08.00') + ' WIB',
+        tag: 'Check-in',
+        title: 'Buka shift kasir & verifikasi modal awal',
+        sub: 'Pecahan tunai Rp 300.000 diterima lengkap'
+      });
+
+      document.getElementById('shift-activity-logs').innerHTML = logs.map(l => `
+        <div class="log-item">
+          <div class="log-meta">
+            <span>${l.time}</span>
+            <span class="log-tag">${l.tag}</span>
+          </div>
+          <strong>${l.title}</strong>
+          <p>${l.sub}</p>
+        </div>
+      `).join('');
+    }
+
+    // Edit Data Diri
+    function openEditProfileModal() {
+      document.getElementById('edit-name-input').value = cashierProfile.name;
+      document.getElementById('edit-role-input').value = cashierProfile.role;
+      document.getElementById('edit-phone-input').value = cashierProfile.phone;
+      document.getElementById('edit-email-input').value = cashierProfile.email;
+      document.getElementById('edit-profile-modal').classList.remove('hidden');
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('edit-profile-modal').classList.add('hidden');
+    }
+
+    function saveProfileChanges(e) {
+      e.preventDefault();
+      cashierProfile.name = document.getElementById('edit-name-input').value.trim();
+      cashierProfile.role = document.getElementById('edit-role-input').value.trim();
+      cashierProfile.phone = document.getElementById('edit-phone-input').value.trim();
+      cashierProfile.email = document.getElementById('edit-email-input').value.trim();
+      localStorage.setItem('kedaiku_cashier_profile', JSON.stringify(cashierProfile));
+      closeEditProfileModal();
+      renderProfilePage();
+      showToast('✅ Data profil kasir berhasil diperbarui!');
+    }
+
+    // Ubah PIN Terminal
+    function openPinModal() {
+      document.getElementById('old-pin-input').value = '';
+      document.getElementById('new-pin-input').value = '';
+      document.getElementById('confirm-pin-input').value = '';
+      document.getElementById('change-pin-modal').classList.remove('hidden');
+    }
+
+    function closePinModal() {
+      document.getElementById('change-pin-modal').classList.add('hidden');
+    }
+
+    function saveNewPin(e) {
+      e.preventDefault();
+      const savedPin = localStorage.getItem('kedaiku_admin_pin') || '1234';
+      const oldPin = document.getElementById('old-pin-input').value.trim();
+      const newPin = document.getElementById('new-pin-input').value.trim();
+      const confPin = document.getElementById('confirm-pin-input').value.trim();
+
+      if (oldPin !== savedPin) {
+        alert('PIN lama tidak sesuai!');
+        return;
+      }
+      if (newPin !== confPin) {
+        alert('Konfirmasi PIN baru tidak cocok!');
+        return;
+      }
+
+      localStorage.setItem('kedaiku_admin_pin', newPin);
+      closePinModal();
+      showToast('🔐 PIN Terminal baru berhasil disimpan!');
+    }
+
+    function toggleAutoLock(isOn) {
+      cashierProfile.autoLock = isOn;
+      localStorage.setItem('kedaiku_cashier_profile', JSON.stringify(cashierProfile));
+      showToast(isOn ? '⏱️ Auto-Lock 5 menit diaktifkan' : 'Auto-Lock dinonaktifkan');
+    }
+
+    // Keluar dari Sesi Kasir
+    function openExitShiftModal() {
+      renderProfilePage();
+      document.getElementById('exit-shift-modal').classList.remove('hidden');
+    }
+
+    function closeExitShiftModal() {
+      document.getElementById('exit-shift-modal').classList.add('hidden');
+    }
+
+    function confirmLockAndLogout() {
+      localStorage.removeItem('kedaiku_admin_auth');
+      window.location.href = 'admin-login.html';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-pos');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // Auto-Lock timer 5 menit jika aktif
+    let idleSeconds = 0;
+    ['mousemove', 'keydown', 'click'].forEach(evt => {
+      window.addEventListener(evt, () => { idleSeconds = 0; });
+    });
+    setInterval(() => {
+      if (cashierProfile.autoLock) {
+        idleSeconds++;
+        if (idleSeconds >= 300) {
+          confirmLockAndLogout();
+        }
+      }
+    }, 1000);
+
+    renderProfilePage();
+  </script>
+
+</body>
+</html>

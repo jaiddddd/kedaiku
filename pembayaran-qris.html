@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedaiku - Pembayaran QRIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+  <style>
+    .timer-banner {
+      background: linear-gradient(135deg, #fbe9df 0%, #f7dfd2 100%);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .timer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .timer-top span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #5c3a2e;
+    }
+    .countdown-pill {
+      background-color: #f3cbb8;
+      color: #a9320f;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .timer-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #7c6f69;
+    }
+    .timer-bottom strong {
+      color: #a9320f;
+    }
+
+    /* QRIS Card */
+    .qris-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .qris-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qris-red-tag {
+      background-color: #a9320f;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .gpn-tag {
+      background-color: #faeee8;
+      color: #a9320f;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .merchant-strip {
+      background-color: #fdf4ef;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 11px;
+    }
+    .merchant-strip strong {
+      color: #2d1810;
+      display: block;
+    }
+    .nmid-text {
+      text-align: right;
+      color: #8c7b74;
+      font-size: 10px;
+    }
+    .qr-image-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .qr-image-box img {
+      width: 245px;
+      max-width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    .qr-supported {
+      text-align: center;
+      font-size: 11px;
+      color: #6e5d56;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .qr-action-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .soft-btn {
+      background-color: #faeee8;
+      color: #5c3a2e;
+      border: none;
+      padding: 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Ringkasan Order di QRIS */
+    .order-mini-box {
+      background-color: #fdf6f2;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .order-mini-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .order-mini-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #5c3a2e;
+      margin-bottom: 5px;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #5c3a2e;
+      line-height: 1.45;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #faeee8;
+      color: #a9320f;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .change-method-link {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c6f69;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="mobile-container" style="padding-bottom: 36px;">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="keranjang.html" class="circle-btn" aria-label="Kembali">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+        <div class="header-title">
+          <h1>Pembayaran QRIS</h1>
+          <p>Kedaiku Kuliner Mandiri</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Timer Banner -->
+    <section class="timer-banner">
+      <div class="timer-top">
+        <span>⏱️ Selesaikan dalam</span>
+        <span class="countdown-pill" id="qris-timer">14:58</span>
+      </div>
+      <div class="timer-bottom">
+        <span>No. Pesanan: <strong id="qris-order-no">#KDK-00000</strong></span>
+        <span id="qris-time-text">Hari ini</span>
+      </div>
+    </section>
+
+    <!-- QRIS Main Box -->
+    <section class="card-box">
+      <div class="qris-header-bar">
+        <div class="qris-brand-left">
+          <span class="qris-red-tag">QRIS</span>
+          <span style="font-size:11px; font-weight:700; color:#5c3a2e;">Standar Pembayaran Nasional</span>
+        </div>
+        <span class="gpn-tag">GPN</span>
+      </div>
+
+      <div class="merchant-strip">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>🏪</span>
+          <div>
+            <strong>Kedaiku Kuliner</strong>
+            <span style="color:#6e5d56;">Mandiri</span>
+          </div>
+        </div>
+        <div class="nmid-text">
+          NMID:<br>
+          <strong style="color:#5c3a2e;">ID102938475610</strong>
+        </div>
+      </div>
+
+      <!-- Gambar QRIS -->
+      <div class="qr-image-box">
+        <img id="qris-img" src="assets/qris-kedaiku.png" alt="Kode QRIS Kedaiku" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=Kedaiku-Kuliner-Mandiri-QRIS'">
+      </div>
+
+      <p class="qr-supported">
+        Dapat dipindai melalui <strong>BCA Mobile, Livin' Mandiri, GoPay, OVO, ShopeePay, DANA</strong>, dan semua aplikasi m-Banking/e-Wallet.
+      </p>
+
+      <div class="qr-action-btns">
+        <button type="button" class="soft-btn" onclick="showToast('Kode QRIS tersimpan di galeri!')">↓ Unduh QR</button>
+        <button type="button" class="soft-btn" onclick="showToast('Link pembayaran QRIS disalin!')">🔗 Bagikan QR</button>
+      </div>
+    </section>
+
+    <!-- Total Tagihan & Rincian Menu -->
+    <section class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; font-weight:700; color:#5c3a2e;">Total Tagihan</span>
+        <strong id="qris-total" style="font-size:21px; font-weight:800; color:#a9320f;">Rp 0</strong>
+      </div>
+
+      <div class="order-mini-box">
+        <div class="order-mini-head">
+          <span id="qris-menu-count" style="color:#2d1810;">0 Menu Pesanan</span>
+          <span style="color:#a9320f;">Lunas saat scan</span>
+        </div>
+        <div id="qris-items-list"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; align-items:flex-start; font-size:11px; color:#6e5d56;">
+        <span>🛍️</span>
+        <div>
+          <strong style="color:#2d1810;">Ambil di Kedai (Pick Up)</strong><br>
+          Dapur Utama Kedaiku – Jln. Pahlawan Kec. Kajen Kab. Pekalongan
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Langkah Mudah -->
+    <section class="card-box">
+      <h2 style="font-size:14.5px; font-weight:800; color:#2d1810;">📱 3 Langkah Mudah Pembayaran</h2>
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <span>Buka aplikasi <strong>m-Banking</strong> atau <strong>e-Wallet</strong> pilihan kamu (BCA, Mandiri, GoPay, OVO, ShopeePay, dll).</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <span>Pilih menu <strong>Bayar / Scan QRIS</strong> dan arahkan kamera ke kode QR di atas atau unggah tangkapan layar.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <span>Periksa nama penerima <strong>Kedaiku Kuliner</strong>, masukkan PIN, dan konfirmasi pembayaran di bawah ini.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tombol Konfirmasi Pembayaran -->
+    <button type="button" id="btn-confirm-qris" class="primary-action-btn" style="width:100%;" onclick="confirmPaid()">
+      <span>✓</span>
+      <span>Saya Sudah Bayar</span>
+    </button>
+
+    <a href="keranjang.html" class="change-method-link">Ubah Metode Pembayaran</a>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="kedaiku-sync.js"></script>
+  <script>
+    const order = JSON.parse(localStorage.getItem('kedaiku_active_order') || 'null');
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    if (order) {
+      document.getElementById('qris-order-no').textContent = '#' + order.orderNumber;
+      document.getElementById('qris-time-text').textContent = 'Hari ini, ' + order.createdAt;
+      document.getElementById('qris-total').textContent = formatRupiah(order.total);
+      document.getElementById('qris-menu-count').textContent = `${order.items.length} Menu Pesanan`;
+
+      document.getElementById('qris-items-list').innerHTML = order.items.map(item => `
+        <div class="order-mini-item">
+          <span>${item.qty}x ${item.name}</span>
+          <strong>${formatRupiah(item.price * item.qty)}</strong>
+        </div>
+      `).join('');
+    }
+
+    // Countdown 15 menit
+    let secondsLeft = 14 * 60 + 58;
+    setInterval(() => {
+      if (secondsLeft <= 0) return;
+      secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('qris-timer').textContent = `${m}:${s}`;
+    }, 1000);
+
+    function confirmPaid() {
+      const btn = document.getElementById('btn-confirm-qris');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>Mengirim Konfirmasi...</span>';
+
+      if (order) {
+        const now = new Date();
+        const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        order.method = 'QRIS';
+        order.status = 'Menunggu Konfirmasi Kasir';
+        order.dateKey = todayKey;
+        localStorage.setItem('kedaiku_active_order', JSON.stringify(order));
+
+        // Simpan ke riwayat pesanan pelanggan agar ikut tersinkron ke admin & halaman riwayat
+        const custHistory = JSON.parse(localStorage.getItem('kedaiku_order_history') || '[]');
+        const exists = custHistory.some(h => (h.id || h.orderNumber) === order.orderNumber);
+        if (!exists) {
+          custHistory.unshift({
+            id: order.orderNumber,
+            orderNumber: order.orderNumber,
+            dateKey: todayKey,
+            date: order.createdAt,
+            paymentMethod: 'QRIS',
+            note: order.specialNote || '',
+            status: 'Menunggu Konfirmasi Kasir',
+            items: order.items,
+            total: order.total
+          });
+          localStorage.setItem('kedaiku_order_history', JSON.stringify(custHistory));
+        }
+
+        localStorage.removeItem('kedaiku_cart');
+      }
+
+      setTimeout(() => {
+        window.location.href = 'menunggu-verifikasi.html';
+      }, 350);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+  </script>
+</body>
+</html>
